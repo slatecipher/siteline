@@ -1,7 +1,7 @@
 [project]
 name = "siteline"
 version = "0.0.0"
-description = "A third-party, typed Python client for UniFi's APIs, Network and Site Manager, with AI tools and an MCP server"
+description = "A third-party, typed Python client for UniFi's APIs, Network, Protect and Site Manager, with AI tools and an MCP server"
 readme = "README.md"
 authors = [
     { name = "slatecipher", email = "25094255+slatecipher@users.noreply.github.com" }
@@ -9,7 +9,7 @@ authors = [
 requires-python = ">=3.12"
 license = "MIT"
 license-files = ["LICENSE"]
-keywords = ["unifi", "ubiquiti", "unifi-network", "network", "site-manager", "api", "client", "httpx2", "pydantic", "typed", "mcp"]
+keywords = ["unifi", "ubiquiti", "unifi-network", "network", "unifi-protect", "site-manager", "api", "client", "httpx2", "pydantic", "typed", "mcp"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Framework :: Pydantic :: 2",
