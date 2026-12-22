@@ -38,6 +38,12 @@ For the MCP server, install the `mcp` extra:
 pip install "siteline[mcp]"
 ```
 
+To [follow UniFi Protect's events](https://github.com/slatecipher/siteline/blob/mainline/docs/protect.md#following-events) as they happen, over WebSockets, install the `ws` extra:
+
+```bash
+pip install "siteline[ws]"
+```
+
 Using an AI coding assistant? Point it at [llms.txt](https://github.com/slatecipher/siteline/blob/mainline/llms.txt), a short guide to siteline for models, or [llms-full.txt](https://github.com/slatecipher/siteline/blob/mainline/llms-full.txt), the whole guide in one file.
 
 ## Quickstart
