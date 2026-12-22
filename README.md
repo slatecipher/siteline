@@ -100,7 +100,7 @@ siteline is built to be safe to point at a network people depend on:
 **Connecting**
 
 - [Saved consoles](https://github.com/slatecipher/siteline/blob/mainline/docs/connecting.md#saving-a-console): `siteline setup` checks a console's certificate and API key, then saves them.
-- [A pinned key](https://github.com/slatecipher/siteline/blob/mainline/docs/connecting.md#pinning-the-consoles-key), checked on every connection.
+- [A pinned key](https://github.com/slatecipher/siteline/blob/mainline/docs/connecting.md#pinning-the-consoles-key) for a console on your network, checked on every connection.
 - [Ubiquiti's cloud](https://github.com/slatecipher/siteline/blob/mainline/docs/connecting.md#connecting-through-the-cloud), to reach a console from anywhere with `cloud()`.
 - [Sync and async clients](https://github.com/slatecipher/siteline/blob/mainline/docs/async.md), with the same methods.
 
