@@ -1,0 +1,50 @@
+{
+  "id": "320aafa4-7f15-15c0-d351-2ef7caf5fc07",
+  "macAddress": "02:00:00:6d:46:58",
+  "ipAddress": "192.0.2.200",
+  "name": "name-98d2",
+  "model": "UniFi Dream Machine PRO SE",
+  "supported": true,
+  "state": "ONLINE",
+  "firmwareVersion": "6.0.19",
+  "firmwareUpdatable": false,
+  "adoptedAt": "2024-09-22T10:42:53Z",
+  "provisionedAt": "2026-12-06T17:10:27Z",
+  "configurationId": "configurationId-07ff",
+  "features": {
+    "switching": {
+      "lags": []
+    }
+  },
+  "interfaces": {
+    "ports": [
+      {
+        "idx": 1,
+        "state": "UP",
+        "connector": "RJ45",
+        "maxSpeedMbps": 1000,
+        "speedMbps": 1000,
+        "poe": {
+          "standard": "802.3at",
+          "type": 2,
+          "enabled": true,
+          "state": "UP"
+        }
+      },
+      {
+        "idx": 10,
+        "state": "DOWN",
+        "connector": "SFPPLUS",
+        "maxSpeedMbps": 10000,
+        "speedMbps": 10
+      },
+      {
+        "idx": 11,
+        "state": "UP",
+        "connector": "SFPPLUS",
+        "maxSpeedMbps": 10000,
+        "speedMbps": 10000
+      }
+    ]
+  }
+}

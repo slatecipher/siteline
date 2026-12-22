@@ -1,0 +1,12 @@
+{
+  "type": "WIRELESS",
+  "id": "fa4fe7b5-cf28-0a6a-4e6b-a4aac089682a",
+  "name": "name-8895",
+  "connectedAt": "2026-11-13T08:03:30Z",
+  "ipAddress": "192.0.2.57",
+  "macAddress": "02:00:00:c2:47:1d",
+  "uplinkDeviceId": "f4416cf1-db4a-340c-5b06-25510b6546b5",
+  "access": {
+    "type": "DEFAULT"
+  }
+}

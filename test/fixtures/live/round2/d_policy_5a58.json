@@ -1,0 +1,72 @@
+{
+  "id": "fa194471-8cf8-4deb-cb1a-364827f96f4a",
+  "enabled": true,
+  "name": "name-2e01",
+  "index": 30000,
+  "action": {
+    "type": "ALLOW",
+    "allowReturnTraffic": true
+  },
+  "source": {
+    "zoneId": "143df051-5e74-0443-198e-e9f09b2f1a2e",
+    "trafficFilter": {
+      "type": "PORT",
+      "portFilter": {
+        "type": "PORTS",
+        "matchOpposite": false,
+        "items": [
+          {
+            "type": "PORT_NUMBER",
+            "value": 5353
+          }
+        ]
+      }
+    }
+  },
+  "destination": {
+    "zoneId": "2ab904e1-ebf3-5963-cad5-b0b1a10bdc27",
+    "trafficFilter": {
+      "type": "IP_ADDRESS",
+      "ipAddressFilter": {
+        "type": "IP_ADDRESSES",
+        "matchOpposite": false,
+        "items": [
+          {
+            "type": "IP_ADDRESS",
+            "value": "value-68ce"
+          },
+          {
+            "type": "IP_ADDRESS",
+            "value": "192.0.2.31"
+          }
+        ]
+      },
+      "portFilter": {
+        "type": "PORTS",
+        "matchOpposite": false,
+        "items": [
+          {
+            "type": "PORT_NUMBER",
+            "value": 5353
+          }
+        ]
+      }
+    }
+  },
+  "ipProtocolScope": {
+    "ipVersion": "IPV4_AND_IPV6",
+    "protocolFilter": {
+      "type": "NAMED_PROTOCOL",
+      "protocol": {
+        "name": "UDP"
+      },
+      "matchOpposite": false
+    }
+  },
+  "loggingEnabled": false,
+  "reportFlowEnabled": false,
+  "metadata": {
+    "origin": "SYSTEM_DEFINED",
+    "configurable": true
+  }
+}

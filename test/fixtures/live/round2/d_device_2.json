@@ -1,0 +1,46 @@
+{
+  "id": "4c0ec5d6-1896-8923-c57f-92e59dfcff29",
+  "macAddress": "02:00:00:bc:29:b8",
+  "ipAddress": "192.0.2.162",
+  "name": "name-824b",
+  "model": "USW Pro Max 24",
+  "supported": true,
+  "state": "ONLINE",
+  "firmwareVersion": "7.6.11",
+  "firmwareUpdatable": false,
+  "adoptedAt": "2025-02-11T07:14:28Z",
+  "provisionedAt": "2026-12-03T08:39:32Z",
+  "configurationId": "configurationId-6d05",
+  "uplink": {
+    "deviceId": "320aafa4-7f15-15c0-d351-2ef7caf5fc07"
+  },
+  "features": {
+    "switching": {
+      "lags": []
+    }
+  },
+  "interfaces": {
+    "ports": [
+      {
+        "idx": 1,
+        "state": "DOWN",
+        "connector": "RJ45",
+        "maxSpeedMbps": 1000
+      },
+      {
+        "idx": 2,
+        "state": "UP",
+        "connector": "RJ45",
+        "maxSpeedMbps": 1000,
+        "speedMbps": 1000
+      },
+      {
+        "idx": 3,
+        "state": "UP",
+        "connector": "RJ45",
+        "maxSpeedMbps": 1000,
+        "speedMbps": 100
+      }
+    ]
+  }
+}

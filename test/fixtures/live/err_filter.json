@@ -1,0 +1,9 @@
+{
+  "statusCode": 400,
+  "statusName": "BAD_REQUEST",
+  "code": "api.request.invalid-filter",
+  "message": "failed to parse filter expression: unexpected end of the input at 1:6",
+  "timestamp": "2026-12-14T03:10:11.940982687Z",
+  "requestPath": "requestPath-2cfc",
+  "requestId": "87642044-a142-a803-8f6f-53dd83a350d6"
+}

@@ -1,0 +1,42 @@
+{
+  "offset": 0,
+  "limit": 25,
+  "count": 2,
+  "totalCount": 2,
+  "data": [
+    {
+      "id": "4f433c37-62f3-c7c8-1454-fab23df88c19",
+      "macAddress": "02:00:00:7f:bf:57",
+      "ipAddress": "192.0.2.87",
+      "name": "name-d623",
+      "model": "U6 Mesh",
+      "state": "ONLINE",
+      "supported": true,
+      "firmwareVersion": "8.8.16",
+      "firmwareUpdatable": false,
+      "features": [
+        "accessPoint"
+      ],
+      "interfaces": [
+        "radios"
+      ]
+    },
+    {
+      "id": "f4416cf1-db4a-340c-5b06-25510b6546b5",
+      "macAddress": "02:00:00:90:27:66",
+      "ipAddress": "192.0.2.237",
+      "name": "name-6fb9",
+      "model": "U6 Mesh",
+      "state": "ONLINE",
+      "supported": true,
+      "firmwareVersion": "8.8.16",
+      "firmwareUpdatable": false,
+      "features": [
+        "accessPoint"
+      ],
+      "interfaces": [
+        "radios"
+      ]
+    }
+  ]
+}

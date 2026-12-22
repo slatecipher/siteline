@@ -1,0 +1,64 @@
+{
+  "data": [
+    {
+      "metricType": "5m",
+      "periods": [
+        {
+          "data": {
+            "wan": {
+              "avgLatency": 16,
+              "download_kbps": 942000,
+              "downtime": 0,
+              "ispAsn": "64496",
+              "ispName": "ispName-f081",
+              "maxLatency": 16,
+              "packetLoss": 0,
+              "upload_kbps": 29000,
+              "uptime": 100
+            }
+          },
+          "metricTime": "2026-12-07T12:05:00Z",
+          "version": "11.1.61"
+        },
+        {
+          "data": {
+            "wan": {
+              "avgLatency": 16,
+              "download_kbps": 942000,
+              "downtime": 0,
+              "ispAsn": "64496",
+              "ispName": "ispName-f081",
+              "maxLatency": 17,
+              "packetLoss": 0,
+              "upload_kbps": 29000,
+              "uptime": 100
+            }
+          },
+          "metricTime": "2026-12-07T12:10:00Z",
+          "version": "11.1.61"
+        },
+        {
+          "data": {
+            "wan": {
+              "avgLatency": 16,
+              "download_kbps": 942000,
+              "downtime": 0,
+              "ispAsn": "64496",
+              "ispName": "ispName-f081",
+              "maxLatency": 16,
+              "packetLoss": 0,
+              "upload_kbps": 29000,
+              "uptime": 100
+            }
+          },
+          "metricTime": "2026-12-07T12:15:00Z",
+          "version": "11.1.61"
+        }
+      ],
+      "hostId": "hostId-e506",
+      "siteId": "434BCD36E6656555DF4398C4"
+    }
+  ],
+  "httpStatusCode": 200,
+  "traceId": "A65727CEB3C10BA4FB055818F5769CA1"
+}

@@ -1,0 +1,70 @@
+{
+  "data": {
+    "key": {
+      "id": "E7B34C56B2F6BDD427CC55DD",
+      "type": "SITE_MANAGER",
+      "expiresAt": "2027-01-16T18:42:31.651Z"
+    },
+    "principal": {
+      "orgId": null,
+      "userId": "3125ac82-ad1a-291c-ce91-b4d7febca49d"
+    },
+    "grants": {
+      "appScope": [],
+      "hosts": {
+        "wildcard": false,
+        "count": 0
+      },
+      "scope": [],
+      "subscriberGroups": {
+        "wildcard": false,
+        "count": 0
+      }
+    },
+    "keyGrants": [
+      {
+        "surface": "site-manager",
+        "access": "read"
+      },
+      {
+        "surface": "connector",
+        "access": "read",
+        "apps": [
+          "innerspace",
+          "protect",
+          "network"
+        ],
+        "hosts": {
+          "wildcard": true,
+          "count": 0
+        }
+      }
+    ],
+    "reach": [
+      {
+        "surface": "site-manager",
+        "allowed": true,
+        "reason": "read grant: only operations that do not change state are admitted",
+        "writes": false
+      },
+      {
+        "surface": "connector",
+        "allowed": true,
+        "reason": "read grant: only GET and HEAD of each application's public integration API (/proxy/{app}/integration/) are admitted; private application APIs need full access",
+        "applications": [
+          "innerspace",
+          "network",
+          "protect"
+        ],
+        "writes": false
+      },
+      {
+        "surface": "mobility",
+        "allowed": false,
+        "reason": "the key holds no mobility grant"
+      }
+    ]
+  },
+  "httpStatusCode": 200,
+  "traceId": "68A0908BB1AB0B02482C81108D3DB1EB"
+}

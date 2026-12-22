@@ -1,0 +1,12 @@
+{
+  "type": "WIRED",
+  "id": "50a503e5-f209-6090-7682-94bcf7e1cc0c",
+  "name": "name-2da0",
+  "connectedAt": "2026-11-27T08:57:44Z",
+  "ipAddress": "192.0.2.170",
+  "macAddress": "02:00:00:93:b2:9c",
+  "uplinkDeviceId": "320aafa4-7f15-15c0-d351-2ef7caf5fc07",
+  "access": {
+    "type": "DEFAULT"
+  }
+}

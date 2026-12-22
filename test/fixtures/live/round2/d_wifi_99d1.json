@@ -1,0 +1,31 @@
+{
+  "type": "STANDARD",
+  "id": "d5733912-2f2a-875e-729e-4a270af3cfa4",
+  "name": "name-19a4",
+  "metadata": {
+    "origin": "USER_DEFINED"
+  },
+  "enabled": true,
+  "network": {
+    "type": "NATIVE"
+  },
+  "securityConfiguration": {
+    "type": "WPA2_PERSONAL",
+    "fastRoamingEnabled": false,
+    "passphrase": "REDACTED"
+  },
+  "multicastToUnicastConversionEnabled": false,
+  "clientIsolationEnabled": false,
+  "hideName": false,
+  "uapsdEnabled": false,
+  "channel2gLockedTo6": false,
+  "dtimPeriod2gLockedTo3": false,
+  "broadcastingFrequenciesGHz": [
+    2.4,
+    5
+  ],
+  "bandSteeringEnabled": true,
+  "arpProxyEnabled": false,
+  "bssTransitionEnabled": true,
+  "advertiseDeviceName": false
+}

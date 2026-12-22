@@ -1,0 +1,35 @@
+{
+  "management": "GATEWAY",
+  "id": "fcefd0c0-8f6e-f30e-de37-5af22e5e0c67",
+  "name": "name-f015",
+  "enabled": true,
+  "vlanId": 2,
+  "metadata": {
+    "origin": "USER_DEFINED"
+  },
+  "isolationEnabled": false,
+  "cellularBackupEnabled": false,
+  "zoneId": "143df051-5e74-0443-198e-e9f09b2f1a2e",
+  "internetAccessEnabled": true,
+  "mdnsForwardingEnabled": true,
+  "ipv4Configuration": {
+    "autoScaleEnabled": true,
+    "hostIpAddress": "192.0.2.133",
+    "prefixLength": 24,
+    "dhcpConfiguration": {
+      "mode": "SERVER",
+      "ipAddressRange": {
+        "start": "192.0.2.107",
+        "stop": "192.0.2.163"
+      },
+      "dnsServerIpAddressesOverride": [
+        "192.0.2.214",
+        "192.0.2.68"
+      ],
+      "leaseTimeSeconds": 86400,
+      "domainName": "domainName-8087",
+      "pingConflictDetectionEnabled": true
+    }
+  },
+  "default": false
+}

@@ -1,0 +1,57 @@
+name: Specs
+
+# Ubiquiti has no feed of new specs, so check each Monday, and open an issue when
+# spec/specs.toml is out of date.
+on:
+  schedule:
+    - cron: "23 14 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+
+      - name: Set up Python
+        run: uv python install
+
+      - name: Install dependencies
+        run: uv sync --locked
+
+      # One issue at a time: a report that changed updates it, with a comment,
+      # as an edit alone notifies no one. The job fails if the check couldn't
+      # finish and found nothing (exit code 2).
+      - name: Check the specs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          code=0
+          uv run python scripts/check_specs.py > report.md || code=$?
+          cat report.md | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$code" -ne 1 ]; then exit "$code"; fi
+          # Python exits with 1 on a crash too, with no report.
+          if [ ! -s report.md ]; then exit 1; fi
+          gh label create "new spec" --color 1D76DB --description "Ubiquiti published or changed a spec" --force
+          issue=$(gh issue list --label "new spec" --state open --limit 1 --json number --jq '.[].number')
+          if [ -z "$issue" ]; then
+            gh issue create --title "Ubiquiti's specs have changed" --body-file report.md --label "new spec" \
+              --assignee "$GITHUB_REPOSITORY_OWNER"
+          elif [ "$(gh issue view "$issue" --json body --jq .body)" != "$(cat report.md)" ]; then
+            gh issue edit "$issue" --body-file report.md
+            gh issue comment "$issue" --body "The specs changed again: the description is up to date."
+          fi

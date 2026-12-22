@@ -1,0 +1,85 @@
+{
+  "offset": 0,
+  "limit": 200,
+  "count": 63,
+  "totalCount": 63,
+  "data": [
+    {
+      "id": "34910920-4cac-43a3-fd12-791dcf9af6de",
+      "enabled": true,
+      "name": "name-5ba6",
+      "index": 2147483647,
+      "action": {
+        "type": "ALLOW",
+        "allowReturnTraffic": true
+      },
+      "source": {
+        "zoneId": "143df051-5e74-0443-198e-e9f09b2f1a2e"
+      },
+      "destination": {
+        "zoneId": "143df051-5e74-0443-198e-e9f09b2f1a2e"
+      },
+      "ipProtocolScope": {
+        "ipVersion": "IPV4_AND_IPV6"
+      },
+      "loggingEnabled": false,
+      "reportFlowEnabled": true,
+      "metadata": {
+        "origin": "SYSTEM_DEFINED",
+        "configurable": true
+      }
+    },
+    {
+      "id": "b40ba2af-9150-3c01-4983-ba4492507714",
+      "enabled": true,
+      "name": "name-4884",
+      "index": 30000,
+      "action": {
+        "type": "BLOCK"
+      },
+      "source": {
+        "zoneId": "143df051-5e74-0443-198e-e9f09b2f1a2e"
+      },
+      "destination": {
+        "zoneId": "60a390d7-20f6-53b9-921d-d1f0ef2ebcee"
+      },
+      "ipProtocolScope": {
+        "ipVersion": "IPV4_AND_IPV6"
+      },
+      "connectionStateFilter": [
+        "INVALID"
+      ],
+      "loggingEnabled": false,
+      "reportFlowEnabled": false,
+      "metadata": {
+        "origin": "SYSTEM_DEFINED",
+        "configurable": true
+      }
+    },
+    {
+      "id": "61b28f45-f328-86e4-9aaa-90cf6e4e371c",
+      "enabled": true,
+      "name": "name-5ba6",
+      "index": 2147483647,
+      "action": {
+        "type": "ALLOW",
+        "allowReturnTraffic": true
+      },
+      "source": {
+        "zoneId": "143df051-5e74-0443-198e-e9f09b2f1a2e"
+      },
+      "destination": {
+        "zoneId": "60a390d7-20f6-53b9-921d-d1f0ef2ebcee"
+      },
+      "ipProtocolScope": {
+        "ipVersion": "IPV4_AND_IPV6"
+      },
+      "loggingEnabled": false,
+      "reportFlowEnabled": true,
+      "metadata": {
+        "origin": "SYSTEM_DEFINED",
+        "configurable": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "id": "66e5a590-bbfc-3f41-234d-4f896a19f322",
+  "enabled": true,
+  "name": "name-3e18",
+  "index": 30005,
+  "action": {
+    "type": "ALLOW",
+    "allowReturnTraffic": true
+  },
+  "source": {
+    "zoneId": "60a390d7-20f6-53b9-921d-d1f0ef2ebcee",
+    "trafficFilter": {
+      "type": "PORT",
+      "portFilter": {
+        "type": "PORTS",
+        "matchOpposite": false,
+        "items": [
+          {
+            "type": "PORT_NUMBER",
+            "value": 547
+          }
+        ]
+      }
+    }
+  },
+  "destination": {
+    "zoneId": "2ab904e1-ebf3-5963-cad5-b0b1a10bdc27",
+    "trafficFilter": {
+      "type": "PORT",
+      "portFilter": {
+        "type": "PORTS",
+        "matchOpposite": false,
+        "items": [
+          {
+            "type": "PORT_NUMBER",
+            "value": 546
+          }
+        ]
+      }
+    }
+  },
+  "ipProtocolScope": {
+    "ipVersion": "IPV6",
+    "protocolFilter": {
+      "type": "NAMED_PROTOCOL",
+      "protocol": {
+        "name": "UDP"
+      },
+      "matchOpposite": false
+    }
+  },
+  "loggingEnabled": false,
+  "reportFlowEnabled": true,
+  "metadata": {
+    "origin": "SYSTEM_DEFINED",
+    "configurable": true
+  }
+}

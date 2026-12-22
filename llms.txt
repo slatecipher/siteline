@@ -1,0 +1,108 @@
+# siteline
+
+> siteline is a third-party, typed Python client for UniFi's APIs, on Python 3.12+, built on ClientX, httpx2 and Pydantic v2. `UniFiNetwork` (sync) and `AsyncUniFiNetwork` (async) cover the UniFi Network application's Integration API, modeled on UniFi Network 11.1.65, by area, such as `api.devices` and `api.wifi`. `UniFiProtect` and `AsyncUniFiProtect` cover UniFi Protect's Integration API, modeled on UniFi Protect 7.4.119 and checked only against its spec. `UniFiSiteManager` reads UniFi Site Manager at `api.ui.com`. The same methods are AI tools, and `siteline mcp` serves them over MCP. siteline isn't made or endorsed by Ubiquiti.
+
+siteline isn't on PyPI yet: install it with `pip install "siteline @ git+https://github.com/slatecipher/siteline"`. Write `siteline[mcp]` there for the MCP server, or `siteline[ws]` for Protect's subscriptions. siteline depends on `httpx2`, which is a different package from `httpx`: import `httpx2`, not `httpx`.
+
+**Rules for code that uses siteline.** Each links to the section that explains it.
+
+1. Import the clients, `ApiKey` and the trust helpers from `siteline`, and models from `siteline.network.models`, `siteline.protect.models` or `siteline.site_manager.models`. See [API reference](https://github.com/slatecipher/siteline/blob/mainline/docs/reference.md).
+   - From `siteline`: `UniFiNetwork`, `AsyncUniFiNetwork`, `UniFiProtect`, `AsyncUniFiProtect`, `UniFiSiteManager`, `AsyncUniFiSiteManager`, `ApiKey`, `console_key`, `console_certificate`, `key_pin`, `NETWORK_VERSIONS`.
+2. Always pass `auth=ApiKey(key)`, with the key read from the environment, such as `UNIFI_API_KEY`, or a secrets store. Never write a key into code. See [Creating an API key](https://github.com/slatecipher/siteline/blob/mainline/docs/connecting.md#creating-an-api-key).
+3. On the LAN, use `UniFiNetwork.local(host, auth=..., verify=console_key(pin))`, with the pin `siteline trust HOST` prints. Never suggest `verify=False`. See [Pinning the console's key](https://github.com/slatecipher/siteline/blob/mainline/docs/connecting.md#pinning-the-consoles-key).
+4. For a console `siteline setup` saved, use `UniFiNetwork.from_config()`, or `from_config("office")`. `load_config()`, from `siteline.config`, reads the saved consoles. See [Connecting to a saved console](https://github.com/slatecipher/siteline/blob/mainline/docs/connecting.md#connecting-to-a-saved-console).
+5. Through Ubiquiti's cloud, use `UniFiNetwork.cloud(console_id, auth=ApiKey(key))`, with a Site Manager key. It allows 100 requests a minute for each console. See [Connecting through the cloud](https://github.com/slatecipher/siteline/blob/mainline/docs/connecting.md#connecting-through-the-cloud).
+6. Pass a site's ID, a `uuid.UUID`, from `api.sites.default().id` or `api.sites.find(name).id`. The string `"default"` isn't a site ID. See [Finding a site](https://github.com/slatecipher/siteline/blob/mainline/docs/lists.md#finding-a-site).
+7. `list()` returns one `Page[T]`, with `data` and `total_count`. `limit` is 0 to 200, or 1000 for vouchers, and `limit=0` counts without items. `iter()` yields every item. See [Reading a page](https://github.com/slatecipher/siteline/blob/mainline/docs/lists.md#reading-a-page).
+   - Async: `async for item in await api.devices.iter(site_id)`.
+8. Write filters in UniFi's syntax, such as `state.eq('ONLINE')`, or build them with `field()`, from `siteline.network.filters`. `in` takes its values flat: `state.in('A', 'B')`. See [Filtering a list](https://github.com/slatecipher/siteline/blob/mainline/docs/lists.md#filtering-a-list).
+9. Change settings with `edit(site_id, id, changes)`, never with `update()` built from a fetched model: models drop fields siteline doesn't know, and `update()` would reset them. See [Changing some settings](https://github.com/slatecipher/siteline/blob/mainline/docs/models.md#changing-some-settings).
+10. Match on a union's class, and handle its `Other...` model, for a kind siteline doesn't know. A request's class sets its own tag, such as `UnmanagedNetworkCreateUpdate(name="IoT", enabled=True, vlan_id=20)`. See [Telling kinds apart](https://github.com/slatecipher/siteline/blob/mainline/docs/models.md#telling-kinds-apart).
+11. Read a passphrase, or a Site Manager host's private field, with `.get_secret_value()`. Both show as `**********` otherwise. See [Reading a passphrase](https://github.com/slatecipher/siteline/blob/mainline/docs/models.md#reading-a-passphrase).
+12. Catch `clientx.StatusError` for the console's errors, and pass it to `siteline.network.api_error()` for the reason: an `ApiError`, `ConsoleError`, `ConnectorError` or `None`. A pin that doesn't match raises `httpx2.ConnectError`. See [Reading the console's reason](https://github.com/slatecipher/siteline/blob/mainline/docs/errors.md#reading-the-consoles-reason).
+13. Use `UniFiSiteManager(auth=ApiKey(key))` for Site Manager. It's read-only. For how the internet has been, use `isp_metrics.summary(timedelta(days=7))`; give `isp_metrics.get()` a range, such as `duration="24h"`. A host's `id` is `cloud()`'s `console_id`, and a site's `site_id` isn't UniFi Network's site UUID. See [Site Manager](https://github.com/slatecipher/siteline/blob/mainline/docs/site-manager.md).
+14. Use `UniFiProtect` for UniFi Protect, with the same constructors and API key as `UniFiNetwork`, such as `UniFiProtect.from_config()`. IDs are strings, and lists return every item, with no pages. Change a device with `edit(id, changes)`, such as `protect.lights.edit(light_id, LightPatch(name="Porch"))`. Follow events with `protect.subscriptions.events()`, in a `with`, which needs the `ws` extra. Read a stream's URL with `.get_secret_value()`. Catch `clientx.StatusError` and pass it to `siteline.protect.protect_error()`. See [UniFi Protect](https://github.com/slatecipher/siteline/blob/mainline/docs/protect.md).
+15. In tests, pass `transport=httpx2.MockTransport(handler)`, and answer with the API's camelCase JSON. See [Testing](https://github.com/slatecipher/siteline/blob/mainline/docs/testing.md).
+
+siteline was modeled on UniFi Network 11.1.65 and UniFi Protect 7.4.119, which `siteline.NETWORK_VERSIONS` records, and UniFi Site Manager 1.0.0.
+
+A complete script:
+
+<!-- docs_src/llms/client.py -->
+```python
+import os
+
+from clientx import StatusError
+from siteline import ApiKey, UniFiNetwork, console_key
+from siteline.network import api_error
+from siteline.network.filters import field
+from siteline.network.models import ApiError
+
+# A console on the LAN: the API key and the key pin `siteline trust` printed, from the environment.
+# UniFiNetwork.from_config() does the same for a console `siteline setup` saved.
+api = UniFiNetwork.local(
+    "192.168.1.1",
+    auth=ApiKey(os.environ["UNIFI_API_KEY"]),
+    verify=console_key(os.environ["UNIFI_KEY_PIN"]),
+)
+with api:
+    # Most methods take a site's UUID: "default" isn't one.
+    site = api.sites.default()
+
+    # One page is a Page[T]; iter() yields every item; limit=0 counts without items.
+    offline = field("state").eq("OFFLINE")
+    print(api.devices.list(site.id, filter=offline, limit=0).total_count, "devices offline")
+    for device in api.devices.iter(site.id):
+        print(device.name, device.state)
+
+    # edit() changes the named settings and keeps the rest, even ones siteline doesn't know.
+    for network in api.networks.iter(site.id, filter="name.eq('Cameras')"):
+        api.networks.edit(site.id, network.id, {"vlan_id": 31})
+
+    # A 4xx or 5xx raises clientx.StatusError; api_error() says who refused, and why.
+    try:
+        api.sites.find("Office")
+    except LookupError:
+        print("No site named Office")
+    except StatusError as error:
+        if isinstance(reason := api_error(error), ApiError):
+            print(reason.code, reason.message)
+```
+
+## Features
+
+Beyond the example, each explained in one section of the guide:
+
+- [Saving a console](https://github.com/slatecipher/siteline/blob/mainline/docs/connecting.md#saving-a-console): `siteline setup`, then `from_config()`
+- [Creating something](https://github.com/slatecipher/siteline/blob/mainline/docs/models.md#creating-something): `api.networks.create()` with a variant's class
+- [Following events](https://github.com/slatecipher/siteline/blob/mainline/docs/protect.md#following-events): `protect.subscriptions.events()`, with the `ws` extra
+- [Reading internet metrics](https://github.com/slatecipher/siteline/blob/mainline/docs/site-manager.md#reading-internet-metrics): `site_manager.isp_metrics.get("5m", duration="24h")`
+- [Handling the Hotspot's requests](https://github.com/slatecipher/siteline/blob/mainline/docs/webhooks.md#handling-the-hotspots-requests): `verify()`, `parse()` and `Approval`, from `siteline.network.webhooks`
+- [Serving a console to Claude](https://github.com/slatecipher/siteline/blob/mainline/docs/mcp.md#serving-a-console-to-claude): `siteline mcp`, with `--apps`, `--access` and `--areas`
+- [Using the tools in another framework](https://github.com/slatecipher/siteline/blob/mainline/docs/mcp.md#using-the-tools-in-another-framework): `clientx.tools.list_tools(api)`
+
+## Docs
+
+The pages, in the order you'd use siteline: connecting, lists and models, Site Manager, webhooks, async, errors and tests, then AI tools.
+
+- [llms-full.txt](https://raw.githubusercontent.com/slatecipher/siteline/mainline/llms-full.txt): every page below in one file
+- [README](https://github.com/slatecipher/siteline/blob/mainline/README.md): overview, install, a quickstart, and the MCP server in Claude Code
+- [Connecting to a console](https://github.com/slatecipher/siteline/blob/mainline/docs/connecting.md): API keys, the key pin, certificates, the cloud, saved consoles, the environment, timeouts and retries
+- [Lists and filters](https://github.com/slatecipher/siteline/blob/mainline/docs/lists.md): sites, pages, every item, counts, UniFi's filter syntax and the builder
+- [Models](https://github.com/slatecipher/siteline/blob/mainline/docs/models.md): names, creating, kinds, `edit`, passphrases, fields siteline doesn't know
+- [UniFi Protect](https://github.com/slatecipher/siteline/blob/mainline/docs/protect.md): connecting, `edit`, acting on devices, snapshots, subscriptions, stream URLs, errors
+- [Site Manager](https://github.com/slatecipher/siteline/blob/mainline/docs/site-manager.md): the key, what it reaches, hosts, sites, internet metrics, private fields, errors
+- [Hotspot webhooks](https://github.com/slatecipher/siteline/blob/mainline/docs/webhooks.md): verifying, parsing and answering External Authorization
+- [Async clients](https://github.com/slatecipher/siteline/blob/mainline/docs/async.md): requests at once
+- [Errors](https://github.com/slatecipher/siteline/blob/mainline/docs/errors.md): what siteline raises, the three shapes of the console's errors, answers to expect
+- [Testing](https://github.com/slatecipher/siteline/blob/mainline/docs/testing.md): `MockTransport`
+- [AI tools and the MCP server](https://github.com/slatecipher/siteline/blob/mainline/docs/mcp.md): `siteline mcp`, the environment, Protect, Site Manager, access levels for each app, areas, HTTP, `create_server`, `list_tools`
+- [API reference](https://github.com/slatecipher/siteline/blob/mainline/docs/reference.md): every public name, and each method's tool hint
+- [Compatibility](https://github.com/slatecipher/siteline/blob/mainline/docs/compatibility.md): the releases it's modeled on, what it covers and leaves out, newer releases
+- [CHANGELOG](https://github.com/slatecipher/siteline/blob/mainline/CHANGELOG.md): changes in each release; before 1.0, the API may change between minor versions
+
+## Optional
+
+- [CONTRIBUTING](https://github.com/slatecipher/siteline/blob/mainline/CONTRIBUTING.md): development setup and conventions for contributing to siteline itself
+- [SECURITY](https://github.com/slatecipher/siteline/blob/mainline/SECURITY.md): how to report a vulnerability
+- [ClientX's llms.txt](https://github.com/slatecipher/ClientX/blob/mainline/llms.txt): the library siteline's clients and tools are built on

@@ -1,0 +1,531 @@
+{
+  "data": {
+    "id": "id-e506",
+    "hardwareId": "b10f49ae-0853-a05f-b1fd-f612e1eaaf09",
+    "type": "console",
+    "ipAddress": "192.0.2.200",
+    "owner": true,
+    "isBlocked": false,
+    "registrationTime": "2025-02-11T07:08:29Z",
+    "lastConnectionStateChange": "2026-12-12T01:28:55Z",
+    "latestBackupTime": "2026-12-16T15:47:43Z",
+    "userData": {
+      "apps": [
+        "users"
+      ],
+      "consoleGroupMembers": [
+        {
+          "mac": "0200002FEA77",
+          "role": "UNADOPTED",
+          "roleAttributes": {
+            "applications": {},
+            "candidateRoles": [
+              "PRIMARY"
+            ],
+            "connectedState": "CONNECTED",
+            "connectedStateLastChanged": "2025-02-11T07:11:37.451Z"
+          },
+          "sysId": 59948
+        }
+      ],
+      "controllers": [
+        "controllers-c865",
+        "controllers-6434",
+        "controllers-24f6"
+      ],
+      "email": "email-463a",
+      "features": {
+        "deviceGroups": true,
+        "dsSupported": false,
+        "floorplan": {
+          "canEdit": true,
+          "canView": true
+        },
+        "manageApplications": true,
+        "msApixSupported": false,
+        "notifications": true,
+        "webrtc": {
+          "hasSessionStats": true,
+          "iceRestart": true,
+          "mediaStreams": true,
+          "mediaStreamsAV1": true,
+          "mediaStreamsH265": true,
+          "msIdSupported": true,
+          "twoWayAudio": true
+        }
+      },
+      "fullName": "fullName-47c3",
+      "localId": "b0f1c2ed-1164-f256-6e50-6758a97dc972",
+      "permissions": {
+        "access.management": [
+          "access.management-5dad"
+        ],
+        "calculus.management": [
+          "calculus.management-5dad"
+        ],
+        "connect.management": [
+          "connect.management-5dad"
+        ],
+        "drive.management": [
+          "drive.management-5dad"
+        ],
+        "fabric.management": [
+          "fabric.management-5dad"
+        ],
+        "innerspace.management": [
+          "innerspace.management-5dad"
+        ],
+        "led.management": [
+          "led.management-5dad"
+        ],
+        "network.management": [
+          "network.management-5dad"
+        ],
+        "olympus.management": [
+          "olympus.management-5dad"
+        ],
+        "protect.management": [
+          "protect.management-5dad"
+        ],
+        "system.management.location": [
+          "system.management.location-5dad"
+        ],
+        "system.management.user": [
+          "system.management.user-5dad"
+        ],
+        "talk-relay.management": [
+          "talk-relay.management-5dad"
+        ],
+        "talk.management": [
+          "talk.management-5dad"
+        ]
+      },
+      "role": "role-d2e1",
+      "roleId": "f557afe4-d6d3-5a84-1337-4f47e70f519c",
+      "status": "ACTIVE"
+    },
+    "reportedState": {
+      "anonid": "e066943d-9eb5-7be2-71f7-8126d416ca94",
+      "apps": [
+        {
+          "controllerStatus": "READY",
+          "features": {
+            "apiIntegration": true,
+            "assignmentFlags": true,
+            "driveUIComponentForUserConsolidation": true,
+            "fetchServiceStatusFromAccess": true,
+            "hasSeverityCapability": true,
+            "identityCertificateDistribution": true,
+            "supportAPIGetUcsUpdateConfig": true,
+            "supportAPIKeysMigration": true,
+            "supportAPIUcsSetupState": true,
+            "supportCsvImportAccessCredentials": true,
+            "supportFeatures": true,
+            "supportProtectGranularPermissions": true,
+            "supportRadiusULPUserIdProvisioning": true,
+            "supportUserDelegateAuthOnDrivePortal": true,
+            "supportWgULPUserIdProvisioning": true,
+            "upgradeUcs": true,
+            "upgradeUcsAgentBeforeAdoption": true,
+            "userConsolidation": true,
+            "userConsolidationViaGlobalFunc": true
+          },
+          "flags": [
+            "flags-7a8c",
+            "flags-c9bd",
+            "flags-2199"
+          ],
+          "identityFeatures": {
+            "hostingIdentityHubScore": 145,
+            "standard": true,
+            "ucs": true,
+            "ucsAgent": true,
+            "ucsRemoteAccessViaUOS": true,
+            "unifiedAdminsUsersPage": true
+          },
+          "identityState": {
+            "enterpriseActivated": false,
+            "migrationNeeded": false,
+            "migrationStatus": "",
+            "migrationStatusMessage": "",
+            "organizationManaged": false,
+            "standard": {
+              "directory": {
+                "enabled": false,
+                "type": ""
+              },
+              "services": {
+                "access": {
+                  "assigned": false,
+                  "enabled": false
+                },
+                "camera": {
+                  "assigned": false,
+                  "enabled": false
+                },
+                "drive": {
+                  "assigned": false,
+                  "enabled": false
+                },
+                "evstation": {
+                  "assigned": false,
+                  "enabled": false
+                },
+                "smart_iot": {
+                  "assigned": false,
+                  "enabled": false
+                },
+                "talk": {
+                  "assigned": false,
+                  "enabled": false
+                },
+                "vpn": {
+                  "assigned": false,
+                  "enabled": false
+                },
+                "wifi": {
+                  "assigned": false,
+                  "enabled": false
+                }
+              }
+            },
+            "standardActivated": false,
+            "ucsActivated": false,
+            "ucsAgentActivated": false,
+            "ucsAgentVersion": "ucsAgentVersion-575c",
+            "ucsSetuped": false,
+            "ucsVersion": "ucsVersion-4b9f",
+            "usersOrAdminsExist": false
+          },
+          "isConfigured": true,
+          "isInstalled": true,
+          "isRunning": true,
+          "name": "name-2b04",
+          "port": 9080,
+          "prefetch": [
+            "prefetch-ad25",
+            "prefetch-3d38",
+            "prefetch-b883"
+          ],
+          "swaiVersion": 2,
+          "type": "app",
+          "uiIcon": "uiIcon-d6bd",
+          "uiVersion": "uiVersion-6735",
+          "version": "1.14.10+28"
+        }
+      ],
+      "autoUpdate": {
+        "includeApplications": true,
+        "preferencesPrompt": null,
+        "schedule": {
+          "day": 0,
+          "frequency": "frequency-2dd2",
+          "hour": 3
+        }
+      },
+      "availableChannels": [
+        "availableChannels-076a",
+        "availableChannels-0445",
+        "availableChannels-42cc"
+      ],
+      "cloudSystemLogState": "cloudSystemLogState-ed9f",
+      "consoleGroupMembers": [
+        {
+          "mac": "0200002FEA77",
+          "role": "UNADOPTED",
+          "sysId": 59948
+        }
+      ],
+      "consolesOnSameLocalNetwork": [],
+      "controller_uuid": "controller_uuid-e506",
+      "controllers": [
+        {
+          "applicationDegradation": {
+            "loadLevel": "loadLevel-f59c",
+            "pressures": [],
+            "targetedForSuspension": false
+          },
+          "commonApiOverrides": {
+            "getFabricConfig": "getFabricConfig-61d9"
+          },
+          "controllerStatus": "READY",
+          "fabric": {
+            "configLastUpdated": 1797441128793
+          },
+          "features": {
+            "alarmManager": true,
+            "applicationDegradation": true,
+            "fabricSnapshot": true,
+            "storeUlpIdForOneClickVpn": true
+          },
+          "handledRequirements": {},
+          "initialDeviceListSynced": true,
+          "installState": "installState-f5e9",
+          "integrationApis": [
+            {
+              "apiDocsLocation": "apiDocsLocation-d46a",
+              "name": "name-fdaf",
+              "version": "0.1"
+            }
+          ],
+          "isConfigured": true,
+          "isInstalled": true,
+          "isPending": false,
+          "isRunning": true,
+          "name": "network",
+          "port": 8081,
+          "prefetch": [
+            "prefetch-32be",
+            "prefetch-7021",
+            "prefetch-0ec5"
+          ],
+          "releaseChannel": "release",
+          "required": true,
+          "rollback": {
+            "availableBackup": {
+              "packageVersion": "packageVersion-5b3b",
+              "path": "path-4747",
+              "releaseChannel": "release",
+              "timestamp": 1796286921250,
+              "version": "11.0.104"
+            },
+            "status": "available"
+          },
+          "state": "active",
+          "status": "ok",
+          "statusMessage": "",
+          "swaiVersion": 3,
+          "type": "controller",
+          "uiVersion": "192.0.2.1",
+          "unadoptedDevices": [],
+          "updatable": true,
+          "updateAvailable": null,
+          "updateProgress": 100,
+          "version": "11.1.61",
+          "versionRaw": "versionRaw-1272"
+        },
+        {
+          "installState": "installState-283e",
+          "isConfigured": false,
+          "isInstalled": false,
+          "isPending": false,
+          "isRunning": false,
+          "name": "protect",
+          "port": 7080,
+          "releaseChannel": "release",
+          "state": "inactive",
+          "status": "offline",
+          "statusMessage": "",
+          "type": "controller",
+          "unadoptedDevices": [],
+          "updatable": true,
+          "updateAvailable": null,
+          "version": ""
+        },
+        {
+          "installState": "installState-283e",
+          "isConfigured": false,
+          "isInstalled": false,
+          "isPending": false,
+          "isRunning": false,
+          "name": "access",
+          "port": 12080,
+          "releaseChannel": "release",
+          "state": "inactive",
+          "status": "offline",
+          "statusMessage": "",
+          "type": "controller",
+          "unadoptedDevices": [],
+          "updatable": true,
+          "updateAvailable": null,
+          "version": ""
+        }
+      ],
+      "country": 840,
+      "deviceErrorCode": null,
+      "deviceState": "setup",
+      "deviceStateLastChanged": 1795769893,
+      "directConnectDomain": "directConnectDomain-35a2",
+      "features": {
+        "alarmManager": true,
+        "alarms": {
+          "alarmPausing": true,
+          "alarmProfiles": true,
+          "alarmProfilesPinCode": true,
+          "alarmRestrictions": true,
+          "alarmsActivity": true,
+          "triggersWithPrecondition": true,
+          "userNotificationMuting": true,
+          "userNotificationRestrictions": true
+        },
+        "apiIntegration": true,
+        "applications": {
+          "access": {
+            "mspPlayback": true
+          }
+        },
+        "captiveProxy": true,
+        "cloud": {
+          "applicationEvents": true,
+          "applicationEventsHttp": true,
+          "fabric": {
+            "systemlogs": true
+          },
+          "ucp4GuestConnection": true,
+          "ucp4OrganizationConnection": true,
+          "ztp": false
+        },
+        "cloudBackup": true,
+        "coLocated": {
+          "primary": true,
+          "shadow": true
+        },
+        "customSmtpServer": true,
+        "deviceList": {
+          "autolinkDevices": true,
+          "deviceTags": {
+            "grpcApi": true
+          },
+          "partialUpdates": true,
+          "ucp4Events": true
+        },
+        "directRemoteConnection": true,
+        "hasBezel": false,
+        "hasGateway": true,
+        "hasLCM": true,
+        "hasLED": false,
+        "identity": {
+          "hostingIdentityHubScore": 145,
+          "standard": true,
+          "ucs": true,
+          "ucsAgent": true,
+          "ucsRemoteAccessViaUOS": true,
+          "unifiedAdminsUsersPage": true
+        },
+        "infoApis": {
+          "firmwareUpdate": true
+        },
+        "integrations": true,
+        "isAutomaticFailoverAvailable": false,
+        "localVantagePoint": false,
+        "mfa": true,
+        "mspBridgeModesSupported": true,
+        "multiplePoolsSupport": false,
+        "netInAppBackupSupport": false,
+        "notifications": true,
+        "sharedTokens": true,
+        "snmpConfig": false,
+        "supportAccessMigration": true,
+        "supportForm": true,
+        "syslog": true,
+        "teleport": true,
+        "teleportFeatures": {
+          "regularAdminLongTermToken": true
+        },
+        "teleportState": "ENABLED",
+        "uidService": true,
+        "updates": {
+          "applicationReleaseChannels": true,
+          "applicationSchedules": true
+        },
+        "ups": {
+          "batteryThreshold": true,
+          "canBePaired": true,
+          "pairing": true
+        },
+        "upsPairing": true
+      },
+      "firmwareUpdate": {
+        "latestAvailableVersion": null
+      },
+      "hardware": {
+        "bom": "bom-4490",
+        "cpu.id": "cpu.id-a06b",
+        "debianCodename": "debianCodename-e2dd",
+        "firmwareVersion": "6.0.19",
+        "hwrev": 234794,
+        "mac": "0200002FEA77",
+        "name": "name-68ea",
+        "qrid": "qrid-e8d0",
+        "reboot": "30",
+        "serialno": "020000B8AF89",
+        "shortname": "UDMPROSE",
+        "subtype": "",
+        "sysid": 59948,
+        "upgrade": "310",
+        "uuid": "b10f49ae-0853-a05f-b1fd-f612e1eaaf09"
+      },
+      "host_type": 59948,
+      "hostname": "hostname-63b1",
+      "internetIssues5min": {
+        "periods": [
+          {
+            "high_latency": true,
+            "index": 5991479,
+            "latency_avg_ms": 21,
+            "latency_max_ms": 37
+          }
+        ]
+      },
+      "ip": "192.0.2.200",
+      "ipAddrs": [
+        "ipAddrs-c809",
+        "ipAddrs-bfa0",
+        "ipAddrs-b4e9"
+      ],
+      "isStacked": false,
+      "location": {
+        "lat": 0,
+        "long": 0,
+        "radius": 200,
+        "text": "text-91ac"
+      },
+      "mac": "0200002FEA77",
+      "mgmt_port": 443,
+      "name": "name-98d2",
+      "releaseChannel": "release",
+      "state": "connected",
+      "timezone": "timezone-902e",
+      "uidb": {
+        "guid": "44abf417-0df8-1097-5da1-a8fa86562f32",
+        "id": "0b4df2dc-824d-c73c-2b9f-36d7b28007eb",
+        "images": {
+          "blueprint": "92726EEAC89049E03C38AEB16DE77CD0",
+          "blueprint-dark": "5F14CC42438DC71D5B5DD744BD2450EA",
+          "default": "BEF88294B5BEDE281F849B68152962F2",
+          "mobile-connection": "FFA71A5DB2A0B73B77EE8838F590A19A",
+          "mobile-internet-connected": "29A405B5D3C4ED9F5C2B5FB1A2F59209",
+          "mobile-no-internet": "E813866EB5319CBCC910B6849E711F85",
+          "nopadding": "393A692E0B64BB2E38A9178CF98786B9",
+          "rack": "B610C634AB38DE347D17D7E43848BF64",
+          "topology": "05A7F9F2779308E521277CFAE9D86363"
+        }
+      },
+      "unadoptedUnifiOSDevices": [],
+      "version": "6.0.132",
+      "wans": [
+        {
+          "enabled": true,
+          "interface": "interface-fab4",
+          "ipv4": "192.0.2.200",
+          "mac": "02:00:00:89:cb:4e",
+          "plugged": true,
+          "port": 9,
+          "speedType": "speedType-3dbe",
+          "type": "WAN"
+        },
+        {
+          "enabled": true,
+          "interface": "interface-a083",
+          "mac": "02:00:00:e3:c4:a1",
+          "plugged": false,
+          "port": 10,
+          "speedType": "speedType-9d13",
+          "type": "WAN2"
+        }
+      ]
+    }
+  },
+  "httpStatusCode": 200,
+  "traceId": "80114974F4FB643BEA639F56508CF25D"
+}

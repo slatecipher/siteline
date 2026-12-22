@@ -1,0 +1,38 @@
+{
+  "offset": 0,
+  "limit": 25,
+  "count": 6,
+  "totalCount": 6,
+  "data": [
+    {
+      "id": "2ab904e1-ebf3-5963-cad5-b0b1a10bdc27",
+      "name": "name-0a2e",
+      "networkIds": [],
+      "metadata": {
+        "origin": "SYSTEM_DEFINED",
+        "configurable": false
+      }
+    },
+    {
+      "id": "4270fc08-8315-2782-a8a0-27ea9d18bd87",
+      "name": "name-7789",
+      "networkIds": [],
+      "metadata": {
+        "origin": "SYSTEM_DEFINED",
+        "configurable": true
+      }
+    },
+    {
+      "id": "143df051-5e74-0443-198e-e9f09b2f1a2e",
+      "name": "name-8282",
+      "networkIds": [
+        "3a400473-0c17-4d0d-7122-add4d20a8546",
+        "fcefd0c0-8f6e-f30e-de37-5af22e5e0c67"
+      ],
+      "metadata": {
+        "origin": "SYSTEM_DEFINED",
+        "configurable": true
+      }
+    }
+  ]
+}

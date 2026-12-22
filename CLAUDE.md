@@ -1,0 +1,67 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project
+
+siteline is a third-party, typed Python client for UniFi's APIs, built on [ClientX](https://github.com/slatecipher/ClientX). Each API has its own package: `siteline.network` for the UniFi Network application's Integration API (modeled on UniFi Network 11.1.65), `siteline.protect` for UniFi Protect's (7.4.119, checked against its spec only), and `siteline.site_manager` for UniFi Site Manager 1.0.0 (`api.ui.com`, read-only). Python 3.12+. Pre-1.0. Sync (`UniFiNetwork`) and async (`AsyncUniFiNetwork`) clients ship together. It isn't made or endorsed by Ubiquiti: never call it official.
+
+## Commands
+
+```bash
+uv sync --all-groups --reinstall-package siteline   # install; rerun after changing pyproject.toml
+make check            # lint + typecheck + test (95% coverage gate) + conformance
+make lint             # ruff format + ruff check --fix on src, test, docs_src and scripts, then make docs
+make typecheck        # pyright, strict on src, docs_src and scripts; gates CI
+make typecheck-tests  # pyright on test/, standard mode; advisory in CI
+make specs            # download the specs spec/specs.toml lists; test, models and conformance run it first
+make specs-check      # report specs Ubiquiti has published or changed since; specs.yml runs it weekly and opens an issue
+make models           # regenerate the models in src/siteline/network/models/ from spec/
+make conformance      # check the clients against spec/, less what conformance.toml records
+make docs             # copy the samples into the pages, fill docs/reference.md's api blocks, join llms-full.txt
+make test-live        # read-only checks against a real console; see test/live/README.md
+make release-pr       # maintainer: open the release PR and its draft release (CONTRIBUTING.md's Releasing)
+uv run pytest test/test_filters.py::test_name --no-cov   # one test, without coverage
+```
+
+- Ruff wraps code at 120 columns, and docstrings and comments at 80 (W505). `make lint` doesn't fix W505: rewrap by hand. Samples in `docs_src/` wrap at 100.
+- The specs in `spec/` are Ubiquiti's and never committed (`.gitignore`): `spec/specs.toml` lists each one's URL and SHA-256, and `scripts/fetch_specs.py` (`make specs`) downloads them, as `spec/network.json` and so on. A new version changes only its entry there, then `NETWORK_VERSIONS` and the docs: the file it replaces is kept as `spec/network.previous.json`, for `devkit spec changes`. A plain `uv run pytest` stops with "Run `make specs`" while one is missing.
+- `notes/` (research, design, journal, ClientX issue drafts, redacted live samples) is a local record, excluded from git (`.git/info/exclude`) and from ruff: it may be missing, so nothing in the repository may depend on it, and nothing committed should point into it. Cite ClientX issues by number.
+
+## Layout
+
+`src/siteline/` holds what every API shares (`_auth.py`, `_tls.py`, `_model_base.py`, `_config.py`, `_console.py`, `mcp.py`, `_cli/`); each API is a package beside them, with its client, `_resources/` and `models/`. Network's, `network/`:
+
+- `network/models/`: one generated module per area, `_devices.py` and the like, named as in `_resources/` (the spec's tag, through `AREAS`), and `_common.py` for a model two areas reach; `_common.py` never imports an area. `scripts/gen_models.py` writes them (a stopgap until ClientX's generator can do it; its docstring names the issues) and ruff formats them: never edit them by hand, as `test_models.py` regenerates and compares. `_index.py` (generated) maps each name to its module: `models/__init__.py` loads a model on first use through `__getattr__`, and imports them all only for type checkers. Never import a generated module eagerly from `siteline/__init__.py`, `_client.py` or `models/__init__.py`: `test_client.py` checks that `import siteline` loads none. Hand-written: `_page.py` (`Page[T]`), `_errors.py` (`ApiError`, `ConnectorError`, `ConsoleError`). All re-exported from `siteline.network.models`, with `ApiModel`, `Secret` and `tag_of` from the shared `siteline/_model_base.py`. The script is generic: each API is an `Api` in its `APIS` (spec, package, areas, renames, docstrings for tools, spec omissions, redacted fields), and everything else follows the spec's shapes, never the API's name, so a new UniFi spec needs only an entry. `--spec`, `--package` and `--output` try a spec with no entry.
+- Models drop undeclared fields (pydantic's default), so only declared fields, with secrets masked, reach AI tools. Drift is caught by `test_models.py`, which round-trips every live sample and compares. Don't set `extra="allow"`.
+- Unions are open: a callable discriminator (`tag_of`) sends an unknown tag to an `Other...` model, whose tag schema excludes the known tags (`not: enum`) so the JSON Schema's `oneOf` stays valid for MCP output checks. Request bodies are plain unions (ClientX wraps a discriminated-union body: ClientX #277).
+- Secrets (`passphrase`, `password`) are `Secret`: dumped as `**********` unless the context has `REVEAL_SECRETS`, which only the write endpoints' `dump_options` set.
+- `network/_resources/`: one module per area, sync `Resource` and async `AsyncResource` side by side, each tagged with its area. Method order: `get`, writes, `iter` (paginated, not a tool), `list` last. Actions are private raw endpoints (`_act`) behind `@tool` methods.
+- `network/_client.py`: `UniFiNetwork`/`AsyncUniFiNetwork`, whose `local()`, `cloud()` and `from_config()` come from `_console.py`'s `ConsoleApp`, which every app on a console shares: a subclass names its app (`_app = "network"`), which sets its path. Every resource is mounted with ClientX's `lazy_resource`, so `import siteline` sets up no endpoint (0.3 s on the Pi, from 1.6 s): mount a new one the same way, and import its class under `TYPE_CHECKING` only. There's no read-only guard for now: the tool filter in `mcp.py` is the only control on what a model can call.
+- `_constants.py`: values every API's clients share: the User-Agent, `api.ui.com` and the connector's URL, timeout and retry, the console's app path (`/proxy/{app}/integration/v1`), the `verify=False` warning, and the tool hints `ADDS`, `CHANGES`, `READS`. Values only: the console apps' shared constructors are in `_console.py`.
+- `_tls.py`: `console_key(pin)` (checks the SPKI SHA-256 right after the handshake, before any request byte) and `console_certificate(pem)`. `cryptography` reads the certificate (the key, its name and expiry); never parse DER by hand.
+- `_config.py` (public in `config.py`): saved consoles, by name, in `config.toml` (address, key pin) and `credentials.toml` (API key), written 0600 in one step; `load_config()` reads only the files. Follows gravitywell's `_config.py`.
+- `network/filters.py`, `network/webhooks.py`, `network/_edit.py` (`edit()`), `network/_errors.py` (`api_error`). Shared: `mcp.py` (`create_server`, `Access`: one server for a console's apps, `network=` and `protect=`, each tool named with its app first, `network_devices_list`, as `list_tools()` doesn't; areas are `network.devices`; `access` is one level or one for each app, as `siteline mcp --apps network,protect --access write --access protect=read`; `site_manager=` covers the whole account, with a key of its own that `Consoles.site_manager_key()` finds: saved with the console as `site_manager_key`, a cloud console's `api_key`, or `UNIFI_SITE_MANAGER_KEY`; `key_access` has no tag, so it's an area alone), `_cli/` (`siteline setup`, `siteline trust`, `siteline mcp`; `consoles.py` picks the console: saved, `--config DIR`, or `--env`/`--env-file` from `UNIFI_*`).
+- `site_manager/`: `UniFiSiteManager`/`AsyncUniFiSiteManager` (`_client.py`, with `key_access()`), `_resources/` (hosts, sites, devices, isp_metrics, sd_wan; `_common.py` has the envelope decoder `data()` and `Cursor` paging on `nextToken`), and hand-written `models/`, a module per area as in `_resources/`, like Network's (`_common.py` the shared types, `_page.py` `TokenPage`, `_errors.py`), imported eagerly as they're few: the spec names no schemas and marks almost nothing required, so models declare only stable, useful fields, and `conformance.toml` says why each field of the spec they leave out is left out. A host's owner's name, email and permissions, the location and serial are `Redacted[T]` (`_model_base.py`): masked in `repr`, logs and dumps, always, unlike `Secret`, which `REVEAL_SECRETS` sends; personal or sensitive data an API returns gets `Redacted`, never left plain. "" becomes `None`. Its spec is `spec/site-manager.json`; `test_site_manager.py` checks every operation against it, from redacted live samples in `test/fixtures/live/site_manager/`. The connector's raw operations are left out on purpose, as `conformance.toml` records.
+- `protect/models/`: UniFi Protect 7.4.119's models, generated as Network's are (`spec/protect.json`, `make models`), with hand-written `_errors.py` (`ProtectError`, and the connector's and UniFi OS's errors, shared with Network). Protect's spec names its primitives (`cameraId`), so they're written inline, and writes objects inline, so they get classes named for their owner and field (`CameraOsdSettings`), or one class for a schema repeated alike (each day of an arm schedule). Users' names and emails, RTSPS and talkback URLs are `Redacted`. No live samples (no Protect devices): `test_protect_models.py` decodes an example built from the spec's own for every model.
+- `protect/`: `UniFiProtect`/`AsyncUniFiProtect` (`_client.py`, `_app = "protect"` on `ConsoleApp`, every resource mounted lazily), `_resources/` (one module per area, as the models', all 80 HTTP operations; each device's `get`, `edit` (a PATCH, which keeps what it isn't given) and `list`), `protect_error` (`_errors.py`). Tools are hinted by what they do to the world: sounding a siren, switching a relay's output, setting off the alarm manager or turning a PTZ camera is destructive and not idempotent; only creating (a live view, an arm profile, RTSPS streams, a talkback session, a POS transaction) isn't destructive. `cameras.snapshot` (a JPEG) and `files.upload` aren't tools. The upload's form field is `file`, which the spec doesn't name: unconfirmed live. `subscriptions` (`_resources/subscriptions.py`) opens the three WebSocket subscriptions (the `ws` extra, `clientx[ws]`) and yields `Subscription`/`AsyncSubscription` (`siteline.protect.subscriptions`), which decode each message; `/updates` decodes by the item's `modelKey` (`UpdateMessage`, hand-written in `models/_messages.py`), as its device, event and arm profile messages share their `type` tags. The conformance check can't match a WebSocket endpoint to the spec's GET, so `conformance.toml` skips the three. Tests: `test_protect_operations.py` (all 80, sync and async, from the spec's examples), `test_protect_subscriptions.py` (a fake session plays frames), `test_protect_client.py` (errors, hints, `test/snapshots/protect_tools.json`, rewritten with `SITELINE_UPDATE_SNAPSHOT=1`).
+- Variables: `UNIFI_*` name the console (`UNIFI_HOST`, `UNIFI_PORT`, `UNIFI_KEY_PIN`, `UNIFI_CLOUD_ID`, `UNIFI_API_KEY`); `UNIFI_SITE_MANAGER_KEY` is a Site Manager key; `SITELINE_*` only siteline's own (`SITELINE_CONFIG_DIR`, `SITELINE_UPDATE_SNAPSHOT`).
+
+## Rules
+
+- **TLS:** never suggest or default to `verify=False`. Docs lead with the key pin. The renewal sentence in `docs/connecting.md` is one line on purpose: edit it once the supervisor knows whether UniFi OS keeps the key at renewal.
+- **Tool hints:** mark a write destructive unless it only adds: an overwrite (every `update`, `set_order`, `set_logging`), a restart or ending access counts. Idempotent only if calling twice equals once (`restart` isn't).
+- `site_id` is a `uuid.UUID`: `default` isn't a site ID. `limit` is 0 to 200 (1000 for vouchers); `limit=0` is the count.
+- Filter values for `in`/`notIn` are flat: `state.in('A', 'B')`.
+
+## Tests
+
+- Tests never reach the network, but `test_tls.py` and `test_cli.py`, which run a TLS server on 127.0.0.1 in a thread. `test_operations.py` drives all 79 operations, sync and async, from the spec's own minimal examples.
+- `conftest.py` points `XDG_CONFIG_HOME` at an empty folder and unsets `SITELINE_CONFIG_DIR` and the `UNIFI_*` variables for the session. Don't read `~/.config/siteline/`: tests save consoles in `tmp_path`.
+- Live tests (`test/live/`) only run by hand, with a key from the environment, through `live_client()`: GET only, which nothing enforces, so a live test must never call a write, an action or `edit`.
+- The tools' snapshot is `test/snapshots/tools.json`: after changing a docstring, read the change as a model would, then `SITELINE_UPDATE_SNAPSHOT=1 uv run pytest test/test_mcp.py`.
+- Never commit raw console answers: redact with `scripts/redact_samples.py` from a folder outside the repository, in one run for samples that refer to each other (each run has its own key, so stand-ins differ across runs). `test_fixtures.py` fails on a MAC, email, IP or coordinates that isn't a stand-in.
+
+## Conventions
+
+@CONTRIBUTING.md is the source of truth for commit messages, docstrings, pull requests and docs. Follow its Docstrings section for every docstring you write or change, and its Writing docs section for every page you write or change in `docs/` and the README. Keep this section, and the `@CONTRIBUTING.md` import in it, when rewriting this file.

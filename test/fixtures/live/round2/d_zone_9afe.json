@@ -1,0 +1,12 @@
+{
+  "id": "143df051-5e74-0443-198e-e9f09b2f1a2e",
+  "name": "name-8282",
+  "networkIds": [
+    "3a400473-0c17-4d0d-7122-add4d20a8546",
+    "fcefd0c0-8f6e-f30e-de37-5af22e5e0c67"
+  ],
+  "metadata": {
+    "origin": "SYSTEM_DEFINED",
+    "configurable": true
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "offset": 0,
+  "limit": 25,
+  "count": 5,
+  "totalCount": 5,
+  "data": [
+    {
+      "id": "4f433c37-62f3-c7c8-1454-fab23df88c19",
+      "macAddress": "02:00:00:7f:bf:57",
+      "ipAddress": "192.0.2.87",
+      "name": "name-d623",
+      "model": "U6 Mesh",
+      "state": "ONLINE",
+      "supported": true,
+      "firmwareVersion": "8.8.16",
+      "firmwareUpdatable": false,
+      "features": [
+        "accessPoint"
+      ],
+      "interfaces": [
+        "radios"
+      ]
+    },
+    {
+      "id": "4c0ec5d6-1896-8923-c57f-92e59dfcff29",
+      "macAddress": "02:00:00:bc:29:b8",
+      "ipAddress": "192.0.2.162",
+      "name": "name-824b",
+      "model": "USW Pro Max 24",
+      "state": "ONLINE",
+      "supported": true,
+      "firmwareVersion": "7.6.11",
+      "firmwareUpdatable": false,
+      "features": [
+        "switching"
+      ],
+      "interfaces": [
+        "ports"
+      ]
+    },
+    {
+      "id": "320aafa4-7f15-15c0-d351-2ef7caf5fc07",
+      "macAddress": "02:00:00:6d:46:58",
+      "ipAddress": "192.0.2.200",
+      "name": "name-98d2",
+      "model": "UniFi Dream Machine PRO SE",
+      "state": "ONLINE",
+      "supported": true,
+      "firmwareVersion": "6.0.19",
+      "firmwareUpdatable": false,
+      "features": [
+        "switching"
+      ],
+      "interfaces": [
+        "ports"
+      ]
+    }
+  ]
+}

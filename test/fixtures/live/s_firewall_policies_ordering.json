@@ -1,0 +1,9 @@
+{
+  "statusCode": 400,
+  "statusName": "BAD_REQUEST",
+  "code": "api.request.error",
+  "message": "Required request parameter 'sourceFirewallZoneId' for method parameter type UUID is not present",
+  "timestamp": "2026-12-14T03:10:11.465447249Z",
+  "requestPath": "requestPath-8a2b",
+  "requestId": "8788077b-b0c1-bd7a-91ea-86b876fe0abe"
+}

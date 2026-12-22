@@ -1,0 +1,9 @@
+{
+  "statusCode": 400,
+  "statusName": "BAD_REQUEST",
+  "code": "api.request.argument-type-mismatch",
+  "message": "'not-a-uuid' is not a valid 'siteId' value",
+  "timestamp": "2026-12-14T03:10:11.998311266Z",
+  "requestPath": "requestPath-7f0b",
+  "requestId": "c8f33aa3-19fd-1d30-cd19-b27dbc7482d6"
+}

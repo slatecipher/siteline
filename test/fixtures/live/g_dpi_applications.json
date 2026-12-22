@@ -1,0 +1,20 @@
+{
+  "offset": 0,
+  "limit": 25,
+  "count": 25,
+  "totalCount": 2127,
+  "data": [
+    {
+      "id": 3,
+      "name": "ICQ"
+    },
+    {
+      "id": 4,
+      "name": "name-e9a4"
+    },
+    {
+      "id": 5,
+      "name": "name-cd8f"
+    }
+  ]
+}

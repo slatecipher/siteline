@@ -1,0 +1,9 @@
+{
+  "statusCode": 404,
+  "statusName": "NOT_FOUND",
+  "code": "api.resource-not-found",
+  "message": "Requested resource does not exist",
+  "timestamp": "2026-12-14T03:10:11.912621582Z",
+  "requestPath": "requestPath-457d",
+  "requestId": "966e0eae-11c2-d712-a243-3973580a3d52"
+}

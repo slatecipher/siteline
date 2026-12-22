@@ -1,0 +1,38 @@
+{
+  "id": "4f433c37-62f3-c7c8-1454-fab23df88c19",
+  "macAddress": "02:00:00:7f:bf:57",
+  "ipAddress": "192.0.2.87",
+  "name": "name-d623",
+  "model": "U6 Mesh",
+  "supported": true,
+  "state": "ONLINE",
+  "firmwareVersion": "8.8.16",
+  "firmwareUpdatable": false,
+  "adoptedAt": "2025-02-11T18:39:30Z",
+  "provisionedAt": "2026-11-11T09:07:18Z",
+  "configurationId": "configurationId-9076",
+  "uplink": {
+    "deviceId": "320aafa4-7f15-15c0-d351-2ef7caf5fc07"
+  },
+  "features": {
+    "accessPoint": {}
+  },
+  "interfaces": {
+    "radios": [
+      {
+        "wlanStandard": "802.11ax",
+        "frequencyGHz": 2.4,
+        "txPowerMode": "AUTO",
+        "channelWidthMHz": 20,
+        "channel": 11
+      },
+      {
+        "wlanStandard": "802.11ax",
+        "frequencyGHz": 5,
+        "txPowerMode": "AUTO",
+        "channelWidthMHz": 80,
+        "channel": 149
+      }
+    ]
+  }
+}

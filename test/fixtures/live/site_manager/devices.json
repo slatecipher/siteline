@@ -1,0 +1,97 @@
+{
+  "data": [
+    {
+      "hostId": "hostId-e506",
+      "hostName": "hostName-98d2",
+      "devices": [
+        {
+          "id": "0200002FEA77",
+          "mac": "0200002FEA77",
+          "name": "name-98d2",
+          "model": "UDM SE",
+          "shortname": "UDMPROSE",
+          "ip": "192.0.2.200",
+          "productLine": "network",
+          "status": "online",
+          "version": "6.0.19",
+          "firmwareStatus": "upToDate",
+          "updateAvailable": "",
+          "isConsole": true,
+          "isManaged": true,
+          "startupTime": "2026-11-27T08:56:54Z",
+          "adoptionTime": null,
+          "note": "",
+          "uidb": {
+            "guid": "44abf417-0df8-1097-5da1-a8fa86562f32",
+            "iconId": "7dbbc7b7-a722-3846-0c36-953a1d99e796",
+            "id": "0b4df2dc-824d-c73c-2b9f-36d7b28007eb",
+            "images": {
+              "default": "BEF88294B5BEDE281F849B68152962F2",
+              "nopadding": "393A692E0B64BB2E38A9178CF98786B9",
+              "topology": "05A7F9F2779308E521277CFAE9D86363"
+            }
+          }
+        },
+        {
+          "id": "020000046C00",
+          "mac": "020000046C00",
+          "name": "name-824b",
+          "model": "USW Pro Max 24",
+          "shortname": "USPM24",
+          "ip": "192.0.2.162",
+          "productLine": "network",
+          "status": "online",
+          "version": "7.6.11",
+          "firmwareStatus": "upToDate",
+          "updateAvailable": "",
+          "isConsole": false,
+          "isManaged": true,
+          "startupTime": "2026-11-24T09:02:27Z",
+          "adoptionTime": "2025-02-11T07:14:28Z",
+          "note": "",
+          "uidb": {
+            "guid": "da3a9c2b-8294-2dad-078c-58c33b2ba8ba",
+            "iconId": "412561fc-9efd-f5ed-941d-d11a36db64b9",
+            "id": "31da270e-dc27-dffb-0280-09f752d909a7",
+            "images": {
+              "default": "1EBCDACF4DE736C90F17545C5A838A82",
+              "nopadding": "7712282E5EA242100537CB8A359ED9FF",
+              "topology": "9D8A88CC378EC280EB6076BE42515F58"
+            }
+          }
+        },
+        {
+          "id": "020000543DBB",
+          "mac": "020000543DBB",
+          "name": "name-6fb9",
+          "model": "U6 Mesh",
+          "shortname": "U6M",
+          "ip": "192.0.2.237",
+          "productLine": "network",
+          "status": "online",
+          "version": "8.8.16",
+          "firmwareStatus": "upToDate",
+          "updateAvailable": "",
+          "isConsole": false,
+          "isManaged": true,
+          "startupTime": "2026-12-10T08:40:14Z",
+          "adoptionTime": "2025-02-14T03:14:10Z",
+          "note": "",
+          "uidb": {
+            "guid": "d3fee1e3-ba15-6817-555c-6426373f6873",
+            "iconId": "50a97104-8b6a-86d1-2380-c0ee31149e8b",
+            "id": "16808a35-9fec-2414-bf1c-4d9749283954",
+            "images": {
+              "default": "C9927995AC07AB0400399B6BB922F7F4",
+              "nopadding": "740DDC6A32D6431C5A4B5259AC713925",
+              "topology": "BC0798F7397C028C902803CD166900C6"
+            }
+          }
+        }
+      ],
+      "updatedAt": "2026-12-16T15:52:20Z"
+    }
+  ],
+  "httpStatusCode": 200,
+  "traceId": "9FD5509D8CD487339B5E198BE0C71616"
+}

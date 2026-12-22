@@ -1,0 +1,25 @@
+{
+  "id": "34910920-4cac-43a3-fd12-791dcf9af6de",
+  "enabled": true,
+  "name": "name-5ba6",
+  "index": 2147483647,
+  "action": {
+    "type": "ALLOW",
+    "allowReturnTraffic": true
+  },
+  "source": {
+    "zoneId": "143df051-5e74-0443-198e-e9f09b2f1a2e"
+  },
+  "destination": {
+    "zoneId": "143df051-5e74-0443-198e-e9f09b2f1a2e"
+  },
+  "ipProtocolScope": {
+    "ipVersion": "IPV4_AND_IPV6"
+  },
+  "loggingEnabled": false,
+  "reportFlowEnabled": true,
+  "metadata": {
+    "origin": "SYSTEM_DEFINED",
+    "configurable": true
+  }
+}

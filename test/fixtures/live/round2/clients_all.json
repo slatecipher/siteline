@@ -1,0 +1,44 @@
+{
+  "offset": 0,
+  "limit": 200,
+  "count": 38,
+  "totalCount": 38,
+  "data": [
+    {
+      "type": "WIRELESS",
+      "id": "fa4fe7b5-cf28-0a6a-4e6b-a4aac089682a",
+      "name": "name-8895",
+      "connectedAt": "2026-11-13T08:03:30Z",
+      "ipAddress": "192.0.2.57",
+      "macAddress": "02:00:00:c2:47:1d",
+      "uplinkDeviceId": "f4416cf1-db4a-340c-5b06-25510b6546b5",
+      "access": {
+        "type": "DEFAULT"
+      }
+    },
+    {
+      "type": "WIRELESS",
+      "id": "c8c3f500-7406-7fed-12da-044c66f98371",
+      "name": "name-4322",
+      "connectedAt": "2026-11-13T08:03:30Z",
+      "ipAddress": "192.0.2.143",
+      "macAddress": "02:00:00:ff:d1:82",
+      "uplinkDeviceId": "f4416cf1-db4a-340c-5b06-25510b6546b5",
+      "access": {
+        "type": "DEFAULT"
+      }
+    },
+    {
+      "type": "WIRELESS",
+      "id": "499a71c7-f8de-4551-8a41-a4ca47a93727",
+      "name": "name-79b3",
+      "connectedAt": "2026-11-13T08:03:32Z",
+      "ipAddress": "192.0.2.209",
+      "macAddress": "02:00:00:8f:d8:6d",
+      "uplinkDeviceId": "f4416cf1-db4a-340c-5b06-25510b6546b5",
+      "access": {
+        "type": "DEFAULT"
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+# What siteline leaves out of its specs, or does differently, on purpose: the
+# record scripts/conformance.py checks against. `make conformance` runs it.
+# Its docstring lists every key.
+
+[[client]]
+spec = "spec/network.json"
+package = "siteline.network"
+
+[client.accept]
+"model SystemDefinedEntityMetadata: has field 'configurable', which schema System defined entity metadata doesn't" = "Real consoles send it and the spec leaves it out: gen_models.py's MISSING_FIELDS adds it."
+"model TeleportClientConnectionDetails: has field 'type', which schema Teleport client (connection) details doesn't" = "The variant's allOf skips its union's tag: gen_models.py adds it, so the union can tell the variant apart."
+
+[[client]]
+spec = "spec/site-manager.json"
+package = "siteline.site_manager"
+
+[client.skip]
+ConnectorGet = "UniFiNetwork.cloud() is the typed way through the connector."
+ConnectorPost = "UniFiNetwork.cloud() is the typed way through the connector."
+ConnectorPut = "UniFiNetwork.cloud() is the typed way through the connector."
+ConnectorPatch = "UniFiNetwork.cloud() is the typed way through the connector."
+ConnectorDelete = "UniFiNetwork.cloud() is the typed way through the connector."
+
+[client.envelope]
+key = "data"
+drops = ["code", "httpStatusCode", "traceId"]
+
+[client.accept]
+"model *: requires *" = "The spec marks almost nothing required (1 object in 134): the hand-written models require what live answers always have."
+"model Device: lacks field 'uidb' of listDevices 200.devices" = "Images and UI metadata, which vary by UniFi OS version."
+"model SdWanStatus: lacks field 'id' of getSDWanConfigStatus 200" = "The caller passed the ID in, and the spec's example sends it as \"\"."
+"model SdWanNodeStatus: lacks field 'numberOfTunnelsUsedByOtherFeatures' of getSDWanConfigStatus 200.hubs" = "Undocumented, and of no use without knowing which features."
+"model SdWanNodeStatus: has field 'connections', which getSDWanConfigStatus 200.hubs doesn't" = "One model serves hubs and spokes, and only a spoke has tunnels: the spec lists `connections` on spokes."
+"model KeyAccess: lacks field 'principal' of whoami 200" = "The owner's user or organization ID: personal, and no help in using the key."
+"model KeyAccess: lacks field 'grants' of whoami 200" = "A v1 key's grants, empty for a v2 key: `reach` says what any key can do, and why."
+"model KeyGrant: lacks field '*' of whoami 200.keyGrants" = "`scope` and `subscriberGroups` are for Carrier (ISP) keys, and siteline has no Carrier client."
+"model SurfaceReach: lacks field 'verbs' of whoami 200.reach" = "Carrier (ISP) scopes, and siteline has no Carrier client."
+"model SdWanNode: has field 'hubsPriority', which getSDWanConfigByID 200.hubs doesn't" = "One model serves hubs and spokes, and only a spoke ranks hubs: the spec lists `hubsPriority` on spokes."
+
+[[client]]
+spec = "spec/protect.json"
+package = "siteline.protect"
+
+[client.skip]
+"GET /v1/subscribe/devices" = "A WebSocket subscription, as `api.subscriptions.devices()`: the check matches endpoints by verb, and ClientX's WebSocket endpoints have none (clientx-devkit #34)."
+"GET /v1/subscribe/events" = "A WebSocket subscription, as `api.subscriptions.events()`: the check matches endpoints by verb, and ClientX's WebSocket endpoints have none (clientx-devkit #34)."
+"GET /v1/subscribe/updates" = "A WebSocket subscription, as `api.subscriptions.updates()`: the check matches endpoints by verb, and ClientX's WebSocket endpoints have none (clientx-devkit #34)."
+
+[client.accept]
+"Subscriptions.*: WEBSOCKET /subscribe/* has no operation in the spec" = "The spec writes each subscription as a GET: the skips above (clientx-devkit #34)."

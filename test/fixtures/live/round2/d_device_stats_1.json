@@ -1,0 +1,26 @@
+{
+  "uptimeSec": 329333,
+  "lastHeartbeatAt": "2026-12-14T04:12:25Z",
+  "nextHeartbeatAt": "2026-12-14T04:12:50Z",
+  "loadAverage1Min": 1.0,
+  "loadAverage5Min": 1.01,
+  "loadAverage15Min": 1.0,
+  "cpuUtilizationPct": 2.5,
+  "memoryUtilizationPct": 23.8,
+  "uplink": {
+    "txRateBps": 744,
+    "rxRateBps": 344
+  },
+  "interfaces": {
+    "radios": [
+      {
+        "frequencyGHz": 2.4,
+        "txRetriesPct": 0.0
+      },
+      {
+        "frequencyGHz": 5,
+        "txRetriesPct": 0.0
+      }
+    ]
+  }
+}

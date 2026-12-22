@@ -1,0 +1,95 @@
+[project]
+name = "siteline"
+version = "0.0.0"
+description = "A third-party, typed Python client for UniFi's APIs, Network and Site Manager, with AI tools and an MCP server"
+readme = "README.md"
+authors = [
+    { name = "slatecipher", email = "25094255+slatecipher@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["unifi", "ubiquiti", "unifi-network", "network", "site-manager", "api", "client", "httpx2", "pydantic", "typed", "mcp"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Framework :: Pydantic :: 2",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Topic :: System :: Networking",
+    "Topic :: Software Development :: Libraries",
+    "Typing :: Typed",
+]
+dependencies = [
+    "anyio>=4.10",
+    # The `siteline` command: `siteline setup`, `siteline trust` and
+    # `siteline mcp`.
+    "click>=8.1",
+    # 0.18 for WebSocket endpoints: Protect's subscriptions.
+    "clientx>=0.18.0",
+    # Reads a console's certificate: its key, for the pin, its name and expiry.
+    "cryptography>=44.0",
+    # Imported directly (`ApiKey` is an `httpx2.Auth`), not only through
+    # ClientX.
+    "httpx2>=2.17.0",
+    "pydantic>=2.12.5",
+    # Reads `siteline --env-file`.
+    "python-dotenv>=1.1",
+    # Writes the saved consoles; `tomllib` reads them.
+    "tomli-w>=1.0",
+]
+
+[project.urls]
+Repository = "https://github.com/slatecipher/siteline"
+Documentation = "https://github.com/slatecipher/siteline/tree/mainline/docs"
+Issues = "https://github.com/slatecipher/siteline/issues"
+Changelog = "https://github.com/slatecipher/siteline/blob/mainline/CHANGELOG.md"
+
+[project.optional-dependencies]
+# `siteline.mcp` and `siteline mcp`: an MCP server for the AI tools, on FastMCP.
+mcp = ["clientx[fastmcp]>=0.18.0"]
+# Protect's subscriptions (`api.subscriptions`), over WebSockets.
+ws = ["clientx[ws]>=0.18.0"]
+
+[project.scripts]
+siteline = "siteline._cli:cli"
+
+[build-system]
+requires = ["uv_build>=0.12.3,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    # The extras' dependencies, so tests and pyright see them.
+    "clientx[fastmcp,ws]>=0.18.0",
+    # scripts/api_reference.py reads the docstrings into docs/reference.md.
+    "griffe>=2.4.1",
+    # scripts/release.py renders release_pr.md.j2 (make release-pr).
+    "jinja2>=3.1.6",
+    "pyright>=1.1.411",
+    "pytest>=9.0.2",
+    "pytest-cov>=7.0.0",
+    "ruff>=0.14.10",
+]
+
+[tool.pytest]
+addopts = ["--import-mode=importlib", "--cov=siteline", "--cov-report=term-missing"]
+strict = true
+# The live tests run only when asked: `make test-live`, against a real console.
+testpaths = ["test"]
+norecursedirs = ["live"]
+
+[tool.pyright]
+# `make typecheck` passes `src`, `docs_src` and `scripts` on the command line
+# and gates the build; `make typecheck-tests` covers `test` as an advisory
+# report.
+include = ["src", "test", "docs_src", "scripts"]
+pythonVersion = "3.12"
+typeCheckingMode = "standard"
+strict = ["src", "docs_src", "scripts"]

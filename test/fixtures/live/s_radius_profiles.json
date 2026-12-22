@@ -1,0 +1,23 @@
+{
+  "offset": 0,
+  "limit": 25,
+  "count": 2,
+  "totalCount": 2,
+  "data": [
+    {
+      "id": "47f5a7c8-2d70-abc4-1d20-f2ea8443b72e",
+      "name": "name-bf66",
+      "metadata": {
+        "origin": "SYSTEM_DEFINED",
+        "configurable": true
+      }
+    },
+    {
+      "id": "a4f9b9c4-dff3-4858-5f43-3e9234a088a7",
+      "name": "UID",
+      "metadata": {
+        "origin": "DERIVED"
+      }
+    }
+  ]
+}

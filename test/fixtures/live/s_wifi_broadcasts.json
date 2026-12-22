@@ -1,0 +1,47 @@
+{
+  "offset": 0,
+  "limit": 25,
+  "count": 2,
+  "totalCount": 2,
+  "data": [
+    {
+      "type": "STANDARD",
+      "id": "d5733912-2f2a-875e-729e-4a270af3cfa4",
+      "name": "name-19a4",
+      "enabled": true,
+      "metadata": {
+        "origin": "USER_DEFINED"
+      },
+      "network": {
+        "type": "NATIVE"
+      },
+      "securityConfiguration": {
+        "type": "WPA2_PERSONAL"
+      },
+      "broadcastingFrequenciesGHz": [
+        2.4,
+        5
+      ]
+    },
+    {
+      "type": "STANDARD",
+      "id": "eb307ddb-cb04-63bc-23ba-8d93934359e2",
+      "name": "name-8355",
+      "enabled": true,
+      "metadata": {
+        "origin": "USER_DEFINED"
+      },
+      "network": {
+        "type": "SPECIFIC",
+        "networkId": "fcefd0c0-8f6e-f30e-de37-5af22e5e0c67"
+      },
+      "securityConfiguration": {
+        "type": "WPA2_PERSONAL"
+      },
+      "broadcastingFrequenciesGHz": [
+        2.4,
+        5
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "offset": 0,
+  "limit": 25,
+  "count": 2,
+  "totalCount": 2,
+  "data": [
+    {
+      "management": "GATEWAY",
+      "id": "3a400473-0c17-4d0d-7122-add4d20a8546",
+      "name": "name-bf66",
+      "enabled": true,
+      "vlanId": 1,
+      "metadata": {
+        "origin": "SYSTEM_DEFINED",
+        "configurable": true
+      },
+      "zoneId": "143df051-5e74-0443-198e-e9f09b2f1a2e",
+      "default": true
+    },
+    {
+      "management": "GATEWAY",
+      "id": "fcefd0c0-8f6e-f30e-de37-5af22e5e0c67",
+      "name": "name-f015",
+      "enabled": true,
+      "vlanId": 2,
+      "metadata": {
+        "origin": "USER_DEFINED"
+      },
+      "zoneId": "143df051-5e74-0443-198e-e9f09b2f1a2e",
+      "default": false
+    }
+  ]
+}

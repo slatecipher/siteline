@@ -1,0 +1,45 @@
+{
+  "id": "86f90988-4a66-6ffc-1ba2-f7c4c11ea237",
+  "macAddress": "02:00:00:fb:47:d8",
+  "ipAddress": "192.0.2.232",
+  "name": "name-8853",
+  "model": "USW Flex 2.5G 5",
+  "supported": true,
+  "state": "ONLINE",
+  "firmwareVersion": "2.1.8",
+  "firmwareUpdatable": false,
+  "adoptedAt": "2026-03-12T19:00:12Z",
+  "provisionedAt": "2026-11-11T09:05:14Z",
+  "configurationId": "configurationId-98b1",
+  "uplink": {
+    "deviceId": "4c0ec5d6-1896-8923-c57f-92e59dfcff29"
+  },
+  "features": {
+    "switching": {
+      "lags": []
+    }
+  },
+  "interfaces": {
+    "ports": [
+      {
+        "idx": 1,
+        "state": "DOWN",
+        "connector": "RJ45",
+        "maxSpeedMbps": 2500
+      },
+      {
+        "idx": 2,
+        "state": "DOWN",
+        "connector": "RJ45",
+        "maxSpeedMbps": 2500
+      },
+      {
+        "idx": 3,
+        "state": "UP",
+        "connector": "RJ45",
+        "maxSpeedMbps": 2500,
+        "speedMbps": 1000
+      }
+    ]
+  }
+}

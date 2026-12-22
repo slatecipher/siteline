@@ -1,0 +1,27 @@
+# The OpenAPI specs siteline is modeled on. They're Ubiquiti's, so the repository
+# doesn't hold them: `make specs` downloads each into this folder, by the name
+# here, and refuses one whose SHA-256 isn't the one here.
+#
+# To move to a new version, change its entry's URL and run `make specs`: it
+# fails, naming the download's SHA-256 to put here. Then run it again. It keeps
+# the version it replaces, as `network.previous.json`, to compare with.
+
+["network.json"]
+url = "https://developer.ui.com/network/v11.1.65/openapi.json"
+sha256 = "3fd67953a10915da26e6d6b9f2ce82a719fe6a00cff95e9d121478b378054b84"
+
+["protect.json"]
+url = "https://developer.ui.com/protect/v7.4.119/openapi.json"
+sha256 = "2126c05c89968e1ae49eac6d93b48b8ae5c57eccb5f6a9901baa7ce502014a76"
+
+["site-manager.json"]
+url = "https://developer.ui.com/site-manager/v1.0.0/openapi.json"
+sha256 = "bd780d49e00ddd114871e69ec1cabdd31c2fd2963a37386be0a1f9809d25ac7a"
+
+["mobility.json"]
+url = "https://developer.ui.com/mobility/v1.0.0/openapi.json"
+sha256 = "a82ffea0e14ee9b3bba342c9723b931d354d0a50477f2e24786faa1085677e1d"
+
+["innerspace.json"]
+url = "https://developer.ui.com/innerspace/v1.3.23/openapi.json"
+sha256 = "537a2c7620eaad80e13eeb23c983a9a1981fc32946e615e6055ecbb6abd9add3"

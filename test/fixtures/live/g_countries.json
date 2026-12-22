@@ -1,0 +1,20 @@
+{
+  "offset": 0,
+  "limit": 25,
+  "count": 25,
+  "totalCount": 248,
+  "data": [
+    {
+      "code": "AD",
+      "name": "name-d972"
+    },
+    {
+      "code": "AE",
+      "name": "name-44fe"
+    },
+    {
+      "code": "AF",
+      "name": "name-d4fa"
+    }
+  ]
+}
