@@ -7,7 +7,7 @@ Every endpoint method but `iter` is also an AI tool. Each has a description writ
 To let Claude work with your console, save the console, then add the server to Claude Code:
 
 ```bash
-pip install "siteline[mcp] @ git+https://github.com/slatecipher/siteline"
+pip install "siteline[mcp]"
 siteline setup home
 claude mcp add unifi -- siteline mcp
 ```

@@ -99,7 +99,7 @@ For a camera's package camera, pass `channel="package"`. Protect answers 503 whe
 To act on events as they happen, such as a doorbell's ring, open a subscription. It needs the `ws` extra:
 
 ```bash
-pip install "siteline[ws] @ git+https://github.com/slatecipher/siteline"
+pip install "siteline[ws]"
 ```
 
 <!-- docs_src/protect/events.py -->

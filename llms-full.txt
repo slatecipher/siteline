@@ -2,7 +2,7 @@
 
 > siteline is a third-party, typed Python client for UniFi's APIs, on Python 3.12+, built on ClientX, httpx2 and Pydantic v2. `UniFiNetwork` (sync) and `AsyncUniFiNetwork` (async) cover the UniFi Network application's Integration API, modeled on UniFi Network 11.1.65, by area, such as `api.devices` and `api.wifi`. `UniFiProtect` and `AsyncUniFiProtect` cover UniFi Protect's Integration API, modeled on UniFi Protect 7.4.119 and checked only against its spec. `UniFiSiteManager` reads UniFi Site Manager at `api.ui.com`. The same methods are AI tools, and `siteline mcp` serves them over MCP. siteline isn't made or endorsed by Ubiquiti.
 
-siteline isn't on PyPI yet: install it with `pip install "siteline @ git+https://github.com/slatecipher/siteline"`. Write `siteline[mcp]` there for the MCP server, or `siteline[ws]` for Protect's subscriptions. siteline depends on `httpx2`, which is a different package from `httpx`: import `httpx2`, not `httpx`.
+Install siteline with `pip install siteline`, `pip install "siteline[mcp]"` for the MCP server, or `pip install "siteline[ws]"` for Protect's subscriptions. siteline depends on `httpx2`, which is a different package from `httpx`: import `httpx2`, not `httpx`.
 
 **Rules for code that uses siteline.** Each links to the section that explains it.
 
@@ -765,7 +765,7 @@ For a camera's package camera, pass `channel="package"`. Protect answers 503 whe
 To act on events as they happen, such as a doorbell's ring, open a subscription. It needs the `ws` extra:
 
 ```bash
-pip install "siteline[ws] @ git+https://github.com/slatecipher/siteline"
+pip install "siteline[ws]"
 ```
 
 ```python
@@ -1241,7 +1241,7 @@ Every endpoint method but `iter` is also an AI tool. Each has a description writ
 To let Claude work with your console, save the console, then add the server to Claude Code:
 
 ```bash
-pip install "siteline[mcp] @ git+https://github.com/slatecipher/siteline"
+pip install "siteline[mcp]"
 siteline setup home
 claude mcp add unifi -- siteline mcp
 ```

@@ -26,16 +26,16 @@ siteline is a typed Python client for UniFi's APIs, Network, Protect and Site Ma
 
 ## Install
 
-siteline isn't on PyPI yet, so install it from GitHub:
+siteline needs Python 3.12 or newer:
 
 ```bash
-pip install "siteline @ git+https://github.com/slatecipher/siteline"
+pip install siteline
 ```
 
 For the MCP server, install the `mcp` extra:
 
 ```bash
-pip install "siteline[mcp] @ git+https://github.com/slatecipher/siteline"
+pip install "siteline[mcp]"
 ```
 
 Using an AI coding assistant? Point it at [llms.txt](https://github.com/slatecipher/siteline/blob/mainline/llms.txt), a short guide to siteline for models, or [llms-full.txt](https://github.com/slatecipher/siteline/blob/mainline/llms-full.txt), the whole guide in one file.
@@ -70,9 +70,9 @@ To pass the address, key and pin yourself, see [Connecting to a console](https:/
 To manage your network by asking Claude, save the console with `siteline setup`, then add the server to Claude Code:
 
 ```bash
-uvx --from "siteline @ git+https://github.com/slatecipher/siteline" siteline setup home
+uvx siteline setup home
 claude mcp add --scope user unifi -- \
-  uvx --from "siteline[mcp] @ git+https://github.com/slatecipher/siteline" siteline mcp
+  uvx --from "siteline[mcp]" siteline mcp
 ```
 
 `uvx` comes with [uv](https://docs.astral.sh/uv/getting-started/installation/), and runs siteline without installing it.
