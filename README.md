@@ -38,6 +38,12 @@ For the MCP server, install the `mcp` extra:
 pip install "siteline[mcp]"
 ```
 
+To [follow UniFi Protect's events](https://github.com/slatecipher/siteline/blob/mainline/docs/protect.md#following-events) as they happen, over WebSockets, install the `ws` extra:
+
+```bash
+pip install "siteline[ws]"
+```
+
 Using an AI coding assistant? Point it at [llms.txt](https://github.com/slatecipher/siteline/blob/mainline/llms.txt), a short guide to siteline for models, or [llms-full.txt](https://github.com/slatecipher/siteline/blob/mainline/llms-full.txt), the whole guide in one file.
 
 ## Quickstart
@@ -84,17 +90,17 @@ Ask "which devices are offline?" or "how many guests are connected?". The server
 siteline is built to be safe to point at a network people depend on:
 
 - **It uses the APIs UniFi supports.** siteline calls only the Integration APIs and Site Manager, never the private API behind the web interface. A script needs no admin's password, and a change to the web interface doesn't break it.
-- **It knows your console before it sends your key.** A console's certificate is self-signed, and the usual advice is to turn the check off, which hands the key to anyone on the path. siteline pins the console's key, and checks it first.
+- **It knows your console before it sends your key.** On your network, a console's certificate is self-signed, and the usual advice is to turn the check off, which hands the key to anyone on the path. siteline pins the console's key, and checks it first. Through Ubiquiti's cloud there's nothing to pin: the usual certificate check applies.
 - **A change keeps what it doesn't touch.** `edit()` changes the settings you name and keeps the rest, even ones siteline doesn't know yet.
 - **It's a library first.** You get typed methods for your own code, and the MCP server is built from the same ones.
-- **A model starts read-only.** You choose what it may do beyond that, by app and by area. WiFi passphrases, camera stream URLs and account owners' details are masked in what it reads.
+- **An AI model starts with read-only access.** Through the MCP server, a model can't change anything until you allow it. You set what it may do in each app, and can limit it to the areas you name. WiFi passphrases, camera stream URLs and account owners' details are masked in what it reads.
 
 ## Features
 
 **Connecting**
 
 - [Saved consoles](https://github.com/slatecipher/siteline/blob/mainline/docs/connecting.md#saving-a-console): `siteline setup` checks a console's certificate and API key, then saves them.
-- [A pinned key](https://github.com/slatecipher/siteline/blob/mainline/docs/connecting.md#pinning-the-consoles-key), checked on every connection.
+- [A pinned key](https://github.com/slatecipher/siteline/blob/mainline/docs/connecting.md#pinning-the-consoles-key) for a console on your network, checked on every connection.
 - [Ubiquiti's cloud](https://github.com/slatecipher/siteline/blob/mainline/docs/connecting.md#connecting-through-the-cloud), to reach a console from anywhere with `cloud()`.
 - [Sync and async clients](https://github.com/slatecipher/siteline/blob/mainline/docs/async.md), with the same methods.
 
