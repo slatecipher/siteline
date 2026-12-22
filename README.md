@@ -93,7 +93,7 @@ siteline is built to be safe to point at a network people depend on:
 - **It knows your console before it sends your key.** On your network, a console's certificate is self-signed, and the usual advice is to turn the check off, which hands the key to anyone on the path. siteline pins the console's key, and checks it first. Through Ubiquiti's cloud there's nothing to pin: the usual certificate check applies.
 - **A change keeps what it doesn't touch.** `edit()` changes the settings you name and keeps the rest, even ones siteline doesn't know yet.
 - **It's a library first.** You get typed methods for your own code, and the MCP server is built from the same ones.
-- **A model starts read-only.** You choose what it may do beyond that, by app and by area. WiFi passphrases, camera stream URLs and account owners' details are masked in what it reads.
+- **An AI model starts with read-only access.** Through the MCP server, a model can't change anything until you allow it. You set what it may do in each app, and can limit it to the areas you name. WiFi passphrases, camera stream URLs and account owners' details are masked in what it reads.
 
 ## Features
 
