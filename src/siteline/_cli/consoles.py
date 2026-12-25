@@ -15,35 +15,27 @@ subcommand alike.
 """
 
 import os
-from collections.abc import Callable
 from dataclasses import dataclass
 from functools import cached_property
 from pathlib import Path
 
 import click
-from dotenv import dotenv_values
 
 from siteline._auth import ApiKey
 from siteline._config import (
+    API_KEY_VARIABLE,
+    CLOUD_VARIABLE,
     CONFIG_FILE,
+    HOST_VARIABLE,
+    SITE_MANAGER_KEY_VARIABLE,
     CloudConsole,
     ConsoleConfig,
     ConsoleConfigs,
-    LocalConsole,
     default_dir,
+    env_variables,
     load_config,
+    load_env,
 )
-from siteline._tls import console_key
-
-# The variables `--env` and `--env-file` read.
-HOST_VARIABLE = "UNIFI_HOST"
-PORT_VARIABLE = "UNIFI_PORT"
-KEY_PIN_VARIABLE = "UNIFI_KEY_PIN"
-CLOUD_VARIABLE = "UNIFI_CLOUD_ID"
-API_KEY_VARIABLE = "UNIFI_API_KEY"
-SITE_MANAGER_KEY_VARIABLE = "UNIFI_SITE_MANAGER_KEY"
-# The name `--env`'s console goes by in messages.
-ENV_NAME = "env"
 
 
 @dataclass(frozen=True)
@@ -104,7 +96,10 @@ class Consoles:
         """
         if self._source.from_env:
             self._refuse_name(name)
-            return _from_environment(self._source.env_file)
+            try:
+                return load_env(env_file=self._source.env_file)
+            except ValueError as error:
+                raise click.UsageError(str(error)) from error
         configs = self._configs
         if name is None:
             return configs.default
@@ -124,7 +119,7 @@ class Consoles:
         """
         if self._source.from_env:
             self._refuse_name(name)
-            variable = _variables(self._source.env_file)
+            variable = env_variables(self._source.env_file)
             key = variable(SITE_MANAGER_KEY_VARIABLE)
             if not key and variable(CLOUD_VARIABLE):
                 key = variable(API_KEY_VARIABLE)
@@ -176,47 +171,3 @@ def _load_saved(directory: Path) -> ConsoleConfigs:
         raise click.ClickException(f"Can't read {error.filename}: {error.strerror}.") from error
     except ValueError as error:
         raise click.ClickException(str(error)) from error
-
-
-def _variables(env_file: Path | None) -> Callable[[str], str | None]:
-    """Return a lookup of variables: the environment's, then `env_file`'s.
-
-    The file's values are read as written, without `${...}` expansion, so a
-    key with a `$` in it stays intact. It doesn't change the environment.
-    """
-    from_file = {} if env_file is None else dotenv_values(env_file, interpolate=False)
-
-    def variable(name: str) -> str | None:
-        value = os.environ.get(name)
-        return from_file.get(name) if value is None else value
-
-    return variable
-
-
-def _from_environment(env_file: Path | None) -> ConsoleConfig:
-    """Read the console `UNIFI_HOST` or `UNIFI_CLOUD_ID` names."""
-    variable = _variables(env_file)
-    host, console_id = variable(HOST_VARIABLE), variable(CLOUD_VARIABLE)
-    if (host is None) == (console_id is None):
-        raise click.UsageError(
-            f"Set one of {HOST_VARIABLE}, the address of a console on your network, and {CLOUD_VARIABLE}, a "
-            "console's ID in Site Manager."
-        )
-    api_key = (variable(API_KEY_VARIABLE) or "").strip()
-    if not api_key:
-        raise click.UsageError(f"Set {API_KEY_VARIABLE} to the console's API key.")
-    if console_id is not None:
-        return CloudConsole(name=ENV_NAME, console_id=console_id, api_key=api_key)
-    port = variable(PORT_VARIABLE) or "443"
-    if not port.isdigit() or not 1 <= int(port) <= 65535:
-        raise click.UsageError(f"{PORT_VARIABLE} must be a number from 1 to 65535.")
-    pin = variable(KEY_PIN_VARIABLE)
-    if not pin:
-        raise click.UsageError(
-            f"Set {KEY_PIN_VARIABLE} to the console's key pin, which `siteline trust {host}` prints."
-        )
-    try:
-        verify = console_key(pin)
-    except ValueError as error:
-        raise click.UsageError(f"{KEY_PIN_VARIABLE}: {error}") from error
-    return LocalConsole(name=ENV_NAME, host=(host or "").strip("[]"), port=int(port), api_key=api_key, verify=verify)

@@ -316,7 +316,20 @@ To use one console without saving a file, such as in a container, put `--env` be
 | `UNIFI_API_KEY` | The API key. Required. |
 | `UNIFI_SITE_MANAGER_KEY` | A Site Manager key, for `siteline mcp --apps site_manager`. |
 
-Variables already set win over the file's.
+Variables already set win over the file's, and an empty one counts as not set.
+
+In your own code, `load_env()` reads the same variables:
+
+```python
+from siteline import UniFiNetwork
+from siteline.config import load_env
+
+# The console UNIFI_HOST or UNIFI_CLOUD_ID names, or load_env(env_file=".env").
+with UniFiNetwork.from_config(load_env()) as api:
+    print(api.info.get().application_version)
+```
+
+It returns the console, for `from_config()`. A missing or wrong variable raises `ValueError`, naming it.
 
 ## Connecting to another URL
 
@@ -1443,7 +1456,7 @@ Every public name in siteline, and each method on a client: what it does, and ho
 | [`ApiKey`](https://github.com/slatecipher/siteline/blob/mainline/docs/reference.md#api-keys) | The credentials, for a client's `auth=`. |
 | [`console_key`, `console_certificate`, `key_pin`](https://github.com/slatecipher/siteline/blob/mainline/docs/reference.md#trusting-a-console) | Trusting a console's self-signed certificate. |
 | [`NETWORK_VERSIONS`, `__version__`](https://github.com/slatecipher/siteline/blob/mainline/docs/reference.md#versions) | The UniFi Network and Protect releases siteline was modeled on, and siteline's own version. |
-| [`siteline.config`](https://github.com/slatecipher/siteline/blob/mainline/docs/reference.md#saved-consoles) | `load_config()` and the saved consoles. |
+| [`siteline.config`](https://github.com/slatecipher/siteline/blob/mainline/docs/reference.md#saved-consoles) | `load_config()` and the saved consoles, and `load_env()`. |
 | [`siteline.network.filters`](https://github.com/slatecipher/siteline/blob/mainline/docs/reference.md#filters) | Building filters in UniFi's syntax. |
 | [`siteline.network.api_error`, `siteline.protect.protect_error`](https://github.com/slatecipher/siteline/blob/mainline/docs/reference.md#errors) | The console's or connector's reason for an error. |
 | [`siteline.network.webhooks`](https://github.com/slatecipher/siteline/blob/mainline/docs/reference.md#webhooks) | Verifying and parsing the Hotspot's webhooks. |
@@ -1589,6 +1602,28 @@ raises, rather than being skipped.
 |---|---|
 | `FileNotFoundError` | If `config.toml`, `credentials.toml` or a certificate file is missing. |
 | `ValueError` | If a file isn't valid TOML, `config.toml` has no console, a wrong value or a `default` that names no console, or a console has no API key. |
+
+```py
+load_env(*, env_file: Path | str | None = None) -> LocalConsole | CloudConsole
+```
+
+Load the console the environment names, as `siteline --env` does.
+
+`UNIFI_HOST` names a console on your network, with `UNIFI_KEY_PIN`, and
+`UNIFI_PORT` if it isn't 443. `UNIFI_CLOUD_ID` names one reached through
+the cloud, by its ID. Either needs `UNIFI_API_KEY`. A console on your
+network takes `UNIFI_SITE_MANAGER_KEY` too, as its `site_manager_key`.
+An empty variable counts as not set. It never reads the saved files, and
+sends nothing.
+
+| Argument | Description |
+|---|---|
+| `env_file` | A `.env` file to read the variables from too. Those already set win over the file's, whose values are read as written, without `${...}` expansion. The environment stays as it was. |
+
+| Error | Raised |
+|---|---|
+| `FileNotFoundError` | If `env_file` is missing. |
+| `ValueError` | If a variable is missing or wrong, naming it. |
 
 ```py
 LocalConsole(
