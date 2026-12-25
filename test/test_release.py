@@ -76,11 +76,21 @@ def test_release_notes_are_the_versions_section_and_its_compare_link() -> None:
     )
 
 
-def test_the_changelog_can_be_released() -> None:
-    # make release-pr dates [Unreleased], and writes the version's notes into
-    # its draft release: before the first release too.
-    changelog = (ROOT / "CHANGELOG.md").read_text()
-    current = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]["version"]
-    version, _ = RELEASE["next_version"](current, RELEASE["unreleased"](changelog))
-    released = RELEASE["date_changelog"](changelog, version, date(2026, 12, 20))
-    assert "**Full changelog:**" in RELEASE["release_notes"](released, version)
+def test_the_first_release_links_its_tags_page() -> None:
+    first = (
+        "## [Unreleased]\n\n### Added\n\n- A feature.\n\n[Unreleased]: https://github.com/owner/repo/commits/mainline\n"
+    )
+    released = RELEASE["date_changelog"](first, "0.1.0", date(2026, 11, 24))
+    assert released.endswith(
+        "[Unreleased]: https://github.com/owner/repo/compare/v0.1.0...HEAD\n"
+        "[0.1.0]: https://github.com/owner/repo/releases/tag/v0.1.0\n"
+    )
+    assert "**Full changelog:** https://github.com/owner/repo/releases/tag/v0.1.0" in RELEASE["release_notes"](
+        released, "0.1.0"
+    )
+
+
+def test_the_changelog_has_notes_for_the_current_version() -> None:
+    # make release-pr writes them into the version's draft release.
+    version = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]["version"]
+    assert "**Full changelog:**" in RELEASE["release_notes"]((ROOT / "CHANGELOG.md").read_text(), version)
