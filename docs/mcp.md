@@ -49,6 +49,12 @@ claude mcp add unifi --env UNIFI_HOST=192.168.1.1 --env UNIFI_KEY_PIN=... --env 
   -- siteline --env mcp
 ```
 
+To serve one through the cloud, from anywhere, name it with `UNIFI_CLOUD_ID` in place of its address and pin. [`auto`](connecting.md#naming-a-cloud-console) is your account's only console:
+
+```bash
+claude mcp add unifi --env UNIFI_CLOUD_ID=auto --env UNIFI_API_KEY=... -- siteline --env mcp
+```
+
 The API key is never an option, as it would show in process listings.
 
 ## Choosing what a model may do

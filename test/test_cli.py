@@ -8,6 +8,7 @@ import httpx2
 import pytest
 from click.testing import CliRunner
 
+import siteline._cli.cloud
 import siteline._cli.setup
 from siteline import ApiKey, UniFiNetwork, UniFiSiteManager, key_pin
 from siteline._cli import cli
@@ -78,6 +79,51 @@ def test_python_m_siteline() -> None:
 # `siteline setup`
 
 
+@pytest.fixture(autouse=True)
+def account(monkeypatch: pytest.MonkeyPatch) -> Callable[..., None]:
+    """Answer Site Manager's host list: a 403, until a test names hosts."""
+
+    def answer(*hosts: dict[str, Any], status: int = 200) -> None:
+        transport = httpx2.MockTransport(lambda request: httpx2.Response(status, json={"data": list(hosts)}))
+        monkeypatch.setattr(siteline._cli.cloud, "UniFiSiteManager", partial(UniFiSiteManager, transport=transport))
+
+    answer(status=403)
+    return answer
+
+
+def host(console_id: str, name: str | None, model: str | None = None, kind: str = "console") -> dict[str, Any]:
+    state = None if name is None else {"name": name, "hardware": {"name": model} if model else None}
+    return {"id": console_id, "type": kind, "owner": True, "reportedState": state}
+
+
+def test_setup_lists_the_accounts_consoles(
+    account: Callable[..., None], monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    monkeypatch.setattr(siteline._cli.setup, "_check", lambda connect: None)
+    account(
+        host("A1:1", "Home", "UniFi Dream Machine SE"), host("B2:2", None), host("C3:3", "NAS", kind="network-server")
+    )
+    result = setup(tmp_path, "home", answers="cloud\nk\n3\n2\n")
+    assert result.exit_code == 0, result.output
+    assert "1. Home (UniFi Dream Machine SE)\n  2. B2:2\n  0. Another" in result.output
+    assert "NAS" not in result.output
+    home = load_config(directory=tmp_path).default
+    assert isinstance(home, CloudConsole)
+    assert home.console_id == "B2:2"
+    account(host("A1:1", "Home"))
+    for answers, console_id in [("y\ncloud\nk\n\n", "A1:1"), ("y\ncloud\nk\n0\nD4:4\n", "D4:4")]:
+        result = setup(tmp_path, "home", answers=answers)
+        assert result.exit_code == 0, result.output
+        assert f'console_id = "{console_id}"' in (tmp_path / "config.toml").read_text()
+
+
+def test_setup_asks_for_the_id_when_the_key_cant_list_consoles(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    monkeypatch.setattr(siteline._cli.setup, "_check", lambda connect: None)
+    result = setup(tmp_path, "home", answers="cloud\nk\nA1:1\n")
+    assert result.exit_code == 0, result.output
+    assert "Can't list your consoles: Site Manager answered 403." in result.output
+
+
 def setup(directory: Path, *args: str, answers: str) -> Any:
     return CliRunner().invoke(cli, ["--config", str(directory), "setup", *args], input=answers)
 
@@ -124,7 +170,7 @@ def test_setup_adds_a_site_manager_key(
 
 def test_setup_saves_a_cloud_console(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     monkeypatch.setattr(siteline._cli.setup, "_check", lambda connect: None)
-    result = setup(tmp_path, "office", answers="cloud\n942A6FF6:123\ncloud-key\n")
+    result = setup(tmp_path, "office", answers="cloud\ncloud-key\n942A6FF6:123\n")
     assert result.exit_code == 0, result.output
     office = load_config(directory=tmp_path)["office"]
     assert isinstance(office, CloudConsole)
@@ -135,8 +181,8 @@ def test_setup_asks_for_a_name_and_whether_to_make_it_the_default(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
     monkeypatch.setattr(siteline._cli.setup, "_check", lambda connect: None)
-    assert setup(tmp_path, answers="\ncloud\nc1\nk\n").exit_code == 0
-    result = setup(tmp_path, answers="my office\noffice\ncloud\nc2\nk\ny\n")
+    assert setup(tmp_path, answers="\ncloud\nk\nc1\n").exit_code == 0
+    result = setup(tmp_path, answers="my office\noffice\ncloud\nk\nc2\ny\n")
     assert result.exit_code == 0, result.output
     assert "letters, digits" in result.output
     configs = load_config(directory=tmp_path)
@@ -146,7 +192,7 @@ def test_setup_asks_for_a_name_and_whether_to_make_it_the_default(
 
 def test_setup_asks_before_replacing_a_console(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     monkeypatch.setattr(siteline._cli.setup, "_check", lambda connect: None)
-    setup(tmp_path, "home", answers="cloud\nc1\nk\n")
+    setup(tmp_path, "home", answers="cloud\nk\nc1\n")
     result = setup(tmp_path, "home", answers="n\n")
     assert result.exit_code == 1
     assert "Replace it?" in result.output
@@ -156,7 +202,7 @@ def test_setup_asks_again_for_a_bad_key_and_saves_one_that_fails_if_told(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
     monkeypatch.setattr(siteline._cli.setup, "_check", lambda connect: "The console refused the API key.")
-    result = setup(tmp_path, "home", answers="cloud\nc1\nbad key\nk\nn\nc1\nk\ny\n")
+    result = setup(tmp_path, "home", answers="cloud\nbad key\nk\nc1\nn\nk\nc1\ny\n")
     assert result.exit_code == 0, result.output
     assert "can't have" in result.output
     assert result.output.count("The console refused the API key. Save it anyway?") == 2

@@ -9,6 +9,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 
 - `load_env()`, in `siteline.config`, loads the console the `UNIFI_*` variables name, as `siteline --env` does, for `UniFiNetwork.from_config()`. `env_file=` reads a `.env` file.
+- `siteline --env` finds a cloud console by its name, or the account's only one with `UNIFI_CLOUD_ID=auto`, so you needn't find its ID.
+
+### Changed
+
+- `siteline setup` asks for a cloud console's key first, then lists the account's consoles to choose from, rather than asking for an ID.
 
 ### Fixed
 

@@ -22,10 +22,12 @@ from pathlib import Path
 import click
 
 from siteline._auth import ApiKey
+from siteline._cli.cloud import find_console_id
 from siteline._config import (
     API_KEY_VARIABLE,
     CLOUD_VARIABLE,
     CONFIG_FILE,
+    ENV_NAME,
     HOST_VARIABLE,
     SITE_MANAGER_KEY_VARIABLE,
     CloudConsole,
@@ -33,6 +35,7 @@ from siteline._config import (
     ConsoleConfigs,
     default_dir,
     env_variables,
+    is_console_id,
     load_config,
     load_env,
 )
@@ -91,15 +94,12 @@ class Consoles:
         """Return the console named `name`, or the default one.
 
         Raises:
-            click.UsageError: For a name with --env or --env-file, or a name
-                that isn't saved.
+            click.UsageError: For a name with --env or --env-file, a name
+                that isn't saved, or a wrong variable.
         """
         if self._source.from_env:
             self._refuse_name(name)
-            try:
-                return load_env(env_file=self._source.env_file)
-            except ValueError as error:
-                raise click.UsageError(str(error)) from error
+            return self._env_console
         configs = self._configs
         if name is None:
             return configs.default
@@ -139,6 +139,23 @@ class Consoles:
     def _refuse_name(self, name: str | None) -> None:
         if name is not None:
             raise click.UsageError(f"--console chooses a saved console: leave out {self._source.env_option}.")
+
+    @cached_property
+    def _env_console(self) -> ConsoleConfig:
+        """The environment's console, looked up once if it's by name.
+
+        A Site Manager key of its own looks it up, when there's one.
+        """
+        env_file = self._source.env_file
+        variable = env_variables(env_file)
+        wanted, api_key = variable(CLOUD_VARIABLE), variable(API_KEY_VARIABLE)
+        try:
+            if wanted and api_key and not variable(HOST_VARIABLE) and not is_console_id(wanted):
+                console_id = find_console_id(wanted, variable(SITE_MANAGER_KEY_VARIABLE) or api_key)
+                return CloudConsole(name=ENV_NAME, console_id=console_id, api_key=api_key)
+            return load_env(env_file=env_file)
+        except (LookupError, ValueError) as error:
+            raise click.UsageError(str(error)) from error
 
     @cached_property
     def _configs(self) -> ConsoleConfigs:
