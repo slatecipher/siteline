@@ -1,0 +1,72 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.slatecipher/siteline",
+  "title": "siteline for UniFi",
+  "description": "Third-party UniFi server: network, cameras and internet health. Read-only by default.",
+  "version": "0.0.0",
+  "repository": {
+    "url": "https://github.com/slatecipher/siteline",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "siteline-mcp",
+      "version": "0.0.0",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "UNIFI_API_KEY",
+          "description": "An API key: the console's own on your network, or one from unifi.ui.com through the cloud",
+          "isRequired": true,
+          "isSecret": true
+        },
+        {
+          "name": "UNIFI_CLOUD_ID",
+          "description": "Through the cloud: auto for your only console, or its name or ID in Site Manager",
+          "placeholder": "auto"
+        },
+        {
+          "name": "UNIFI_HOST",
+          "description": "Or on your network: the console's address",
+          "placeholder": "192.168.1.1"
+        },
+        {
+          "name": "UNIFI_KEY_PIN",
+          "description": "Needed with UNIFI_HOST: the console's key pin, which `siteline trust` prints"
+        },
+        {
+          "name": "UNIFI_PORT",
+          "description": "The console's HTTPS port on your network",
+          "default": "443"
+        },
+        {
+          "name": "SITELINE_APPS",
+          "description": "The apps to serve, separated by commas: network, protect, site_manager",
+          "default": "network"
+        },
+        {
+          "name": "SITELINE_ACCESS",
+          "description": "What the tools may do: read, write or destructive, for every app or each: network=write,protect=read",
+          "default": "read"
+        },
+        {
+          "name": "UNIFI_SITE_MANAGER_KEY",
+          "description": "To serve site_manager with a console on your network: a key from unifi.ui.com",
+          "isSecret": true
+        }
+      ]
+    },
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/slatecipher/siteline/releases/download/v0.0.0/siteline-mcp.mcpb",
+      "fileSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

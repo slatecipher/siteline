@@ -9,6 +9,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 
 - `load_env()`, in `siteline.config`, loads the console the `UNIFI_*` variables name, as `siteline --env` does, for `UniFiNetwork.from_config()`. `env_file=` reads a `.env` file.
+- `siteline-mcp`, a package that runs the MCP server with `uvx siteline-mcp`. It serves the console the environment names, or else the saved one. `SITELINE_APPS` sets the apps, and `SITELINE_ACCESS` what the tools may do, for every app or each: `network=write,protect=read`.
+- A one-click bundle for Claude Desktop, `siteline-mcp.mcpb`, attached to each release. It asks for an API key, and a cloud console, or an address and key pin.
+- An entry in the MCP Registry, `io.github.slatecipher/siteline`, updated with each release.
 - `siteline --env` finds a cloud console by its name, or the account's only one with `UNIFI_CLOUD_ID=auto`, so you needn't find its ID.
 
 ### Changed
@@ -17,6 +20,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
+- `siteline mcp --apps protect` starts with only the `mcp` extra installed. It failed unless the `ws` extra was there too, as `uvx --from "siteline[mcp]"` leaves it out.
 - `siteline --env` takes an empty variable as not set, as Docker Compose and MCP clients pass one left out. An empty `UNIFI_HOST` beside `UNIFI_CLOUD_ID` was an error.
 
 ## [0.1.0] - 2026-12-25

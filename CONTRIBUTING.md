@@ -29,7 +29,7 @@ Other useful commands:
 ```bash
 make lint                                           # format and auto-fix with ruff, then make docs
 make docs                                           # copy the samples into the docs, fill the reference, join llms-full.txt
-make typecheck                                      # pyright, strict on src/, docs_src/ and scripts/
+make typecheck                                      # pyright, strict on src/, docs_src/, scripts/ and mcp-package/
 uv run pytest test/test_filters.py::test_name --no-cov   # run a single test
 make specs                                          # download the specs, which the tests need
 make specs-check                                    # see whether Ubiquiti has published newer specs
@@ -39,7 +39,7 @@ make conformance                                    # check the clients against 
 
 When you change code:
 
-- New code in `src/` needs complete type annotations. Pyright checks `src/`, `docs_src/` and `scripts/` in strict mode.
+- New code in `src/` needs complete type annotations. Pyright checks `src/`, `docs_src/`, `scripts/` and `mcp-package/` in strict mode.
 - Add tests for new behavior and for bug fixes. `make test` prints a coverage report.
 - Tests never reach the network or a real console: send requests through `httpx2.MockTransport`, as ClientX's [testing guide](https://github.com/slatecipher/ClientX/blob/mainline/docs/testing.md) shows. pytest runs in its recommended `importlib` import mode, where test modules can't import helper modules, so share test helpers as fixtures in `conftest.py`. It also runs in strict mode: an unregistered marker or a duplicate parametrize ID is an error.
 - Never put an API key in code, tests or docs. Read it from an environment variable, such as `UNIFI_API_KEY`.
@@ -199,7 +199,13 @@ Dependabot's update pull requests get the `dependencies` label automatically.
 1. On an up-to-date `mainline` with a clean working tree, run `make release-pr`. It needs the `gh` CLI, logged in. It works out the next version from `## [Unreleased]` in `CHANGELOG.md`, by the rules in [Versions](#versions), and renames that section to `## [X.Y.Z] - YYYY-MM-DD`. It sets `version` in `pyproject.toml` with the latest uv, which relocks, then commits on `chore/release-X.Y.Z`, pushes to the remote `mainline` tracks, and opens the release pull request. Last, it creates a draft GitHub release, `vX.Y.Z`, with the version's changelog section as its notes. To choose the version yourself, run `make release-pr VERSION=X.Y.Z`.
 2. Review the pull request and merge it. If you change the changelog in it, update the draft's notes: `uv run python scripts/release.py notes X.Y.Z | gh release edit vX.Y.Z --notes-file -`.
 3. Optional dry run: `gh workflow run release.yml` builds `mainline` and publishes it to TestPyPI only.
-4. Right after merging, publish the draft release, on GitHub or with `gh release edit vX.Y.Z --draft=false`. That tags `vX.Y.Z` on `mainline` and starts the Release workflow, which checks that the tag matches the project version, builds and smoke-tests the package, publishes it to TestPyPI, and waits for your approval on the `pypi` environment before it publishes to PyPI.
+4. Right after merging, publish the draft release, on GitHub or with `gh release edit vX.Y.Z --draft=false`. That tags `vX.Y.Z` on `mainline` and starts the Release workflow, which checks that the tag matches the project version, builds and smoke-tests the package, publishes it to TestPyPI, and waits for your approval on the `pypi` environment before it publishes to PyPI. Then it asks for approval again to publish `siteline-mcp`, attaches the Claude Desktop bundle to the release, and updates the MCP Registry.
+
+### The MCP package
+
+`mcp-package/` holds the sources of the `siteline-mcp` package, the Claude Desktop bundle and the MCP Registry entry. Their version is a `0.0.0` placeholder: `make mcp-package` builds them into `dist-mcp/` with siteline's version.
+
+Before the first release with it, add a pending publisher for `siteline-mcp` on PyPI, with this repository, `release.yml` and the `pypi` environment.
 
 ### Versions
 

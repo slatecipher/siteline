@@ -1,0 +1,39 @@
+# The `siteline-mcp` package, so that `uvx siteline-mcp` runs the MCP
+# server. scripts/mcp_package.py builds it with siteline's own version in
+# place of each 0.0.0, so a release changes only the main pyproject.toml.
+[project]
+name = "siteline-mcp"
+version = "0.0.0"
+description = "A third-party MCP server for UniFi: ask Claude about your network, cameras and internet. Read-only by default."
+readme = "README.md"
+authors = [
+    { name = "slatecipher", email = "25094255+slatecipher@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["unifi", "ubiquiti", "unifi-network", "unifi-protect", "mcp", "mcp-server", "claude"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: System Administrators",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: System :: Networking",
+    "Typing :: Typed",
+]
+# The same release exactly: it runs siteline's private command module.
+dependencies = ["siteline[mcp]==0.0.0"]
+
+[project.urls]
+Repository = "https://github.com/slatecipher/siteline"
+Documentation = "https://github.com/slatecipher/siteline/blob/mainline/docs/mcp.md"
+Issues = "https://github.com/slatecipher/siteline/issues"
+Changelog = "https://github.com/slatecipher/siteline/blob/mainline/CHANGELOG.md"
+
+[project.scripts]
+siteline-mcp = "siteline_mcp:main"
+
+[build-system]
+requires = ["uv_build>=0.12.3,<0.14.0"]
+build-backend = "uv_build"

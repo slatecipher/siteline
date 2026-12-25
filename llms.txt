@@ -78,7 +78,7 @@ Beyond the example, each explained in one section of the guide:
 - [Following events](https://github.com/slatecipher/siteline/blob/mainline/docs/protect.md#following-events): `protect.subscriptions.events()`, with the `ws` extra
 - [Reading internet metrics](https://github.com/slatecipher/siteline/blob/mainline/docs/site-manager.md#reading-internet-metrics): `site_manager.isp_metrics.get("5m", duration="24h")`
 - [Handling the Hotspot's requests](https://github.com/slatecipher/siteline/blob/mainline/docs/webhooks.md#handling-the-hotspots-requests): `verify()`, `parse()` and `Approval`, from `siteline.network.webhooks`
-- [Serving a console to Claude](https://github.com/slatecipher/siteline/blob/mainline/docs/mcp.md#serving-a-console-to-claude): `siteline mcp`, with `--apps`, `--access` and `--areas`
+- [Serving a console to Claude](https://github.com/slatecipher/siteline/blob/mainline/docs/mcp.md#serving-a-console-to-claude): `uvx siteline-mcp@latest`, or `siteline mcp`, with `--apps`, `--access` and `--areas`
 - [Using the tools in another framework](https://github.com/slatecipher/siteline/blob/mainline/docs/mcp.md#using-the-tools-in-another-framework): `clientx.tools.list_tools(api)`
 
 ## Docs
@@ -96,7 +96,7 @@ The pages, in the order you'd use siteline: connecting, lists and models, Site M
 - [Async clients](https://github.com/slatecipher/siteline/blob/mainline/docs/async.md): requests at once
 - [Errors](https://github.com/slatecipher/siteline/blob/mainline/docs/errors.md): what siteline raises, the three shapes of the console's errors, answers to expect
 - [Testing](https://github.com/slatecipher/siteline/blob/mainline/docs/testing.md): `MockTransport`
-- [AI tools and the MCP server](https://github.com/slatecipher/siteline/blob/mainline/docs/mcp.md): `siteline mcp`, the environment, Protect, Site Manager, access levels for each app, areas, HTTP, `create_server`, `list_tools`
+- [AI tools and the MCP server](https://github.com/slatecipher/siteline/blob/mainline/docs/mcp.md): `siteline-mcp` and `siteline mcp`, Claude Desktop, updating, the environment, a gateway for the network, Protect, Site Manager, access levels for each app, areas, HTTP, `create_server`, `list_tools`
 - [API reference](https://github.com/slatecipher/siteline/blob/mainline/docs/reference.md): every public name, and each method's tool hint
 - [Compatibility](https://github.com/slatecipher/siteline/blob/mainline/docs/compatibility.md): the releases it's modeled on, what it covers and leaves out, newer releases
 - [CHANGELOG](https://github.com/slatecipher/siteline/blob/mainline/CHANGELOG.md): changes in each release; before 1.0, the API may change between minor versions

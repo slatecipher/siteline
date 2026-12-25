@@ -1,25 +1,61 @@
 # AI tools and the MCP server
 
-Every endpoint method but `iter` is also an AI tool. Each has a description written for a model, and hints that say what it may change. `siteline mcp` serves them to Claude and other MCP clients. It names each tool with its app first, such as `network_devices_list` or `protect_cameras_list`.
+Every endpoint method but `iter` is also an AI tool. Each has a description written for a model, and hints that say what it may change. `siteline-mcp` serves them to Claude and other MCP clients. It names each tool with its app first, such as `network_devices_list` or `protect_cameras_list`.
 
 ## Serving a console to Claude
 
 To let Claude work with your console, save the console, then add the server to Claude Code:
 
 ```bash
-pip install "siteline[mcp]"
-siteline setup home
-claude mcp add unifi -- siteline mcp
+uvx siteline setup home
+claude mcp add --scope user unifi -- uvx siteline-mcp@latest
 ```
 
-It serves the default [saved console](connecting.md#saving-a-console)'s UniFi Network tools, read-only. To serve another console, add `--console NAME`.
+`uvx` comes with [uv](https://docs.astral.sh/uv/getting-started/installation/), and runs siteline without installing it. The server has the default [saved console](connecting.md#saving-a-console)'s UniFi Network tools, read-only. To serve another console, add `--console NAME`.
+
+`siteline-mcp` is `siteline mcp` as a package of its own, with the same options. If you've installed siteline already, add its `mcp` extra and run `siteline mcp`:
+
+```bash
+pip install "siteline[mcp]"
+```
+
+## Adding it to Claude Desktop
+
+To set it up in a form, download `siteline-mcp.mcpb` from the [latest release](https://github.com/slatecipher/siteline/releases/latest) and open it. Claude Desktop asks for an [API key](connecting.md#creating-an-api-key), and one of these:
+
+- **A cloud console:** `auto` for your only one, or [its name](connecting.md#naming-a-cloud-console). It needs no terminal.
+- **An address and key pin,** for a console on your network. `uvx siteline trust 192.168.1.1` prints the pin.
+
+Its other fields choose the apps and [what a model may do](#choosing-what-a-model-may-do). To use a saved console instead, add the server to `mcpServers`, under **Settings › Developer › Edit Config**:
+
+```json
+{
+  "mcpServers": {
+    "unifi": {
+      "command": "uvx",
+      "args": ["siteline-mcp@latest"]
+    }
+  }
+}
+```
+
+## Updating it
+
+To update the server, restart the app or reconnect it. With `siteline-mcp@latest`, `uvx` checks PyPI for a new version each time it starts.
+
+- **To choose when to update,** name a version, such as `siteline-mcp@0.2.0`. Without either, `uvx` keeps the version it first downloaded.
+- **For Claude Desktop's bundle,** open the [latest release](https://github.com/slatecipher/siteline/releases/latest)'s `siteline-mcp.mcpb`.
+- **With pip,** run `pip install --upgrade "siteline[mcp]"`.
+
+> [!NOTE]
+> With `@latest`, the server doesn't start while PyPI can't be reached, such as when your internet is down. To ask about your network then, name a version: it starts without PyPI once it's downloaded.
 
 ## Serving UniFi Protect too
 
 To let a model see cameras, sensors and the alarm too, add `--apps network,protect`:
 
 ```bash
-claude mcp add unifi -- siteline mcp --apps network,protect
+claude mcp add --scope user unifi -- uvx siteline-mcp@latest --apps network,protect
 ```
 
 Protect takes the console's same API key, so the saved console serves both apps. To serve Protect alone, give `--apps protect`.
@@ -29,7 +65,7 @@ Protect takes the console's same API key, so the saved console serves both apps.
 To let a model see your whole Ubiquiti account, add `site_manager` to `--apps`. It shows every console and site, each site's internet speed and outages over time, and SD-WAN:
 
 ```bash
-claude mcp add unifi -- siteline mcp --apps network,site_manager
+claude mcp add --scope user unifi -- uvx siteline-mcp@latest --apps network,site_manager
 ```
 
 [Site Manager](site-manager.md) takes a key from unifi.ui.com, not the console's:
@@ -42,18 +78,27 @@ claude mcp add unifi -- siteline mcp --apps network,site_manager
 
 ## Serving a console from the environment
 
-To serve a console without saving it, such as in a container, put `--env` before `mcp`. It reads the variables in [Using the environment](connecting.md#using-the-environment):
+To serve a console without saving it, such as in a container, set the variables in [Using the environment](connecting.md#using-the-environment):
 
 ```bash
 claude mcp add unifi --env UNIFI_HOST=192.168.1.1 --env UNIFI_KEY_PIN=... --env UNIFI_API_KEY=... \
-  -- siteline --env mcp
+  -- uvx siteline-mcp@latest
 ```
 
 To serve one through the cloud, from anywhere, name it with `UNIFI_CLOUD_ID` in place of its address and pin. [`auto`](connecting.md#naming-a-cloud-console) is your account's only console:
 
 ```bash
-claude mcp add unifi --env UNIFI_CLOUD_ID=auto --env UNIFI_API_KEY=... -- siteline --env mcp
+claude mcp add unifi --env UNIFI_CLOUD_ID=auto --env UNIFI_API_KEY=... -- uvx siteline-mcp@latest
 ```
+
+`siteline-mcp` uses the environment's console when a variable names one, and the saved one otherwise. `siteline mcp` needs `--env` before `mcp`.
+
+`siteline-mcp` also reads two variables of its own:
+
+| Variable | What it sets |
+|---|---|
+| `SITELINE_APPS` | `--apps`, such as `network,protect`. |
+| `SITELINE_ACCESS` | `--access`: a level for every app, or one for each, such as `network=write,protect=read`. An `--access` argument replaces it. |
 
 The API key is never an option, as it would show in process listings.
 
@@ -145,12 +190,37 @@ UniFi Site Manager's:
 | `site_manager.sd_wan` | `site_manager_sd_wan_*`: SD-WAN configurations and their status |
 | `site_manager.sites` | `site_manager_sites_list`: every console's sites, with counts and health |
 
+## Serving it to your network
+
+To serve the tools to every computer on your network, run siteline behind an MCP gateway. The gateway starts the server and checks each client's token, which siteline doesn't do itself. For example, [MCPHub](https://github.com/samanhappy/mcphub) takes this in its `mcp_settings.json`:
+
+```json
+{
+  "mcpServers": {
+    "unifi": {
+      "command": "uvx",
+      "args": ["siteline-mcp@latest"],
+      "env": {
+        "UNIFI_HOST": "192.168.1.1",
+        "UNIFI_KEY_PIN": "${UNIFI_KEY_PIN}",
+        "UNIFI_API_KEY": "${UNIFI_API_KEY}"
+      }
+    }
+  }
+}
+```
+
+It fills in each `${...}` from its own environment, which keeps the key out of the file.
+
+> [!WARNING]
+> Anyone with the gateway's token can use every tool it serves. Keep its authentication on, and serve only the [access](#choosing-what-a-model-may-do) you need.
+
 ## Serving over HTTP
 
 To serve clients on other machines, add `--http`. It listens at 127.0.0.1:8000, or the host and port you give, as in `--http 127.0.0.1:9000`.
 
 > [!WARNING]
-> The HTTP server has no authentication. Keep it on loopback, or put an authenticating proxy in front of it.
+> The HTTP server has no authentication. Keep it on loopback, or put a [gateway](#serving-it-to-your-network) or proxy that checks a token in front of it.
 
 ## Building a server in your code
 
@@ -180,7 +250,7 @@ if __name__ == "__main__":
 
 ## Using the tools in another framework
 
-To give the tools to any agent framework, list them with ClientX's `list_tools()`. Their names don't start with the app, such as `devices_list`:
+To give the tools to any agent framework, list them with ClientX's `list_tools()`. UniFi Protect's need the `ws` or `mcp` extra. Their names don't start with the app, such as `devices_list`:
 
 <!-- docs_src/mcp/tools.py -->
 ```python
