@@ -23,7 +23,7 @@ type StartServer = Callable[[str, str], Any]
 def test_help() -> None:
     result = CliRunner().invoke(cli, ["--help"])
     assert result.exit_code == 0
-    assert "third-party client for the UniFi Network API" in result.output
+    assert "third-party client for UniFi's APIs" in result.output
 
 
 def test_trust_prints_the_pin_and_sends_nothing(tls_server: StartServer) -> None:

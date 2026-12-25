@@ -45,7 +45,7 @@ CONTEXT: dict[str, Any] = {"help_option_names": ["-h", "--help"], "max_content_w
 )
 @click.pass_context
 def cli(ctx: click.Context, config: Path | None, env: bool, env_file: Path | None) -> None:
-    """siteline, a third-party client for the UniFi Network API."""
+    """siteline, a third-party client for UniFi's APIs."""
     ctx.obj = Consoles(Source(config, env, env_file))
 
 
