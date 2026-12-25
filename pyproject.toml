@@ -1,6 +1,6 @@
 [project]
 name = "siteline"
-version = "0.0.0"
+version = "0.1.0"
 description = "A third-party, typed Python client for UniFi's APIs, Network, Protect and Site Manager, with AI tools and an MCP server"
 readme = "README.md"
 authors = [
