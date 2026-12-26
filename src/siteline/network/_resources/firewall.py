@@ -36,6 +36,11 @@ class FirewallZones(Resource, prefix="/sites/{site_id}/firewall/zones", tags=["f
     def get(self, site_id: UUID, zone_id: UUID) -> FirewallZone:
         """Fetch one firewall zone: its name and networks.
 
+        The networks are IDs: `networks_get` has each one's name. Use it with a
+        `zone_id` from a network or policy; `firewall_zones_list` returns the
+        same for every zone. For what passes between zones, use
+        `firewall_policies_list`.
+
         Args:
             site_id: The site's ID: a UUID from `sites_list`, not `default`.
             zone_id: The zone's ID, from the zone list.
@@ -351,6 +356,11 @@ class AsyncFirewallZones(AsyncResource, prefix="/sites/{site_id}/firewall/zones"
     @method.get("/{zone_id}")
     async def get(self, site_id: UUID, zone_id: UUID) -> FirewallZone:
         """Fetch one firewall zone: its name and networks.
+
+        The networks are IDs: `networks_get` has each one's name. Use it with a
+        `zone_id` from a network or policy; `firewall_zones_list` returns the
+        same for every zone. For what passes between zones, use
+        `firewall_policies_list`.
 
         Args:
             site_id: The site's ID: a UUID from `sites_list`, not `default`.

@@ -36,6 +36,10 @@ class TrafficLists(Resource, prefix="/sites/{site_id}/traffic-matching-lists", t
     def get(self, site_id: UUID, list_id: UUID) -> TrafficMatchingList:
         """Fetch one traffic matching list: its ports or IP addresses.
 
+        Use it to see what a firewall policy matches, with the policy's
+        `traffic_matching_list_id`. To find a list by its name, use
+        `traffic_lists_list`.
+
         Args:
             site_id: The site's ID: a UUID from `sites_list`, not `default`.
             list_id: The list's ID, from the traffic matching list list.
@@ -107,7 +111,12 @@ class TrafficLists(Resource, prefix="/sites/{site_id}/traffic-matching-lists", t
 
     @method.delete("/{list_id}", tool_options=CHANGES)
     def delete(self, site_id: UUID, list_id: UUID) -> None:
-        """Delete a traffic matching list.
+        """Delete a traffic matching list of ports or IP addresses.
+
+        First check whether a firewall policy matches it, with
+        `firewall_policies_list`, and change that policy: UniFi doesn't document
+        what happens to one whose list is gone. To change what the list holds,
+        use `traffic_lists_edit`.
 
         Args:
             site_id: The site's ID: a UUID from `sites_list`, not `default`.
@@ -161,6 +170,10 @@ class AsyncTrafficLists(AsyncResource, prefix="/sites/{site_id}/traffic-matching
     @method.get("/{list_id}")
     async def get(self, site_id: UUID, list_id: UUID) -> TrafficMatchingList:
         """Fetch one traffic matching list: its ports or IP addresses.
+
+        Use it to see what a firewall policy matches, with the policy's
+        `traffic_matching_list_id`. To find a list by its name, use
+        `traffic_lists_list`.
 
         Args:
             site_id: The site's ID: a UUID from `sites_list`, not `default`.
@@ -233,7 +246,12 @@ class AsyncTrafficLists(AsyncResource, prefix="/sites/{site_id}/traffic-matching
 
     @method.delete("/{list_id}", tool_options=CHANGES)
     async def delete(self, site_id: UUID, list_id: UUID) -> None:
-        """Delete a traffic matching list.
+        """Delete a traffic matching list of ports or IP addresses.
+
+        First check whether a firewall policy matches it, with
+        `firewall_policies_list`, and change that policy: UniFi doesn't document
+        what happens to one whose list is gone. To change what the list holds,
+        use `traffic_lists_edit`.
 
         Args:
             site_id: The site's ID: a UUID from `sites_list`, not `default`.

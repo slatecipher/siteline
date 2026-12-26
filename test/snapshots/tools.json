@@ -140,7 +140,7 @@
       "destructive": false,
       "idempotent": true
     },
-    "description": "Fetch one adopted device: model, firmware, state, ports, radios.",
+    "description": "Fetch one adopted device: model, firmware, state, ports, radios.\n\nUse it for what `devices_list` leaves out: the details of each port and\nradio, and the device it's connected through (`uplink`). For its load,\nuptime and traffic, use `devices_statistics`.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -680,7 +680,7 @@
       "destructive": false,
       "idempotent": true
     },
-    "description": "Fetch one network's settings: VLAN, addressing, DHCP, zone.",
+    "description": "Fetch one network's settings: VLAN, addressing, DHCP, zone.\n\nUse it for what `networks_list` leaves out, such as the subnet, DHCP and\nisolation. Which settings there are depends on its `management`. For\nwhat uses the network, use `networks_references`.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -7471,7 +7471,7 @@
       "destructive": false,
       "idempotent": false
     },
-    "description": "Create Hotspot vouchers, and return them with their codes.",
+    "description": "Create Hotspot vouchers, and return them with their codes.\n\nA guest enters a voucher's code on the Hotspot portal to get online. All\nthose created share the same name and limits. Calling it again creates\nmore. To let in a guest who's already connected, without a code, use\n`clients_authorize_guest`.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -7599,7 +7599,7 @@
       "destructive": true,
       "idempotent": true
     },
-    "description": "Delete every voucher that matches a filter, such as the expired ones.",
+    "description": "Delete every voucher that matches a filter, such as the expired ones.\n\nTheir codes no longer work on the portal. Check what matches first, with\nthe same filter in `vouchers_list`. To delete one voucher, use\n`vouchers_delete`.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -7695,7 +7695,7 @@
       "destructive": false,
       "idempotent": true
     },
-    "description": "Fetch one firewall zone: its name and networks.",
+    "description": "Fetch one firewall zone: its name and networks.\n\nThe networks are IDs: `networks_get` has each one's name. Use it with a\n`zone_id` from a network or policy; `firewall_zones_list` returns the\nsame for every zone. For what passes between zones, use\n`firewall_policies_list`.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -13776,7 +13776,7 @@
       "destructive": false,
       "idempotent": true
     },
-    "description": "Fetch the order of the user-defined ACL rules.",
+    "description": "Fetch the order of the user-defined ACL rules.\n\nIt returns only their IDs: the first rule that matches decides. Start\nfrom it to reorder them with `acl_rules_set_order`. For what each rule\ndoes, use `acl_rules_list`.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -15008,7 +15008,7 @@
       "destructive": true,
       "idempotent": true
     },
-    "description": "Delete a DNS policy: the gateway stops applying it.",
+    "description": "Delete a DNS policy: the gateway stops applying it.\n\nA local record's name no longer gets its answer, and a forwarded domain\nis no longer forwarded. To turn it off but keep it, set `enabled` to\nfalse with `dns_policies_edit`.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -15105,7 +15105,7 @@
       "destructive": false,
       "idempotent": true
     },
-    "description": "Fetch one traffic matching list: its ports or IP addresses.",
+    "description": "Fetch one traffic matching list: its ports or IP addresses.\n\nUse it to see what a firewall policy matches, with the policy's\n`traffic_matching_list_id`. To find a list by its name, use\n`traffic_lists_list`.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -15473,7 +15473,7 @@
       "destructive": true,
       "idempotent": true
     },
-    "description": "Delete a traffic matching list.",
+    "description": "Delete a traffic matching list of ports or IP addresses.\n\nFirst check whether a firewall policy matches it, with\n`firewall_policies_list`, and change that policy: UniFi doesn't document\nwhat happens to one whose list is gone. To change what the list holds,\nuse `traffic_lists_edit`.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -15699,7 +15699,7 @@
       "destructive": false,
       "idempotent": true
     },
-    "description": "List the site's MC-LAG domains, a page at a time.",
+    "description": "List the site's MC-LAG domains, a page at a time.\n\nAn MC-LAG domain is a pair of switches that act as one for link\naggregation, so a device can connect to both. Each has its name, peer\nswitches and LAGs. For the LAGs of single switches and stacks too, use\n`lags_list`.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -15926,7 +15926,7 @@
       "destructive": false,
       "idempotent": true
     },
-    "description": "List the gateway's site-to-site VPN tunnels, a page at a time.",
+    "description": "List the gateway's site-to-site VPN tunnels, a page at a time.\n\nThey connect this site's network to another's. Each has its name and\n`type`, such as `IPSEC` or `WIREGUARD`, but not whether it's up. For the\nVPNs that single devices connect to, use `vpn_servers_list`.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -16056,7 +16056,7 @@
       "destructive": false,
       "idempotent": true
     },
-    "description": "List countries and their ISO 3166-1 codes, a page at a time.",
+    "description": "List countries and their ISO 3166-1 codes, a page at a time.\n\nUse it to find the codes for a firewall policy that matches traffic by\nregion. It's the same list for every site.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {

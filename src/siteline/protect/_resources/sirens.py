@@ -59,6 +59,10 @@ class Sirens(Resource, prefix="/sirens", tags=["sirens"]):
     def stop(self, siren_id: str) -> None:
         """Silence a siren that's sounding.
 
+        It stops only this siren. If a speaker is sounding the siren, use
+        `speakers_stop_siren`. To disarm the alarm too, use
+        `arm_profiles_disarm`.
+
         Args:
             siren_id: The siren's ID, from the siren list.
         """
@@ -127,6 +131,10 @@ class AsyncSirens(AsyncResource, prefix="/sirens", tags=["sirens"]):
     @method.post("/{siren_id}/stop", tool_options=CHANGES)
     async def stop(self, siren_id: str) -> None:
         """Silence a siren that's sounding.
+
+        It stops only this siren. If a speaker is sounding the siren, use
+        `speakers_stop_siren`. To disarm the alarm too, use
+        `arm_profiles_disarm`.
 
         Args:
             siren_id: The siren's ID, from the siren list.

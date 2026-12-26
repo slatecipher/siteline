@@ -28,6 +28,10 @@ class AclRules(Resource, prefix="/sites/{site_id}/acl-rules", tags=["acl"]):
     def get_order(self, site_id: UUID) -> AclRuleOrdering:
         """Fetch the order of the user-defined ACL rules.
 
+        It returns only their IDs: the first rule that matches decides. Start
+        from it to reorder them with `acl_rules_set_order`. For what each rule
+        does, use `acl_rules_list`.
+
         Args:
             site_id: The site's ID: a UUID from `sites_list`, not `default`.
         """
@@ -179,6 +183,10 @@ class AsyncAclRules(AsyncResource, prefix="/sites/{site_id}/acl-rules", tags=["a
     @method.get("/ordering")
     async def get_order(self, site_id: UUID) -> AclRuleOrdering:
         """Fetch the order of the user-defined ACL rules.
+
+        It returns only their IDs: the first rule that matches decides. Start
+        from it to reorder them with `acl_rules_set_order`. For what each rule
+        does, use `acl_rules_list`.
 
         Args:
             site_id: The site's ID: a UUID from `sites_list`, not `default`.

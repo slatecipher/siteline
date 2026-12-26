@@ -114,6 +114,10 @@ class DnsPolicies(Resource, prefix="/sites/{site_id}/dns/policies", tags=["dns"]
     def delete(self, site_id: UUID, policy_id: UUID) -> None:
         """Delete a DNS policy: the gateway stops applying it.
 
+        A local record's name no longer gets its answer, and a forwarded domain
+        is no longer forwarded. To turn it off but keep it, set `enabled` to
+        false with `dns_policies_edit`.
+
         Args:
             site_id: The site's ID: a UUID from `sites_list`, not `default`.
             policy_id: The policy's ID, from the DNS policy list.
@@ -240,6 +244,10 @@ class AsyncDnsPolicies(AsyncResource, prefix="/sites/{site_id}/dns/policies", ta
     @method.delete("/{policy_id}", tool_options=CHANGES)
     async def delete(self, site_id: UUID, policy_id: UUID) -> None:
         """Delete a DNS policy: the gateway stops applying it.
+
+        A local record's name no longer gets its answer, and a forwarded domain
+        is no longer forwarded. To turn it off but keep it, set `enabled` to
+        false with `dns_policies_edit`.
 
         Args:
             site_id: The site's ID: a UUID from `sites_list`, not `default`.

@@ -41,6 +41,9 @@ class Countries(Resource, prefix="/countries", tags=["reference"]):
     ) -> Page[Country]:
         """List countries and their ISO 3166-1 codes, a page at a time.
 
+        Use it to find the codes for a firewall policy that matches traffic by
+        region. It's the same list for every site.
+
         Args:
             offset: Items to skip: for the next page, this page's `offset` plus
                 its `count`.
@@ -271,6 +274,9 @@ class AsyncCountries(AsyncResource, prefix="/countries", tags=["reference"]):
         filter: Filter = None,  # noqa: A002
     ) -> Page[Country]:
         """List countries and their ISO 3166-1 codes, a page at a time.
+
+        Use it to find the codes for a firewall policy that matches traffic by
+        region. It's the same list for every site.
 
         Args:
             offset: Items to skip: for the next page, this page's `offset` plus

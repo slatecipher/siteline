@@ -14,9 +14,11 @@ class LinkStations(Resource, prefix="/link-stations", tags=["link_stations"]):
 
     @method.get("/{link_station_id}")
     def get(self, link_station_id: str) -> LinkStation:
-        """Fetch one link station.
+        """Fetch one link station, a gateway for wireless devices.
 
-        It has its state, its Thread network and the devices on it.
+        It has its state, its Thread network and the devices on it. Use it to
+        check one whose ID you have; `link_stations_list` returns the same for
+        every one. An alarm hub isn't among them: use `alarm_hubs_get`.
 
         Args:
             link_station_id: The link station's ID, from the link station list.
@@ -50,9 +52,11 @@ class AsyncLinkStations(AsyncResource, prefix="/link-stations", tags=["link_stat
 
     @method.get("/{link_station_id}")
     async def get(self, link_station_id: str) -> LinkStation:
-        """Fetch one link station.
+        """Fetch one link station, a gateway for wireless devices.
 
-        It has its state, its Thread network and the devices on it.
+        It has its state, its Thread network and the devices on it. Use it to
+        check one whose ID you have; `link_stations_list` returns the same for
+        every one. An alarm hub isn't among them: use `alarm_hubs_get`.
 
         Args:
             link_station_id: The link station's ID, from the link station list.

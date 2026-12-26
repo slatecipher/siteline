@@ -41,6 +41,10 @@ class Ptz(Resource, prefix="/cameras/{camera_id}/ptz", tags=["cameras"]):
     def stop_patrol(self, camera_id: str) -> None:
         """Stop a PTZ camera's patrol, leaving it where it is.
 
+        It may be left facing away from what it should watch: turn it with
+        `cameras_ptz_go_to_preset`, or start a patrol again with
+        `cameras_ptz_start_patrol`.
+
         Args:
             camera_id: The PTZ camera's ID, from the camera list.
         """
@@ -196,6 +200,10 @@ class AsyncPtz(AsyncResource, prefix="/cameras/{camera_id}/ptz", tags=["cameras"
     @method.post("/patrol/stop", tool_options=CHANGES)
     async def stop_patrol(self, camera_id: str) -> None:
         """Stop a PTZ camera's patrol, leaving it where it is.
+
+        It may be left facing away from what it should watch: turn it with
+        `cameras_ptz_go_to_preset`, or start a patrol again with
+        `cameras_ptz_start_patrol`.
 
         Args:
             camera_id: The PTZ camera's ID, from the camera list.

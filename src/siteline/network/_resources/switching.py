@@ -107,6 +107,11 @@ class McLagDomains(Resource, prefix="/sites/{site_id}/switching/mc-lag-domains",
     ) -> Page[McLagDomain]:
         """List the site's MC-LAG domains, a page at a time.
 
+        An MC-LAG domain is a pair of switches that act as one for link
+        aggregation, so a device can connect to both. Each has its name, peer
+        switches and LAGs. For the LAGs of single switches and stacks too, use
+        `lags_list`.
+
         Args:
             site_id: The site's ID: a UUID from `sites_list`, not `default`.
             offset: Items to skip: for the next page, this page's `offset` plus
@@ -268,6 +273,11 @@ class AsyncMcLagDomains(AsyncResource, prefix="/sites/{site_id}/switching/mc-lag
         filter: Filter = None,  # noqa: A002
     ) -> Page[McLagDomain]:
         """List the site's MC-LAG domains, a page at a time.
+
+        An MC-LAG domain is a pair of switches that act as one for link
+        aggregation, so a device can connect to both. Each has its name, peer
+        switches and LAGs. For the LAGs of single switches and stacks too, use
+        `lags_list`.
 
         Args:
             site_id: The site's ID: a UUID from `sites_list`, not `default`.

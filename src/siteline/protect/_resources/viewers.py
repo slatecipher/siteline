@@ -14,9 +14,11 @@ class Viewers(Resource, prefix="/viewers", tags=["viewers"]):
 
     @method.get("/{viewer_id}")
     def get(self, viewer_id: str) -> Viewer:
-        """Fetch one viewer.
+        """Fetch one viewer, a device that shows a live view on a screen.
 
-        It has its state and the live view it shows.
+        It has its state and the ID of the live view it shows: see its cameras
+        with `live_views_get`, or change it with `viewers_edit`. `viewers_list`
+        returns the same for every viewer.
 
         Args:
             viewer_id: The viewer's ID, from the viewer list.
@@ -49,9 +51,11 @@ class AsyncViewers(AsyncResource, prefix="/viewers", tags=["viewers"]):
 
     @method.get("/{viewer_id}")
     async def get(self, viewer_id: str) -> Viewer:
-        """Fetch one viewer.
+        """Fetch one viewer, a device that shows a live view on a screen.
 
-        It has its state and the live view it shows.
+        It has its state and the ID of the live view it shows: see its cameras
+        with `live_views_get`, or change it with `viewers_edit`. `viewers_list`
+        returns the same for every viewer.
 
         Args:
             viewer_id: The viewer's ID, from the viewer list.

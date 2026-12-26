@@ -24,7 +24,10 @@ class Relays(Resource, prefix="/relays", tags=["relays"]):
     def get(self, relay_id: str) -> Relay:
         """Fetch one relay.
 
-        It has its state, LED, and its inputs and outputs.
+        It has its state, LED, and its inputs and outputs. Use it to see whether
+        an output is on, before or after switching it with
+        `relays_activate_output`. `relays_list` returns the same for every
+        relay.
 
         Args:
             relay_id: The relay's ID, from the relay list.
@@ -33,9 +36,11 @@ class Relays(Resource, prefix="/relays", tags=["relays"]):
 
     @method.patch("/{relay_id}", tool_options=CHANGES, dump_options=SEND_SET)
     def edit(self, relay_id: str, changes: Annotated[RelayPatch, Json()]) -> Relay:
-        """Change some of the relay's settings, and keep the rest.
+        """Change a relay's name or status LED, and keep the rest.
 
-        Only the settings given change. It returns the relay as it is now.
+        Only the settings given change. It doesn't switch the relay's outputs:
+        for that, use `relays_activate_output`. It returns the relay as it is
+        now.
 
         Args:
             relay_id: The relay's ID, from the relay list.
@@ -70,7 +75,9 @@ class Relays(Resource, prefix="/relays", tags=["relays"]):
     def list(self) -> list[Relay]:
         """List every relay of the console's Protect.
 
-        Each has its state, LED, and its inputs and outputs.
+        A relay switches what's wired to its outputs, such as a gate or a garage
+        door. Each has its state, LED, and its inputs and outputs. Use it to
+        find the relay and output to switch with `relays_activate_output`.
         """
         ...
 
@@ -82,7 +89,10 @@ class AsyncRelays(AsyncResource, prefix="/relays", tags=["relays"]):
     async def get(self, relay_id: str) -> Relay:
         """Fetch one relay.
 
-        It has its state, LED, and its inputs and outputs.
+        It has its state, LED, and its inputs and outputs. Use it to see whether
+        an output is on, before or after switching it with
+        `relays_activate_output`. `relays_list` returns the same for every
+        relay.
 
         Args:
             relay_id: The relay's ID, from the relay list.
@@ -91,9 +101,11 @@ class AsyncRelays(AsyncResource, prefix="/relays", tags=["relays"]):
 
     @method.patch("/{relay_id}", tool_options=CHANGES, dump_options=SEND_SET)
     async def edit(self, relay_id: str, changes: Annotated[RelayPatch, Json()]) -> Relay:
-        """Change some of the relay's settings, and keep the rest.
+        """Change a relay's name or status LED, and keep the rest.
 
-        Only the settings given change. It returns the relay as it is now.
+        Only the settings given change. It doesn't switch the relay's outputs:
+        for that, use `relays_activate_output`. It returns the relay as it is
+        now.
 
         Args:
             relay_id: The relay's ID, from the relay list.
@@ -128,6 +140,8 @@ class AsyncRelays(AsyncResource, prefix="/relays", tags=["relays"]):
     async def list(self) -> list[Relay]:
         """List every relay of the console's Protect.
 
-        Each has its state, LED, and its inputs and outputs.
+        A relay switches what's wired to its outputs, such as a gate or a garage
+        door. Each has its state, LED, and its inputs and outputs. Use it to
+        find the relay and output to switch with `relays_activate_output`.
         """
         ...

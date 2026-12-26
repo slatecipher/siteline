@@ -28,7 +28,11 @@ class Sensors(Resource, prefix="/sensors", tags=["sensors"]):
     def edit(self, sensor_id: str, changes: Annotated[SensorPatch, Json()]) -> Sensor:
         """Change some of the sensor's settings, and keep the rest.
 
-        Only the settings given change. It returns the sensor as it is now.
+        They decide what it measures, how sensitive it is and when it's active,
+        so a change can stop it setting off alarms. Only the settings given
+        change, but give every field of a group such as `motion_settings`:
+        Protect doesn't document whether it keeps those left out. See the
+        current ones with `sensors_get`. It returns the sensor as it is now.
 
         Args:
             sensor_id: The sensor's ID, from the sensor list.
@@ -65,7 +69,11 @@ class AsyncSensors(AsyncResource, prefix="/sensors", tags=["sensors"]):
     async def edit(self, sensor_id: str, changes: Annotated[SensorPatch, Json()]) -> Sensor:
         """Change some of the sensor's settings, and keep the rest.
 
-        Only the settings given change. It returns the sensor as it is now.
+        They decide what it measures, how sensitive it is and when it's active,
+        so a change can stop it setting off alarms. Only the settings given
+        change, but give every field of a group such as `motion_settings`:
+        Protect doesn't document whether it keeps those left out. See the
+        current ones with `sensors_get`. It returns the sensor as it is now.
 
         Args:
             sensor_id: The sensor's ID, from the sensor list.

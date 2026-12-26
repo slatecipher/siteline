@@ -25,9 +25,10 @@ class Bridges(Resource, prefix="/bridges", tags=["bridges"]):
 
     @method.patch("/{bridge_id}", tool_options=CHANGES, dump_options=SEND_SET)
     def edit(self, bridge_id: str, changes: Annotated[BridgePatch, Json()]) -> Bridge:
-        """Change some of the bridge's settings, and keep the rest.
+        """Rename a bridge.
 
-        Only the settings given change. It returns the bridge as it is now.
+        Its name is the only setting that can be changed here. It returns the
+        bridge as it is now. To see the devices it connects, use `bridges_get`.
 
         Args:
             bridge_id: The bridge's ID, from the bridge list.
@@ -60,9 +61,10 @@ class AsyncBridges(AsyncResource, prefix="/bridges", tags=["bridges"]):
 
     @method.patch("/{bridge_id}", tool_options=CHANGES, dump_options=SEND_SET)
     async def edit(self, bridge_id: str, changes: Annotated[BridgePatch, Json()]) -> Bridge:
-        """Change some of the bridge's settings, and keep the rest.
+        """Rename a bridge.
 
-        Only the settings given change. It returns the bridge as it is now.
+        Its name is the only setting that can be changed here. It returns the
+        bridge as it is now. To see the devices it connects, use `bridges_get`.
 
         Args:
             bridge_id: The bridge's ID, from the bridge list.

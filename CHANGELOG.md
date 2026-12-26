@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- 27 AI tools have fuller descriptions, which say when to use each one, which tool to use instead, and what UniFi leaves undocumented. For example, `protect_live_views_create` explains the `id` it requires.
+
 ## [0.2.1] - 2026-12-25
 
 ### Fixed
