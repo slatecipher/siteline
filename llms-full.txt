@@ -710,7 +710,7 @@ Source: https://github.com/slatecipher/siteline/blob/mainline/docs/protect.md
 UniFi Protect runs on the same console as UniFi Network, and records its cameras and runs its doorbells, lights, sensors and alarms. `UniFiProtect` covers its Integration API, modeled on Protect 7.4.119.
 
 > [!NOTE]
-> siteline's Protect support is checked only against the spec's own examples, not a console with Protect devices. If a call fails on yours, open an [issue](https://github.com/slatecipher/siteline/issues).
+> siteline's Protect support is checked only against the spec's own examples, not a console with Protect devices. If a call fails on yours, [report it](https://github.com/slatecipher/siteline/issues/new?template=protect.yml).
 
 ## Connecting to Protect
 
