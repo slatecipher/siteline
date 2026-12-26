@@ -29,7 +29,7 @@ One page per task. Start with the [README](../README.md) for an overview, instal
 ## AI
 
 - **[AI tools and the MCP server](mcp.md):** serve the tools to Claude, choose what they may do, and use them in your own code.
-  - Sections: [Serving a console to Claude](mcp.md#serving-a-console-to-claude), [Serving a console from the environment](mcp.md#serving-a-console-from-the-environment), [Choosing what a model may do](mcp.md#choosing-what-a-model-may-do), [Choosing areas](mcp.md#choosing-areas), [Serving over HTTP](mcp.md#serving-over-http), [Building a server in your code](mcp.md#building-a-server-in-your-code), [Using the tools in another framework](mcp.md#using-the-tools-in-another-framework).
+  - Sections: [Serving a console to Claude](mcp.md#serving-a-console-to-claude), [Adding it to Claude Desktop](mcp.md#adding-it-to-claude-desktop), [Updating it](mcp.md#updating-it), [Serving a console from the environment](mcp.md#serving-a-console-from-the-environment), [Choosing what a model may do](mcp.md#choosing-what-a-model-may-do), [Choosing areas](mcp.md#choosing-areas), [Serving it to your network](mcp.md#serving-it-to-your-network), [Serving over HTTP](mcp.md#serving-over-http), [Building a server in your code](mcp.md#building-a-server-in-your-code), [Using the tools in another framework](mcp.md#using-the-tools-in-another-framework).
 
 ## Reference
 

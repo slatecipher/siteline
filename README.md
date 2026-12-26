@@ -73,12 +73,13 @@ To pass the address, key and pin yourself, see [Connecting to a console](https:/
 
 ## Use it from Claude
 
-To manage your network by asking Claude, save the console with `siteline setup`, then add the server to Claude Code:
+**In Claude Desktop,** download `siteline-mcp.mcpb` from the [latest release](https://github.com/slatecipher/siteline/releases/latest) and open it. It asks for an API key, and your console's address or its name in Ubiquiti's cloud.
+
+**In Claude Code,** save your console, then add the server:
 
 ```bash
 uvx siteline setup home
-claude mcp add --scope user unifi -- \
-  uvx --from "siteline[mcp]" siteline mcp
+claude mcp add --scope user unifi -- uvx siteline-mcp@latest
 ```
 
 `uvx` comes with [uv](https://docs.astral.sh/uv/getting-started/installation/), and runs siteline without installing it.

@@ -1,0 +1,106 @@
+{
+  "manifest_version": "0.4",
+  "name": "siteline",
+  "display_name": "siteline for UniFi",
+  "version": "0.0.0",
+  "description": "Ask Claude about your UniFi network, cameras and internet. Read-only unless you allow more.",
+  "long_description": "A third-party client for UniFi, not made or supported by Ubiquiti. Claude can list your devices and clients, check your WiFi, firewall and cameras, and see how your internet has been. It only reads unless you change **Access**.\n\nConnect in one of two ways:\n\n- **Through Ubiquiti's cloud,** the simplest: create a key at unifi.ui.com, under **Settings › API Keys**, that can read Site Manager and UniFi Applications. Set **Cloud console** to `auto`.\n- **On your network:** create a key in the console's UniFi Network application, under **Settings › Control Plane › Integrations**. Fill in the console's address, and its key pin.",
+  "author": {
+    "name": "slatecipher",
+    "url": "https://github.com/slatecipher"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/slatecipher/siteline"
+  },
+  "documentation": "https://github.com/slatecipher/siteline/blob/mainline/docs/mcp.md",
+  "support": "https://github.com/slatecipher/siteline/issues",
+  "license": "MIT",
+  "keywords": [
+    "unifi",
+    "ubiquiti",
+    "network",
+    "protect"
+  ],
+  "server": {
+    "type": "uv",
+    "entry_point": "server/main.py",
+    "mcp_config": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "${__dirname}",
+        "server/main.py"
+      ],
+      "env": {
+        "UNIFI_API_KEY": "${user_config.api_key}",
+        "UNIFI_CLOUD_ID": "${user_config.cloud_id}",
+        "UNIFI_HOST": "${user_config.host}",
+        "UNIFI_KEY_PIN": "${user_config.key_pin}",
+        "SITELINE_APPS": "${user_config.apps}",
+        "SITELINE_ACCESS": "${user_config.access}",
+        "UNIFI_SITE_MANAGER_KEY": "${user_config.site_manager_key}"
+      }
+    }
+  },
+  "tools_generated": true,
+  "user_config": {
+    "api_key": {
+      "type": "string",
+      "title": "API key",
+      "description": "On your network: from the console's UniFi Network application, under Settings › Control Plane › Integrations. Through the cloud: from unifi.ui.com, under Settings › API Keys.",
+      "sensitive": true,
+      "required": true
+    },
+    "cloud_id": {
+      "type": "string",
+      "title": "Cloud console",
+      "description": "To connect through Ubiquiti's cloud: auto for your only console, or its name in Site Manager. Otherwise, leave it empty and fill in the next two.",
+      "default": "",
+      "required": false
+    },
+    "host": {
+      "type": "string",
+      "title": "Console's address (on your network)",
+      "description": "To connect on your network instead: its address, such as 192.168.1.1.",
+      "default": "",
+      "required": false
+    },
+    "key_pin": {
+      "type": "string",
+      "title": "Key pin (on your network)",
+      "description": "Needed with an address: the key pin that `uvx siteline trust 192.168.1.1` prints in a terminal, with your console's address.",
+      "default": "",
+      "required": false
+    },
+    "apps": {
+      "type": "string",
+      "title": "Apps",
+      "description": "What to serve, separated by commas: network, protect and site_manager.",
+      "default": "network",
+      "required": false
+    },
+    "access": {
+      "type": "string",
+      "title": "Access",
+      "description": "read changes nothing. write can also add, such as a network. destructive allows everything, such as restarting devices or sounding a siren. For each app: network=write,protect=read.",
+      "default": "read",
+      "required": false
+    },
+    "site_manager_key": {
+      "type": "string",
+      "title": "Site Manager key (optional)",
+      "description": "Only to serve site_manager with a console on your network: a key from unifi.ui.com, under Settings › API Keys.",
+      "sensitive": true,
+      "required": false
+    }
+  },
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ]
+  }
+}

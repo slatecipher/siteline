@@ -171,6 +171,23 @@ jobs:
       - name: Smoke-test the wheel in a clean environment
         run: uv run --isolated --no-project --with dist/*.whl python -c "import siteline; print(siteline.__version__)"
 
+      # The siteline-mcp package, the Claude Desktop bundle and server.json.
+      - name: Build the MCP package
+        run: make mcp-package
+
+      - name: Check the MCP package's metadata
+        run: uvx twine check --strict dist-mcp/*.whl dist-mcp/*.tar.gz
+
+      # With siteline from dist/, as this version may not be on PyPI yet. It
+      # builds a server of every app, as only here are the dev extras missing.
+      - name: Smoke-test the MCP package in a clean environment
+        run: |
+          uv run --isolated --no-project --find-links dist --with dist-mcp/*.whl \
+            python -c "import siteline_mcp; from siteline import *; from siteline.mcp import create_server; \
+            key = ApiKey('k'); create_server(network=AsyncUniFiNetwork.cloud('A1:1', auth=key), \
+            protect=AsyncUniFiProtect.cloud('A1:1', auth=key), site_manager=AsyncUniFiSiteManager(auth=key))"
+          uv run --isolated --no-project --find-links dist --with dist-mcp/*.whl siteline-mcp --help
+
   # Merge Dependabot patch/minor updates once all jobs pass; majors need manual review.
   dependabot-auto-merge:
     needs: [lint, typecheck, test, test-lowest, build]
