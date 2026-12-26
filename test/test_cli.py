@@ -10,7 +10,7 @@ from click.testing import CliRunner
 
 import siteline._cli.cloud
 import siteline._cli.setup
-from siteline import ApiKey, UniFiNetwork, UniFiSiteManager, key_pin
+from siteline import ApiKey, UniFiNetwork, UniFiProtect, UniFiSiteManager, key_pin
 from siteline._cli import cli
 from siteline._cli.setup import _check, _check_site_manager  # pyright: ignore[reportPrivateUsage]
 from siteline._cli.trust import common_name, fingerprint
@@ -99,7 +99,7 @@ def host(console_id: str, name: str | None, model: str | None = None, kind: str 
 def test_setup_lists_the_accounts_consoles(
     account: Callable[..., None], monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
-    monkeypatch.setattr(siteline._cli.setup, "_check", lambda connect: None)
+    monkeypatch.setattr(siteline._cli.setup, "_check", lambda network, protect: None)
     account(
         host("A1:1", "Home", "UniFi Dream Machine SE"), host("B2:2", None), host("C3:3", "NAS", kind="network-server")
     )
@@ -118,7 +118,7 @@ def test_setup_lists_the_accounts_consoles(
 
 
 def test_setup_asks_for_the_id_when_the_key_cant_list_consoles(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    monkeypatch.setattr(siteline._cli.setup, "_check", lambda connect: None)
+    monkeypatch.setattr(siteline._cli.setup, "_check", lambda network, protect: None)
     result = setup(tmp_path, "home", answers="cloud\nk\nA1:1\n")
     assert result.exit_code == 0, result.output
     assert "Can't list your consoles: Site Manager answered 403." in result.output
@@ -169,7 +169,7 @@ def test_setup_adds_a_site_manager_key(
 
 
 def test_setup_saves_a_cloud_console(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    monkeypatch.setattr(siteline._cli.setup, "_check", lambda connect: None)
+    monkeypatch.setattr(siteline._cli.setup, "_check", lambda network, protect: None)
     result = setup(tmp_path, "office", answers="cloud\ncloud-key\n942A6FF6:123\n")
     assert result.exit_code == 0, result.output
     office = load_config(directory=tmp_path)["office"]
@@ -180,7 +180,7 @@ def test_setup_saves_a_cloud_console(monkeypatch: pytest.MonkeyPatch, tmp_path: 
 def test_setup_asks_for_a_name_and_whether_to_make_it_the_default(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
-    monkeypatch.setattr(siteline._cli.setup, "_check", lambda connect: None)
+    monkeypatch.setattr(siteline._cli.setup, "_check", lambda network, protect: None)
     assert setup(tmp_path, answers="\ncloud\nk\nc1\n").exit_code == 0
     result = setup(tmp_path, answers="my office\noffice\ncloud\nk\nc2\ny\n")
     assert result.exit_code == 0, result.output
@@ -191,7 +191,7 @@ def test_setup_asks_for_a_name_and_whether_to_make_it_the_default(
 
 
 def test_setup_asks_before_replacing_a_console(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    monkeypatch.setattr(siteline._cli.setup, "_check", lambda connect: None)
+    monkeypatch.setattr(siteline._cli.setup, "_check", lambda network, protect: None)
     setup(tmp_path, "home", answers="cloud\nk\nc1\n")
     result = setup(tmp_path, "home", answers="n\n")
     assert result.exit_code == 1
@@ -201,7 +201,7 @@ def test_setup_asks_before_replacing_a_console(monkeypatch: pytest.MonkeyPatch, 
 def test_setup_asks_again_for_a_bad_key_and_saves_one_that_fails_if_told(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
-    monkeypatch.setattr(siteline._cli.setup, "_check", lambda connect: "The console refused the API key.")
+    monkeypatch.setattr(siteline._cli.setup, "_check", lambda network, protect: "The console refused the API key.")
     result = setup(tmp_path, "home", answers="cloud\nbad key\nk\nc1\nn\nk\nc1\ny\n")
     assert result.exit_code == 0, result.output
     assert "can't have" in result.output
@@ -255,12 +255,39 @@ def info(status: int = 200, body: object = None, error: Exception | None = None)
     ids=["ok", "401", "500", "unreachable", "timeout", "certificate", "not-unifi", "console-id"],
 )
 def test_the_check_says_what_went_wrong(connect: Callable[[], UniFiNetwork], problem: str | None) -> None:
-    result = _check(connect)
+    result = _check(connect, protect(404))
     if problem is None:
         assert result is None
     else:
         assert result is not None
         assert problem in result
+
+
+def protect(status: int = 200) -> Callable[[], UniFiProtect]:
+    transport = httpx2.MockTransport(lambda request: httpx2.Response(status, json={"applicationVersion": "7.4.119"}))
+    return partial(UniFiProtect.local, "192.0.2.1", auth=ApiKey("k"), transport=transport)
+
+
+def web_page() -> UniFiNetwork:
+    transport = httpx2.MockTransport(lambda request: httpx2.Response(200, html="<title>UniFi OS</title>"))
+    return UniFiNetwork.local("192.0.2.1", auth=ApiKey("k"), transport=transport)
+
+
+@pytest.mark.parametrize(
+    "network", [info(404, {}), info(body={"other": 1}), web_page], ids=["404", "not-network", "web-page"]
+)
+def test_the_check_accepts_a_console_with_only_protect(
+    network: Callable[[], UniFiNetwork], capsys: pytest.CaptureFixture[str]
+) -> None:
+    assert _check(network, protect()) is None
+    assert "Connected to UniFi Protect 7.4.119." in capsys.readouterr().out
+
+
+def test_the_check_doesnt_try_protect_on_a_console_it_cant_reach() -> None:
+    def unused() -> UniFiProtect:
+        raise AssertionError
+
+    assert _check(info(error=httpx2.ConnectError("refused")), unused) == "Couldn't reach the console: refused."
 
 
 def whoami(status: int = 200, *, allowed: bool = True, surface: str = "site-manager") -> Callable[[], UniFiSiteManager]:

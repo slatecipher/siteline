@@ -10,6 +10,7 @@ from functools import partial
 
 import click
 from httpx2 import HTTPStatusError, RequestError
+from pydantic import ValidationError
 
 from siteline._auth import ApiKey
 from siteline._cli.cloud import cloud_consoles
@@ -27,6 +28,7 @@ from siteline._config import (
 )
 from siteline._tls import console_key, key_pin
 from siteline.network._client import UniFiNetwork
+from siteline.protect._client import UniFiProtect
 from siteline.site_manager._client import UniFiSiteManager
 
 _KEY_HELP = {
@@ -45,11 +47,12 @@ def setup_command(consoles: Consoles, name: str | None) -> None:
     through Ubiquiti's cloud connector, chosen from your account's. On your
     network, it shows the console's certificate for you to check before
     anything is sent, and saves its key pin. Then it asks for the API key,
-    checks it with one request that changes nothing, and saves the console:
-    its address in config.toml, and its key in credentials.toml, which only
-    you can read. For a console on your network, it offers to save a Site
-    Manager key too, for siteline mcp --apps site_manager. It saves them in
-    the folder --config names, else $SITELINE_CONFIG_DIR, else
+    checks it by reading UniFi Network's version, or UniFi Protect's if the
+    console runs only that, and saves the console: its address in
+    config.toml, and its key in credentials.toml, which only you can read.
+    For a console on your network, it offers to save a Site Manager key too,
+    for siteline mcp --apps site_manager. It saves them in the folder
+    --config names, else $SITELINE_CONFIG_DIR, else
     $XDG_CONFIG_HOME/siteline, else ~/.config/siteline, where siteline mcp
     and siteline.config.load_config() read them. The first console saved is
     the default.
@@ -101,7 +104,11 @@ def _ask_local() -> SavedConsole:
     pin = key_pin(der)
     while True:
         api_key = _ask_key("local")
-        problem = _check(partial(UniFiNetwork.local, host, port=port, auth=ApiKey(api_key), verify=console_key(pin)))
+        auth, verify = ApiKey(api_key), console_key(pin)
+        problem = _check(
+            partial(UniFiNetwork.local, host, port=port, auth=auth, verify=verify),
+            partial(UniFiProtect.local, host, port=port, auth=auth, verify=verify),
+        )
         if problem is None or click.confirm(f"{problem} Save it anyway?", default=False):
             break
     return SavedConsole(api_key=api_key, host=host, port=port, key_pin=pin, site_manager_key=_ask_site_manager_key())
@@ -127,7 +134,11 @@ def _ask_cloud() -> SavedConsole:
     while True:
         api_key = _ask_key("cloud")
         console_id = _ask_console_id(api_key)
-        problem = _check(partial(UniFiNetwork.cloud, console_id, auth=ApiKey(api_key), retry=None))
+        auth = ApiKey(api_key)
+        problem = _check(
+            partial(UniFiNetwork.cloud, console_id, auth=auth, retry=None),
+            partial(UniFiProtect.cloud, console_id, auth=auth, retry=None),
+        )
         if problem is None or click.confirm(f"{problem} Save it anyway?", default=False):
             return SavedConsole(api_key=api_key, console_id=console_id)
 
@@ -164,15 +175,34 @@ def _ask_key(where: str) -> str:
         return api_key
 
 
-def _check(connect: Callable[[], UniFiNetwork]) -> str | None:
-    """Read the UniFi Network version, or say what went wrong."""
+def _check(network: Callable[[], UniFiNetwork], protect: Callable[[], UniFiProtect]) -> str | None:
+    """Read UniFi Network's version, or say what went wrong.
+
+    Some consoles, such as a UNVR, run UniFi Protect without Network. So if
+    the console answers, but not as Network does, Protect is tried too.
+    """
     try:
-        with connect() as api:
+        with network() as api:
             version = api.info.get().application_version
     except (HTTPStatusError, RequestError, ssl.SSLCertVerificationError, ValueError) as error:
+        answered = isinstance(error, HTTPStatusError | ValidationError)
+        if answered and (version := _protect_version(protect)):
+            click.echo(
+                f"Connected to UniFi Protect {version}. UniFi Network didn't answer, "
+                "so use siteline mcp --apps protect to serve this console."
+            )
+            return None
         return request_problem(error, "the console", "UniFi Network")
     click.echo(f"Connected to UniFi Network {version}.")
     return None
+
+
+def _protect_version(protect: Callable[[], UniFiProtect]) -> str | None:
+    try:
+        with protect() as api:
+            return api.info.get().application_version
+    except (HTTPStatusError, RequestError, ssl.SSLCertVerificationError, ValueError):
+        return None
 
 
 def _check_site_manager(connect: Callable[[], UniFiSiteManager]) -> str | None:
