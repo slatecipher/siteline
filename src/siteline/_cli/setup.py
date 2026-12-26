@@ -10,10 +10,11 @@ from functools import partial
 
 import click
 from httpx2 import HTTPStatusError, RequestError
-from pydantic import ValidationError
 
 from siteline._auth import ApiKey
+from siteline._cli.cloud import cloud_consoles
 from siteline._cli.consoles import Consoles, pass_consoles
+from siteline._cli.errors import request_problem
 from siteline._cli.trust import show_certificate
 from siteline._config import (
     CONFIG_FILE,
@@ -41,7 +42,7 @@ def setup_command(consoles: Consoles, name: str | None) -> None:
     """Save a console, by NAME, such as home.
 
     It asks where the console is: on your network, by its address, or
-    through Ubiquiti's cloud connector, by its ID in Site Manager. On your
+    through Ubiquiti's cloud connector, chosen from your account's. On your
     network, it shows the console's certificate for you to check before
     anything is sent, and saves its key pin. Then it asks for the API key,
     checks it with one request that changes nothing, and saves the console:
@@ -122,13 +123,33 @@ def _ask_site_manager_key() -> str | None:
 
 
 def _ask_cloud() -> SavedConsole:
-    """Ask for a console through the cloud: its ID and a Site Manager key."""
+    """Ask for a Site Manager key, and which of its consoles to save."""
     while True:
-        console_id = click.prompt("The console's ID in Site Manager, such as 942A6FF6...:1234567890").strip()
         api_key = _ask_key("cloud")
+        console_id = _ask_console_id(api_key)
         problem = _check(partial(UniFiNetwork.cloud, console_id, auth=ApiKey(api_key), retry=None))
         if problem is None or click.confirm(f"{problem} Save it anyway?", default=False):
             return SavedConsole(api_key=api_key, console_id=console_id)
+
+
+def _ask_console_id(api_key: str) -> str:
+    """Ask which of the key's consoles to use, or for an ID if it lists none."""
+    try:
+        consoles = cloud_consoles(api_key)
+    except LookupError as error:
+        click.echo(str(error), err=True)
+        consoles = []
+    if consoles:
+        click.echo("\nYour consoles:")
+        for number, console in enumerate(consoles, start=1):
+            click.echo(f"  {number}. {console}")
+        click.echo("  0. Another, by its ID")
+        chosen: int = click.prompt(
+            "Which one", type=click.IntRange(0, len(consoles)), default=1 if len(consoles) == 1 else None
+        )
+        if chosen:
+            return consoles[chosen - 1].id
+    return click.prompt("The console's ID in Site Manager, such as 942A6FF6...:1234567890").strip()
 
 
 def _ask_key(where: str) -> str:
@@ -149,7 +170,7 @@ def _check(connect: Callable[[], UniFiNetwork]) -> str | None:
         with connect() as api:
             version = api.info.get().application_version
     except (HTTPStatusError, RequestError, ssl.SSLCertVerificationError, ValueError) as error:
-        return _problem(error, "the console", "UniFi Network")
+        return request_problem(error, "the console", "UniFi Network")
     click.echo(f"Connected to UniFi Network {version}.")
     return None
 
@@ -160,28 +181,9 @@ def _check_site_manager(connect: Callable[[], UniFiSiteManager]) -> str | None:
         with connect() as site_manager:
             reach = {surface.surface: surface for surface in site_manager.key_access().reach}
     except (HTTPStatusError, RequestError, ssl.SSLCertVerificationError, ValueError) as error:
-        return _problem(error, "Site Manager", "Site Manager")
+        return request_problem(error, "Site Manager", "Site Manager")
     surface = reach.get("site-manager")
     if surface is None or not surface.allowed:
         return f"The key can't read Site Manager: {surface.reason if surface else 'it has no such grant'}."
     click.echo("Connected to Site Manager.")
     return None
-
-
-def _problem(error: Exception, server: str, app: str) -> str:
-    """Say what went wrong with a check's request."""
-    name = server[0].upper() + server[1:]
-    match error:
-        case HTTPStatusError() if error.response.status_code == 401:
-            return f"{name} refused the API key."
-        case HTTPStatusError():
-            return f"{name} answered {error.response.status_code}."
-        case ssl.SSLCertVerificationError():
-            return f"{name}'s certificate isn't trusted: {error}."
-        case RequestError():
-            # Some errors, such as timeouts, have no message.
-            return f"Couldn't reach {server}: {str(error) or type(error).__name__}."
-        case ValidationError():
-            return f"It doesn't answer as {app} does."
-        case _:  # Such as a console ID `cloud()` refuses.
-            return str(error)

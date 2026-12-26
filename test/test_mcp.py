@@ -4,6 +4,7 @@ import json
 import os
 import re
 from collections.abc import Callable
+from functools import partial
 from pathlib import Path
 from typing import Any
 
@@ -13,6 +14,7 @@ from click.testing import CliRunner
 from clientx.tools import list_tools
 from fastmcp import Client, FastMCP
 
+import siteline._cli.cloud
 import siteline.mcp
 from siteline import ApiKey, AsyncUniFiNetwork, AsyncUniFiProtect, AsyncUniFiSiteManager
 from siteline._cli import cli
@@ -289,6 +291,75 @@ def test_mcp_serves_a_cloud_console(started: list[dict[str, Any]]) -> None:
     assert (options["areas"], options["host"], options["port"]) == (["network.devices"], "127.0.0.1", 9000)
 
 
+@pytest.fixture
+def lookups(monkeypatch: pytest.MonkeyPatch) -> list[httpx2.Request]:
+    """Answer the lookup of a cloud console's name; the requests it got."""
+    sent: list[httpx2.Request] = []
+    names = {"A1:1": "Home", "B2:2": "Office", "C3:3": "office", "D4:4": "Cabin"}
+    hosts = [{"id": i, "type": "console", "owner": True, "reportedState": {"name": n}} for i, n in names.items()]
+
+    def answer(request: httpx2.Request) -> httpx2.Response:
+        sent.append(request)
+        key = request.headers["X-API-KEY"]
+        found = {"one": hosts[:1], "none": []}.get(key, hosts)
+        return httpx2.Response(403 if key == "refused" else 200, json={"data": found})
+
+    client = partial(siteline.UniFiSiteManager, transport=httpx2.MockTransport(answer))
+    monkeypatch.setattr(siteline._cli.cloud, "UniFiSiteManager", client)
+    return sent
+
+
+@pytest.mark.parametrize(("wanted", "key", "console_id"), [("cabin", "all", "D4:4"), ("Auto", "one", "A1:1")])
+def test_mcp_finds_a_cloud_console_by_name_once(
+    wanted: str, key: str, console_id: str, started: list[dict[str, Any]], lookups: list[httpx2.Request]
+) -> None:
+    result = run("--apps", "network,protect", UNIFI_CLOUD_ID=wanted, UNIFI_API_KEY=key)
+    assert result.exit_code == 0, result.output
+    for app in ("network", "protect"):
+        assert f"/consoles/{console_id}/" in str(started[0][app].base_url)
+    assert len(lookups) == 1
+
+
+def test_mcp_looks_a_console_up_with_the_site_manager_key(
+    started: list[dict[str, Any]], lookups: list[httpx2.Request]
+) -> None:
+    result = run(UNIFI_CLOUD_ID="auto", UNIFI_API_KEY="apps-only", UNIFI_SITE_MANAGER_KEY="one")
+    assert result.exit_code == 0, result.output
+    assert started[0]["network"].auth._key == "apps-only"
+    assert lookups[0].headers["X-API-KEY"] == "one"
+
+
+@pytest.mark.parametrize(
+    ("wanted", "key", "message"),
+    [
+        ("auto", "all", "the account has 4 consoles: set a name or an ID.\n  Home: A1:1\n"),
+        (
+            "Office",
+            "all",
+            "2 consoles are named Office: set UNIFI_CLOUD_ID to an ID.\n  Office: B2:2\n  office: C3:3\n",
+        ),
+        ("Shed", "all", "No console on the account is named Shed"),
+        ("auto", "none", "The key's account has no console."),
+        ("Home", "refused", "Site Manager answered 403. The key needs to read Site Manager for that. Or set"),
+    ],
+)
+def test_mcp_says_why_a_cloud_console_isnt_found(
+    wanted: str, key: str, message: str, started: list[dict[str, Any]], lookups: list[httpx2.Request]
+) -> None:
+    result = run(UNIFI_CLOUD_ID=wanted, UNIFI_API_KEY=key)
+    assert result.exit_code == 2
+    assert message in result.output
+    assert started == []
+
+
+@pytest.mark.parametrize("variables", [{**LOCAL}, {"UNIFI_API_KEY": "key"}])
+def test_mcp_never_sends_a_key_to_the_cloud_unasked(
+    variables: dict[str, str], started: list[dict[str, Any]], lookups: list[httpx2.Request]
+) -> None:
+    run(**variables)
+    assert lookups == []
+
+
 def test_mcp_serves_both_apps_with_their_own_access(started: list[dict[str, Any]]) -> None:
     result = run("--apps", "network,protect", "--access", "protect=read", "--access", "write", **LOCAL)
     assert result.exit_code == 0, result.output
@@ -391,7 +462,7 @@ def test_mcp_warns_of_an_open_http_server(started: list[dict[str, Any]]) -> None
     [
         ([], {"UNIFI_API_KEY": "key"}, "Set one of UNIFI_HOST"),
         ([], {**LOCAL, **CLOUD}, "Set one of UNIFI_HOST"),
-        ([], {"UNIFI_CLOUD_ID": "c"}, "Set UNIFI_API_KEY"),
+        ([], {"UNIFI_CLOUD_ID": "Home"}, "Set UNIFI_API_KEY"),
         ([], {**LOCAL, "UNIFI_KEY_PIN": ""}, "siteline trust 192.0.2.1"),
         ([], {**LOCAL, "UNIFI_KEY_PIN": "nope"}, "Not a SHA-256 key pin"),
         ([], {**LOCAL, "UNIFI_PORT": "x"}, "UNIFI_PORT must be a number"),

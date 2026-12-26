@@ -187,7 +187,8 @@ Load the console the environment names, as `siteline --env` does.
 
 `UNIFI_HOST` names a console on your network, with `UNIFI_KEY_PIN`, and
 `UNIFI_PORT` if it isn't 443. `UNIFI_CLOUD_ID` names one reached through
-the cloud, by its ID. Either needs `UNIFI_API_KEY`. A console on your
+the cloud, by its ID, not its name: only the `siteline` command looks a
+name up. Either needs `UNIFI_API_KEY`. A console on your
 network takes `UNIFI_SITE_MANAGER_KEY` too, as its `site_manager_key`.
 An empty variable counts as not set. It never reads the saved files, and
 sends nothing.

@@ -29,6 +29,8 @@ API_KEY_VARIABLE = "UNIFI_API_KEY"
 SITE_MANAGER_KEY_VARIABLE = "UNIFI_SITE_MANAGER_KEY"
 # The name of the environment's console, in messages and its `name`.
 ENV_NAME = "env"
+# A console's ID in Site Manager: its hardware ID, a colon and a number.
+_CONSOLE_ID = re.compile(r"[0-9A-Fa-f]+:[0-9]+")
 _NAME = re.compile(r"[A-Za-z0-9_-]+")
 _HEADER = "# The consoles siteline loads. Their API keys are in credentials.toml.\n"
 _CREDENTIALS_HEADER = "# The API keys of the consoles in config.toml. Keep this file to yourself.\n"
@@ -168,7 +170,8 @@ def load_env(*, env_file: Path | str | None = None) -> ConsoleConfig:
 
     `UNIFI_HOST` names a console on your network, with `UNIFI_KEY_PIN`, and
     `UNIFI_PORT` if it isn't 443. `UNIFI_CLOUD_ID` names one reached through
-    the cloud, by its ID. Either needs `UNIFI_API_KEY`. A console on your
+    the cloud, by its ID, not its name: only the `siteline` command looks a
+    name up. Either needs `UNIFI_API_KEY`. A console on your
     network takes `UNIFI_SITE_MANAGER_KEY` too, as its `site_manager_key`.
     An empty variable counts as not set. It never reads the saved files, and
     sends nothing.
@@ -193,9 +196,10 @@ def load_env(*, env_file: Path | str | None = None) -> ConsoleConfig:
     if api_key is None:
         raise ValueError(f"Set {API_KEY_VARIABLE} to the console's API key.")
     if console_id is not None:
-        if "/" in console_id:
+        if not is_console_id(console_id):
             raise ValueError(
-                f"{CLOUD_VARIABLE} must be the console's ID in Site Manager, such as 942A6FF6...:1234567890."
+                f"{CLOUD_VARIABLE} must be the console's ID in Site Manager, such as 942A6FF6...:1234567890. Only the "
+                "`siteline` command takes a name."
             )
         return CloudConsole(name=ENV_NAME, console_id=console_id, api_key=api_key)
     port = variable(PORT_VARIABLE) or "443"
@@ -216,6 +220,11 @@ def load_env(*, env_file: Path | str | None = None) -> ConsoleConfig:
         verify=verify,
         site_manager_key=variable(SITE_MANAGER_KEY_VARIABLE),
     )
+
+
+def is_console_id(value: str) -> bool:
+    """Whether `value` is a console's ID in Site Manager, not its name."""
+    return bool(_CONSOLE_ID.fullmatch(value))
 
 
 def env_variables(env_file: Path | str | None = None) -> Callable[[str], str | None]:

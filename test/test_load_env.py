@@ -47,7 +47,7 @@ def test_an_empty_variable_is_not_set(empty: str, monkeypatch: pytest.MonkeyPatc
 
 def test_a_file_is_read_as_written_and_the_environment_wins(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     file = tmp_path / ".env"
-    file.write_text("UNIFI_CLOUD_ID=file:1\nUNIFI_API_KEY=a${HOME}b\n")
+    file.write_text("UNIFI_CLOUD_ID=fade:1\nUNIFI_API_KEY=a${HOME}b\n")
     monkeypatch.setenv("UNIFI_CLOUD_ID", "abc:1")
     assert load_env(env_file=str(file)) == CloudConsole(name="env", console_id="abc:1", api_key="a${HOME}b")
     with pytest.raises(FileNotFoundError):
@@ -60,7 +60,7 @@ def test_a_file_is_read_as_written_and_the_environment_wins(monkeypatch: pytest.
         pytest.param({"UNIFI_API_KEY": "key"}, "Set one of UNIFI_HOST", id="no console"),
         pytest.param({**LOCAL, **CLOUD}, "Set one of UNIFI_HOST", id="two consoles"),
         pytest.param({"UNIFI_CLOUD_ID": "c"}, "Set UNIFI_API_KEY", id="no key"),
-        pytest.param({**CLOUD, "UNIFI_CLOUD_ID": "a/b"}, "UNIFI_CLOUD_ID must be", id="a bad ID"),
+        pytest.param({**CLOUD, "UNIFI_CLOUD_ID": "Home"}, "Only the `siteline` command takes a name", id="a name"),
         pytest.param({**LOCAL, "UNIFI_KEY_PIN": ""}, "siteline trust 192.0.2.1", id="no pin"),
         pytest.param({**LOCAL, "UNIFI_KEY_PIN": "nope"}, "UNIFI_KEY_PIN: Not a SHA-256 key pin", id="a bad pin"),
         pytest.param({**LOCAL, "UNIFI_PORT": "70000"}, "UNIFI_PORT must be a number", id="a bad port"),

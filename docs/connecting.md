@@ -104,7 +104,12 @@ To use a console without its key in the environment, save it once with `siteline
 siteline setup home
 ```
 
-It asks whether the console is on your network or reached through the cloud. On your network, it shows the certificate to check, then saves the key pin. Then it asks for the API key, checks it with one request that changes nothing, and saves both.
+It asks whether the console is on your network or reached through the cloud:
+
+- **On your network,** it shows the certificate to check, then saves the key pin. Then it asks for the API key.
+- **Through the cloud,** it asks for the Site Manager key, then lists your account's consoles to choose from.
+
+It checks the key with a request that changes nothing, then saves the console.
 
 For a console on your network, it offers to save a [Site Manager key](site-manager.md#creating-a-site-manager-key) too. `siteline mcp` uses it to [serve Site Manager](mcp.md#serving-site-manager-too).
 
@@ -205,7 +210,7 @@ To use one console without saving a file, such as in a container, put `--env` be
 | `UNIFI_HOST` | The address of a console on your network. |
 | `UNIFI_PORT` | Its HTTPS port, if it isn't 443. |
 | `UNIFI_KEY_PIN` | Its key pin, which `siteline trust HOST` prints. Required with `UNIFI_HOST`. |
-| `UNIFI_CLOUD_ID` | Or the ID of a console reached through the cloud. |
+| `UNIFI_CLOUD_ID` | Or a console reached through the cloud: [its ID, its name or `auto`](#naming-a-cloud-console). |
 | `UNIFI_API_KEY` | The API key. Required. |
 | `UNIFI_SITE_MANAGER_KEY` | A Site Manager key, for `siteline mcp --apps site_manager`. |
 
@@ -224,6 +229,24 @@ with UniFiNetwork.from_config(load_env()) as api:
 ```
 
 It returns the console, for `from_config()`. A missing or wrong variable raises `ValueError`, naming it.
+
+## Naming a cloud console
+
+To use a cloud console without finding its ID, set `UNIFI_CLOUD_ID` to its name in Site Manager, or to `auto`:
+
+```bash
+export UNIFI_CLOUD_ID=auto
+siteline --env mcp
+```
+
+- **A name,** such as `Home`, finds the console with that name, in any case.
+- **`auto`** uses your account's only console. With several, the command stops and lists each one's name and ID.
+- **An ID** needs no lookup, so it still works after the console is renamed.
+
+The command looks a name up in Site Manager each time it starts. The key needs to read Site Manager for that, as well as UniFi Applications.
+
+> [!NOTE]
+> `load_env()` sends no request, so it takes only an ID.
 
 ## Connecting to another URL
 
