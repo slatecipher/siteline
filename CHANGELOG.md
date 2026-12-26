@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-25
+
 ### Added
 
 - `load_env()`, in `siteline.config`, loads the console the `UNIFI_*` variables name, as `siteline --env` does, for `UniFiNetwork.from_config()`. `env_file=` reads a `.env` file.
@@ -48,5 +50,6 @@ The first release, modeled on UniFi Network 11.1.65's Integration API, UniFi Pro
 - `siteline mcp --apps site_manager`, or `create_server(site_manager=...)`, serves UniFi Site Manager's 11 read-only tools for the whole Ubiquiti account. Its key is the one `siteline setup` now offers to save with a console on your network (`LocalConsole.site_manager_key`), a cloud console's own, or `UNIFI_SITE_MANAGER_KEY`.
 - The `siteline` command: `siteline setup`, `siteline trust HOST` and `siteline mcp`, with `--config DIR` for the saved consoles' folder, or `--env` and `--env-file` for one console from `UNIFI_HOST` or `UNIFI_CLOUD_ID`, `UNIFI_API_KEY`, `UNIFI_PORT` and `UNIFI_KEY_PIN`.
 
-[Unreleased]: https://github.com/slatecipher/siteline/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/slatecipher/siteline/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/slatecipher/siteline/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/slatecipher/siteline/releases/tag/v0.1.0
