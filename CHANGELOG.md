@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- `load_env()`, in `siteline.config`, loads the console the `UNIFI_*` variables name, as `siteline --env` does, for `UniFiNetwork.from_config()`. `env_file=` reads a `.env` file.
+
+### Fixed
+
+- `siteline --env` takes an empty variable as not set, as Docker Compose and MCP clients pass one left out. An empty `UNIFI_HOST` beside `UNIFI_CLOUD_ID` was an error.
+
 ## [0.1.0] - 2026-12-25
 
 The first release, modeled on UniFi Network 11.1.65's Integration API, UniFi Protect 7.4.119's and Site Manager API 1.0.0.

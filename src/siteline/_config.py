@@ -4,12 +4,13 @@ import os
 import re
 import ssl
 import tomllib
-from collections.abc import Iterator, Mapping
+from collections.abc import Callable, Iterator, Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, cast
 
 import tomli_w
+from dotenv import dotenv_values
 
 from siteline._tls import console_certificate, console_key
 
@@ -19,6 +20,15 @@ CREDENTIALS_FILE = "credentials.toml"
 CONFIG_DIR_VARIABLE = "SITELINE_CONFIG_DIR"
 # The top-level key of config.toml that names the default console.
 DEFAULT_KEY = "default"
+# The variables `load_env()` reads, as `--env` and `--env-file` do.
+HOST_VARIABLE = "UNIFI_HOST"
+PORT_VARIABLE = "UNIFI_PORT"
+KEY_PIN_VARIABLE = "UNIFI_KEY_PIN"
+CLOUD_VARIABLE = "UNIFI_CLOUD_ID"
+API_KEY_VARIABLE = "UNIFI_API_KEY"
+SITE_MANAGER_KEY_VARIABLE = "UNIFI_SITE_MANAGER_KEY"
+# The name of the environment's console, in messages and its `name`.
+ENV_NAME = "env"
 _NAME = re.compile(r"[A-Za-z0-9_-]+")
 _HEADER = "# The consoles siteline loads. Their API keys are in credentials.toml.\n"
 _CREDENTIALS_HEADER = "# The API keys of the consoles in config.toml. Keep this file to yourself.\n"
@@ -151,6 +161,83 @@ def load_config(*, directory: Path | None = None) -> ConsoleConfigs:
     if not isinstance(default, str) or default not in consoles:
         raise ValueError(f"{DEFAULT_KEY} in {config_file} must name one of its consoles: {', '.join(names)}.")
     return ConsoleConfigs(consoles, default)
+
+
+def load_env(*, env_file: Path | str | None = None) -> ConsoleConfig:
+    """Load the console the environment names, as `siteline --env` does.
+
+    `UNIFI_HOST` names a console on your network, with `UNIFI_KEY_PIN`, and
+    `UNIFI_PORT` if it isn't 443. `UNIFI_CLOUD_ID` names one reached through
+    the cloud, by its ID. Either needs `UNIFI_API_KEY`. A console on your
+    network takes `UNIFI_SITE_MANAGER_KEY` too, as its `site_manager_key`.
+    An empty variable counts as not set. It never reads the saved files, and
+    sends nothing.
+
+    Args:
+        env_file: A `.env` file to read the variables from too. Those already
+            set win over the file's, whose values are read as written, without
+            `${...}` expansion. The environment stays as it was.
+
+    Raises:
+        FileNotFoundError: If `env_file` is missing.
+        ValueError: If a variable is missing or wrong, naming it.
+    """
+    variable = env_variables(env_file)
+    host, console_id = variable(HOST_VARIABLE), variable(CLOUD_VARIABLE)
+    if (host is None) == (console_id is None):
+        raise ValueError(
+            f"Set one of {HOST_VARIABLE}, the address of a console on your network, and {CLOUD_VARIABLE}, a "
+            "console's ID in Site Manager."
+        )
+    api_key = variable(API_KEY_VARIABLE)
+    if api_key is None:
+        raise ValueError(f"Set {API_KEY_VARIABLE} to the console's API key.")
+    if console_id is not None:
+        if "/" in console_id:
+            raise ValueError(
+                f"{CLOUD_VARIABLE} must be the console's ID in Site Manager, such as 942A6FF6...:1234567890."
+            )
+        return CloudConsole(name=ENV_NAME, console_id=console_id, api_key=api_key)
+    port = variable(PORT_VARIABLE) or "443"
+    if not (port.isascii() and port.isdigit()) or not 1 <= int(port) <= 65535:
+        raise ValueError(f"{PORT_VARIABLE} must be a number from 1 to 65535.")
+    pin = variable(KEY_PIN_VARIABLE)
+    if pin is None:
+        raise ValueError(f"Set {KEY_PIN_VARIABLE} to the console's key pin, which `siteline trust {host}` prints.")
+    try:
+        verify = console_key(pin)
+    except ValueError as error:
+        raise ValueError(f"{KEY_PIN_VARIABLE}: {error}") from error
+    return LocalConsole(
+        name=ENV_NAME,
+        host=(host or "").strip("[]"),
+        port=int(port),
+        api_key=api_key,
+        verify=verify,
+        site_manager_key=variable(SITE_MANAGER_KEY_VARIABLE),
+    )
+
+
+def env_variables(env_file: Path | str | None = None) -> Callable[[str], str | None]:
+    """Return a lookup of variables: the environment's, then `env_file`'s.
+
+    One that's empty, or only spaces, counts as not set, as an MCP client's
+    settings or Docker Compose pass a variable left out.
+
+    Raises:
+        FileNotFoundError: If `env_file` is missing.
+    """
+    from_file: dict[str, str | None] = {}
+    if env_file is not None:
+        # Opened here, as python-dotenv takes a missing file for an empty one.
+        with Path(env_file).open(encoding="utf-8") as file:
+            from_file = dotenv_values(stream=file, interpolate=False)
+
+    def variable(name: str) -> str | None:
+        values = (os.environ.get(name), from_file.get(name))
+        return next((value.strip() for value in values if value and value.strip()), None)
+
+    return variable
 
 
 @dataclass(frozen=True)

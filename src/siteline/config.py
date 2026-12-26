@@ -1,4 +1,4 @@
-"""Load the consoles saved on this computer.
+"""Load the consoles saved on this computer, or the environment's.
 
 `siteline setup` saves consoles by name in `$SITELINE_CONFIG_DIR`, else
 `$XDG_CONFIG_HOME/siteline`, else `~/.config/siteline`, unless a call names
@@ -47,9 +47,12 @@ Example:
             api = UniFiNetwork.cloud(config.console_id, auth=auth)
 
 `load_config()` returns a `ConsoleConfigs`, a mapping of the consoles by
-name, whose `default` is the default one.
+name, whose `default` is the default one. `load_env()` returns the one the
+`UNIFI_*` variables name instead, as `siteline --env` uses:
+
+    api = UniFiNetwork.from_config(load_env())
 """
 
-from siteline._config import CloudConsole, ConsoleConfig, ConsoleConfigs, LocalConsole, load_config
+from siteline._config import CloudConsole, ConsoleConfig, ConsoleConfigs, LocalConsole, load_config, load_env
 
-__all__ = ["CloudConsole", "ConsoleConfig", "ConsoleConfigs", "LocalConsole", "load_config"]
+__all__ = ["CloudConsole", "ConsoleConfig", "ConsoleConfigs", "LocalConsole", "load_config", "load_env"]

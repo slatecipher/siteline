@@ -10,7 +10,7 @@ Every public name in siteline, and each method on a client: what it does, and ho
 | [`ApiKey`](#api-keys) | The credentials, for a client's `auth=`. |
 | [`console_key`, `console_certificate`, `key_pin`](#trusting-a-console) | Trusting a console's self-signed certificate. |
 | [`NETWORK_VERSIONS`, `__version__`](#versions) | The UniFi Network and Protect releases siteline was modeled on, and siteline's own version. |
-| [`siteline.config`](#saved-consoles) | `load_config()` and the saved consoles. |
+| [`siteline.config`](#saved-consoles) | `load_config()` and the saved consoles, and `load_env()`. |
 | [`siteline.network.filters`](#filters) | Building filters in UniFi's syntax. |
 | [`siteline.network.api_error`, `siteline.protect.protect_error`](#errors) | The console's or connector's reason for an error. |
 | [`siteline.network.webhooks`](#webhooks) | Verifying and parsing the Hotspot's webhooks. |
@@ -174,6 +174,32 @@ raises, rather than being skipped.
 |---|---|
 | `FileNotFoundError` | If `config.toml`, `credentials.toml` or a certificate file is missing. |
 | `ValueError` | If a file isn't valid TOML, `config.toml` has no console, a wrong value or a `default` that names no console, or a console has no API key. |
+
+<!-- /api -->
+
+<!-- api: siteline.config.load_env -->
+
+```py
+load_env(*, env_file: Path | str | None = None) -> LocalConsole | CloudConsole
+```
+
+Load the console the environment names, as `siteline --env` does.
+
+`UNIFI_HOST` names a console on your network, with `UNIFI_KEY_PIN`, and
+`UNIFI_PORT` if it isn't 443. `UNIFI_CLOUD_ID` names one reached through
+the cloud, by its ID. Either needs `UNIFI_API_KEY`. A console on your
+network takes `UNIFI_SITE_MANAGER_KEY` too, as its `site_manager_key`.
+An empty variable counts as not set. It never reads the saved files, and
+sends nothing.
+
+| Argument | Description |
+|---|---|
+| `env_file` | A `.env` file to read the variables from too. Those already set win over the file's, whose values are read as written, without `${...}` expansion. The environment stays as it was. |
+
+| Error | Raised |
+|---|---|
+| `FileNotFoundError` | If `env_file` is missing. |
+| `ValueError` | If a variable is missing or wrong, naming it. |
 
 <!-- /api -->
 

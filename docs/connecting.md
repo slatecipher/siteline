@@ -209,7 +209,21 @@ To use one console without saving a file, such as in a container, put `--env` be
 | `UNIFI_API_KEY` | The API key. Required. |
 | `UNIFI_SITE_MANAGER_KEY` | A Site Manager key, for `siteline mcp --apps site_manager`. |
 
-Variables already set win over the file's.
+Variables already set win over the file's, and an empty one counts as not set.
+
+In your own code, `load_env()` reads the same variables:
+
+<!-- docs_src/connecting/environment.py -->
+```python
+from siteline import UniFiNetwork
+from siteline.config import load_env
+
+# The console UNIFI_HOST or UNIFI_CLOUD_ID names, or load_env(env_file=".env").
+with UniFiNetwork.from_config(load_env()) as api:
+    print(api.info.get().application_version)
+```
+
+It returns the console, for `from_config()`. A missing or wrong variable raises `ValueError`, naming it.
 
 ## Connecting to another URL
 

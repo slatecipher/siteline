@@ -88,6 +88,7 @@ def test_the_sample_runs(sample: Path, monkeypatch: pytest.MonkeyPatch, tmp_path
     monkeypatch.setattr(httpx2.AsyncHTTPTransport, "handle_async_request", astop)
     for variable in ("UNIFI_API_KEY", "UNIFI_SITE_MANAGER_KEY", "UNIFI_WEBHOOK_SECRET"):
         monkeypatch.setenv(variable, "docs-sample")
+    monkeypatch.setenv("UNIFI_HOST", "192.168.1.1")
     monkeypatch.setenv("UNIFI_KEY_PIN", PIN)
     monkeypatch.setenv("SITELINE_CONFIG_DIR", str(tmp_path / "saved"))
     save_console(
