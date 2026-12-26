@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- `siteline setup` accepts a console that runs UniFi Protect without UniFi Network, such as a UNVR. It only tried Network, so it said that the console had failed.
+
 ## [0.2.0] - 2026-12-25
 
 ### Added

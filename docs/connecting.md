@@ -109,7 +109,7 @@ It asks whether the console is on your network or reached through the cloud:
 - **On your network,** it shows the certificate to check, then saves the key pin. Then it asks for the API key.
 - **Through the cloud,** it asks for the Site Manager key, then lists your account's consoles to choose from.
 
-It checks the key with a request that changes nothing, then saves the console.
+It checks the key by reading UniFi Network's version, or UniFi Protect's on a console that runs only that, such as a UNVR. Then it saves the console.
 
 For a console on your network, it offers to save a [Site Manager key](site-manager.md#creating-a-site-manager-key) too. `siteline mcp` uses it to [serve Site Manager](mcp.md#serving-site-manager-too).
 
