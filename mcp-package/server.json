@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.slatecipher/siteline",
   "title": "siteline for UniFi",
-  "description": "Third-party UniFi server: network, cameras and internet health. Read-only by default.",
+  "description": "See what's offline, check WiFi and cameras, and manage UniFi. Third-party, read-only by default.",
   "version": "0.0.0",
   "repository": {
     "url": "https://github.com/slatecipher/siteline",
