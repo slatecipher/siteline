@@ -1,0 +1,68 @@
+name: Bug report
+description: Something in siteline is broken, in any API, the MCP server or the siteline command
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Issues are public.** Read through what you paste, and leave out API keys, WiFi passphrases, names, addresses, IDs and anything else you'd rather not share. For a security vulnerability, follow [SECURITY.md](https://github.com/slatecipher/siteline/blob/mainline/SECURITY.md) instead.
+  - type: dropdown
+    id: service
+    attributes:
+      label: Which part of siteline?
+      options:
+        - UniFi Network
+        - UniFi Protect
+        - Site Manager
+        - MCP server
+        - Setup or the command line
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened, and what did you expect?
+      description: The error's type, such as `StatusError`, is enough to start with.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: A minimal example that shows it
+      description: The code, the command, or what you asked your AI app to do. Read the API key from the environment rather than putting it here.
+      render: python
+  - type: input
+    id: siteline-version
+    attributes:
+      label: siteline version
+      description: "`siteline --version` prints it."
+      placeholder: 0.2.0
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Python and ClientX versions
+      description: "`python --version` and `pip show clientx` print them."
+      placeholder: Python 3.12.12, ClientX 0.19.0
+  - type: input
+    id: app-version
+    attributes:
+      label: UniFi Network or Protect version
+      description: "`api.info.get().application_version` prints it. Leave it out for Site Manager."
+      placeholder: Network 11.1.65
+  - type: dropdown
+    id: connection
+    attributes:
+      label: How do you connect?
+      options:
+        - Through the cloud
+        - On my network
+        - Not sure
+  - type: checkboxes
+    id: private
+    attributes:
+      label: Before you post
+      options:
+        - label: I've removed API keys and anything else private from this report.
+          required: true

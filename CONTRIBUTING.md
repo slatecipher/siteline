@@ -4,7 +4,8 @@ Thanks for your interest in siteline. It's a personal project maintained in spar
 
 ## Issues
 
-- **Bugs:** include a minimal example that reproduces the problem, what you expected to happen, your versions of Python, `siteline` and `clientx`, and your UniFi Network version (`api.info.get()`).
+- **Bugs:** use the [bug report](https://github.com/slatecipher/siteline/issues/new?template=bug.yml) form. It asks for a minimal example that reproduces the problem, what you expected to happen, and your versions.
+- **UniFi Protect:** say whether it works on your devices with the [Protect report](https://github.com/slatecipher/siteline/issues/new?template=protect.yml) form.
 - **Features:** describe the use case first, then the solution you have in mind.
 
 For anything bigger than a small fix, please open an issue to discuss it before you start on a pull request.

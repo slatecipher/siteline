@@ -1,0 +1,53 @@
+name: UniFi Protect report
+description: Something in siteline's UniFi Protect support failed, or worked, on your console
+title: "Protect: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for testing! siteline's Protect support is built from Ubiquiti's published spec, so reports from real consoles help a lot.
+
+        **Issues are public.** Read through what you paste, and leave out API keys, names, addresses, IDs, stream URLs and anything else you'd rather not share. For a security vulnerability, follow [SECURITY.md](https://github.com/slatecipher/siteline/blob/mainline/SECURITY.md) instead.
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened?
+      description: The call you made, such as `protect.cameras.list()`, and what it did. The error's type, such as `ValidationError`, is enough to start with.
+    validations:
+      required: true
+  - type: input
+    id: protect-version
+    attributes:
+      label: UniFi Protect version
+      description: "`protect.info.get().application_version` prints it."
+      placeholder: 7.4.119
+    validations:
+      required: true
+  - type: input
+    id: siteline-version
+    attributes:
+      label: siteline version
+      description: "`siteline --version` prints it."
+      placeholder: 0.2.0
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Kind of device
+      description: The kind the call was about, such as a camera, sensor or chime, and its model if you're happy to share it.
+  - type: dropdown
+    id: connection
+    attributes:
+      label: How do you connect?
+      options:
+        - Through the cloud
+        - On my network
+        - Not sure
+  - type: checkboxes
+    id: private
+    attributes:
+      label: Before you post
+      options:
+        - label: I've removed API keys and anything else private from this report.
+          required: true
