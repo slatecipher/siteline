@@ -11,8 +11,10 @@
 </p>
 
 <p align="center">
+  <a href="https://pypi.org/project/siteline/"><img src="https://img.shields.io/pypi/v/siteline" alt="PyPI"></a>
   <a href="https://github.com/slatecipher/siteline/blob/mainline/pyproject.toml"><img src="https://img.shields.io/badge/python-3.12%2B-blue" alt="Python 3.12+"></a>
   <a href="https://github.com/slatecipher/siteline/actions/workflows/ci.yml"><img src="https://github.com/slatecipher/siteline/actions/workflows/ci.yml/badge.svg?branch=mainline" alt="CI"></a>
+  <a href="https://glama.ai/mcp/servers/slatecipher/siteline"><img src="https://glama.ai/mcp/servers/slatecipher/siteline/badges/score.svg" alt="Glama score"></a>
   <a href="https://github.com/slatecipher/siteline/blob/mainline/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
 </p>
 
