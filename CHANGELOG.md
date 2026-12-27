@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-26
+
 ### Changed
 
 - 27 AI tools have fuller descriptions, which say when to use each one, which tool to use instead, and what UniFi leaves undocumented. For example, `protect_live_views_create` explains the `id` it requires.
@@ -60,7 +62,8 @@ The first release, modeled on UniFi Network 11.1.65's Integration API, UniFi Pro
 - `siteline mcp --apps site_manager`, or `create_server(site_manager=...)`, serves UniFi Site Manager's 11 read-only tools for the whole Ubiquiti account. Its key is the one `siteline setup` now offers to save with a console on your network (`LocalConsole.site_manager_key`), a cloud console's own, or `UNIFI_SITE_MANAGER_KEY`.
 - The `siteline` command: `siteline setup`, `siteline trust HOST` and `siteline mcp`, with `--config DIR` for the saved consoles' folder, or `--env` and `--env-file` for one console from `UNIFI_HOST` or `UNIFI_CLOUD_ID`, `UNIFI_API_KEY`, `UNIFI_PORT` and `UNIFI_KEY_PIN`.
 
-[Unreleased]: https://github.com/slatecipher/siteline/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/slatecipher/siteline/compare/v0.2.2...HEAD
+[0.2.2]: https://github.com/slatecipher/siteline/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/slatecipher/siteline/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/slatecipher/siteline/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/slatecipher/siteline/releases/tag/v0.1.0
