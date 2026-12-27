@@ -7,7 +7,7 @@
 </h1>
 
 <p align="center">
-  <em>A third-party, typed Python client for UniFi's APIs, Network, Protect and Site Manager, with AI tools and an MCP server.</em>
+  <em>A third-party MCP server and typed Python client for UniFi: Network, Protect and Site Manager.</em>
 </p>
 
 <p align="center">
@@ -18,13 +18,82 @@
 
 ## Overview
 
-siteline is a typed Python client for UniFi's APIs, Network, Protect and Site Manager, sync and async:
+siteline connects Claude, other MCP clients and your own Python code to UniFi's APIs:
 
-- **Developers** get every operation of UniFi Network's and Protect's Integration APIs as typed methods that return Pydantic models, with an API key in place of an admin's password.
+- **AI agents** get an MCP server that answers questions about your network, cameras and internet, read-only unless you allow more. See [Use it from Claude](#use-it-from-claude).
+- **Developers** get every operation of UniFi Network's and Protect's Integration APIs as typed methods, sync and async, that return Pydantic models. See [Use it from Python](#use-it-from-python).
 - **UniFi admins** reach every console on their account, on their network or through Ubiquiti's cloud, and read every site's devices and internet health from one script.
-- **AI agents** get the same methods as tools, so a script and a model run the same code. `siteline mcp` serves them to Claude and other MCP clients, read-only unless you allow more.
 
-## Install
+The MCP server's tools are the Python client's own methods, so a script and a model run the same code. Both take an API key in place of an admin's password.
+
+## Use it from Claude
+
+Once it's set up, ask Claude, or another MCP client:
+
+- "Which devices are offline?"
+- "How many guests are connected?"
+- "Which cameras are disconnected?", with [Protect's tools](#choose-the-apps).
+- "How has the internet been today?", with [Site Manager's](#choose-the-apps).
+
+### Claude Desktop
+
+Download `siteline-mcp.mcpb` from the [latest release](https://github.com/slatecipher/siteline/releases/latest) and open it. It asks for an [API key](https://github.com/slatecipher/siteline/blob/mainline/docs/connecting.md#creating-an-api-key), and your console's address and key pin, or its name in Ubiquiti's cloud.
+
+### Claude Code
+
+Save your console, then add the server:
+
+```bash
+uvx siteline setup home
+claude mcp add --scope user unifi -- uvx siteline-mcp@latest
+```
+
+`uvx` comes with [uv](https://docs.astral.sh/uv/getting-started/installation/), and runs siteline without installing it.
+
+### Other MCP clients
+
+Save your console with `uvx siteline setup home`, then add the server to your client's configuration. Many clients take this form:
+
+```json
+{
+  "mcpServers": {
+    "unifi": {
+      "command": "uvx",
+      "args": ["siteline-mcp@latest"]
+    }
+  }
+}
+```
+
+To pass the console's address and key as variables instead, see [Serving a console from the environment](https://github.com/slatecipher/siteline/blob/mainline/docs/mcp.md#serving-a-console-from-the-environment).
+
+### Choose the apps
+
+The server starts with UniFi Network's tools. To serve more, add `--apps` after `siteline-mcp@latest`, such as `--apps network,protect`. Claude Desktop's form has a field for it.
+
+| App | What it covers |
+|---|---|
+| `network`, the default | Devices, clients, WiFi, firewall and DNS. |
+| `protect` | Cameras, sensors, lights and alarms. |
+| `site_manager` | Your whole account: every console, and internet speed over time. |
+
+For a console on your network, `site_manager` needs [a key of its own](https://github.com/slatecipher/siteline/blob/mainline/docs/mcp.md#serving-site-manager-too).
+
+### Allow changes
+
+The server is read-only until you allow more. Add `--access` the same way, such as `--access write`:
+
+| Value | What the tools may do |
+|---|---|
+| `read`, the default | Change nothing. |
+| `write` | Also add, such as a network or vouchers. |
+| `destructive` | Everything, such as restarting devices or sounding a siren. |
+
+[AI tools and the MCP server](https://github.com/slatecipher/siteline/blob/mainline/docs/mcp.md) covers setting each app's access, choosing tools and serving over HTTP.
+
+## Use it from Python
+
+### Install
 
 siteline needs Python 3.12 or newer:
 
@@ -46,7 +115,7 @@ pip install "siteline[ws]"
 
 Using an AI coding assistant? Point it at [llms.txt](https://github.com/slatecipher/siteline/blob/mainline/llms.txt), a short guide to siteline for models, or [llms-full.txt](https://github.com/slatecipher/siteline/blob/mainline/llms-full.txt), the whole guide in one file.
 
-## Quickstart
+### Quickstart
 
 First, create an API key in the console's UniFi Network application, under **Settings › Control Plane › Integrations**. Then save your console once:
 
@@ -71,21 +140,6 @@ with UniFiNetwork.from_config() as api:  # the console `siteline setup` saved, w
 
 To pass the address, key and pin yourself, see [Connecting to a console](https://github.com/slatecipher/siteline/blob/mainline/docs/connecting.md). For async code, use [`AsyncUniFiNetwork`](https://github.com/slatecipher/siteline/blob/mainline/docs/async.md).
 
-## Use it from Claude
-
-**In Claude Desktop,** download `siteline-mcp.mcpb` from the [latest release](https://github.com/slatecipher/siteline/releases/latest) and open it. It asks for an API key, and your console's address or its name in Ubiquiti's cloud.
-
-**In Claude Code,** save your console, then add the server:
-
-```bash
-uvx siteline setup home
-claude mcp add --scope user unifi -- uvx siteline-mcp@latest
-```
-
-`uvx` comes with [uv](https://docs.astral.sh/uv/getting-started/installation/), and runs siteline without installing it.
-
-Ask "which devices are offline?" or "how many guests are connected?". The server is read-only until you allow more with `--access write` or `--access destructive`. To serve UniFi Protect and Site Manager too, add `--apps network,protect,site_manager`. [AI tools and the MCP server](https://github.com/slatecipher/siteline/blob/mainline/docs/mcp.md) covers choosing tools and serving over HTTP.
-
 ## Why siteline
 
 siteline is built to be safe to point at a network people depend on:
@@ -97,6 +151,11 @@ siteline is built to be safe to point at a network people depend on:
 - **An AI model starts with read-only access.** Through the MCP server, a model can't change anything until you allow it. You set what it may do in each app, and can limit it to the areas you name. WiFi passphrases, camera stream URLs and account owners' details are masked in what it reads.
 
 ## Features
+
+**AI tools**
+
+- [An MCP server](https://github.com/slatecipher/siteline/blob/mainline/docs/mcp.md) for all three APIs, with [access levels](https://github.com/slatecipher/siteline/blob/mainline/docs/mcp.md#choosing-what-a-model-may-do) and [areas](https://github.com/slatecipher/siteline/blob/mainline/docs/mcp.md#choosing-areas).
+- [The same tools in your own framework](https://github.com/slatecipher/siteline/blob/mainline/docs/mcp.md#using-the-tools-in-another-framework).
 
 **Connecting**
 
@@ -128,11 +187,6 @@ siteline is built to be safe to point at a network people depend on:
 - [Typed models](https://github.com/slatecipher/siteline/blob/mainline/docs/models.md) for every request and answer, open to kinds a newer UniFi release adds.
 - [Safe changes](https://github.com/slatecipher/siteline/blob/mainline/docs/models.md#changing-some-settings) with `edit()`.
 - [Typed errors](https://github.com/slatecipher/siteline/blob/mainline/docs/errors.md), with the console's own reason.
-
-**AI tools**
-
-- [An MCP server](https://github.com/slatecipher/siteline/blob/mainline/docs/mcp.md) for all three APIs, with [access levels](https://github.com/slatecipher/siteline/blob/mainline/docs/mcp.md#choosing-what-a-model-may-do) and [areas](https://github.com/slatecipher/siteline/blob/mainline/docs/mcp.md#choosing-areas).
-- [The same tools in your own framework](https://github.com/slatecipher/siteline/blob/mainline/docs/mcp.md#using-the-tools-in-another-framework).
 
 ## Guide
 
