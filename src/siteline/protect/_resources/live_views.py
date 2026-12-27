@@ -23,7 +23,14 @@ class LiveViews(Resource, prefix="/liveviews", tags=["live_views"]):
 
     @method.post(tool_options=ADDS, dump_options=SEND_SET)
     def create(self, live_view: Annotated[LiveViewCreate, Json()]) -> Liveview:
-        """Create a live view.
+        """Create a live view: a grid of cameras to watch together.
+
+        People see it in Protect, or on a viewer, a device that shows a live
+        view on a screen: choose which with `viewers_edit`. Each slot shows a
+        camera, or cycles through several. Protect requires an `id` and an
+        `owner`, a user's ID, but doesn't document whether it keeps the `id`
+        given: use the one returned. To change a live view, use
+        `live_views_edit`. No tool deletes one.
 
         Args:
             live_view: Its name, layout (the number of slots) and the cameras
@@ -63,7 +70,14 @@ class AsyncLiveViews(AsyncResource, prefix="/liveviews", tags=["live_views"]):
 
     @method.post(tool_options=ADDS, dump_options=SEND_SET)
     async def create(self, live_view: Annotated[LiveViewCreate, Json()]) -> Liveview:
-        """Create a live view.
+        """Create a live view: a grid of cameras to watch together.
+
+        People see it in Protect, or on a viewer, a device that shows a live
+        view on a screen: choose which with `viewers_edit`. Each slot shows a
+        camera, or cycles through several. Protect requires an `id` and an
+        `owner`, a user's ID, but doesn't document whether it keeps the `id`
+        given: use the one returned. To change a live view, use
+        `live_views_edit`. No tool deletes one.
 
         Args:
             live_view: Its name, layout (the number of slots) and the cameras

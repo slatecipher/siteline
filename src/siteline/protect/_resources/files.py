@@ -34,6 +34,10 @@ class Files(Resource, prefix="/files/{file_type}", tags=["files"]):
     def list(self, file_type: _FileType) -> list[FileSchema]:
         """List the asset files of a kind, such as a doorbell's animations.
 
+        These are files uploaded for devices to use, not recordings or
+        snapshots. Each has its name, its original file name and its path, not
+        its contents.
+
         Args:
             file_type: The kind of asset: `animations`, the only one so far.
         """
@@ -64,6 +68,10 @@ class AsyncFiles(AsyncResource, prefix="/files/{file_type}", tags=["files"]):
     @method.get()
     async def list(self, file_type: _FileType) -> list[FileSchema]:
         """List the asset files of a kind, such as a doorbell's animations.
+
+        These are files uploaded for devices to use, not recordings or
+        snapshots. Each has its name, its original file name and its path, not
+        its contents.
 
         Args:
             file_type: The kind of asset: `animations`, the only one so far.

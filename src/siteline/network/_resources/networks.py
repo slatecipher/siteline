@@ -37,6 +37,10 @@ class Networks(Resource, prefix="/sites/{site_id}/networks", tags=["networks"]):
     def get(self, site_id: UUID, network_id: UUID) -> NetworkDetails:
         """Fetch one network's settings: VLAN, addressing, DHCP, zone.
 
+        Use it for what `networks_list` leaves out, such as the subnet, DHCP and
+        isolation. Which settings there are depends on its `management`. For
+        what uses the network, use `networks_references`.
+
         Args:
             site_id: The site's ID: a UUID from `sites_list`, not `default`.
             network_id: The network's ID, from the network list.
@@ -181,6 +185,10 @@ class AsyncNetworks(AsyncResource, prefix="/sites/{site_id}/networks", tags=["ne
     @method.get("/{network_id}")
     async def get(self, site_id: UUID, network_id: UUID) -> NetworkDetails:
         """Fetch one network's settings: VLAN, addressing, DHCP, zone.
+
+        Use it for what `networks_list` leaves out, such as the subnet, DHCP and
+        isolation. Which settings there are depends on its `management`. For
+        what uses the network, use `networks_references`.
 
         Args:
             site_id: The site's ID: a UUID from `sites_list`, not `default`.

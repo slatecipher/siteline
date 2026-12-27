@@ -64,6 +64,10 @@ class Devices(Resource, prefix="/sites/{site_id}/devices", tags=["devices"]):
     def get(self, site_id: UUID, device_id: UUID) -> AdoptedDeviceDetails:
         """Fetch one adopted device: model, firmware, state, ports, radios.
 
+        Use it for what `devices_list` leaves out: the details of each port and
+        radio, and the device it's connected through (`uplink`). For its load,
+        uptime and traffic, use `devices_statistics`.
+
         Args:
             site_id: The site's ID: a UUID from `sites_list`, not `default`.
             device_id: The device's ID, from the device list.
@@ -255,6 +259,10 @@ class AsyncDevices(AsyncResource, prefix="/sites/{site_id}/devices", tags=["devi
     @method.get("/{device_id}")
     async def get(self, site_id: UUID, device_id: UUID) -> AdoptedDeviceDetails:
         """Fetch one adopted device: model, firmware, state, ports, radios.
+
+        Use it for what `devices_list` leaves out: the details of each port and
+        radio, and the device it's connected through (`uplink`). For its load,
+        uptime and traffic, use `devices_statistics`.
 
         Args:
             site_id: The site's ID: a UUID from `sites_list`, not `default`.

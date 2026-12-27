@@ -125,8 +125,11 @@ class ArmProfiles(Resource, prefix="/arm-profiles", tags=["arm_profiles"]):
     def edit(self, profile_id: str, changes: Annotated[ArmProfileUpdate, Json()]) -> ArmProfile:
         """Change some of an arm profile's settings, and keep the rest.
 
-        Only the settings given change. Only when Protect uses its own alarm
-        manager.
+        It changes what sets off the alarm and when. To arm or disarm it, use
+        `arm_profiles_arm` or `arm_profiles_disarm`. Only the settings given
+        change, but give a list such as `schedules` whole: Protect doesn't
+        document whether it keeps the items left out. When Protect uses an
+        external alarm manager, use `arm_profiles_external_edit` instead.
 
         Args:
             profile_id: The arm profile's ID, from the arm profile list.
@@ -136,9 +139,11 @@ class ArmProfiles(Resource, prefix="/arm-profiles", tags=["arm_profiles"]):
 
     @method.delete("/{profile_id}", tool_options=CHANGES)
     def delete(self, profile_id: str) -> None:
-        """Delete an arm profile.
+        """Delete an arm profile of Protect's own alarm manager.
 
-        Only when Protect uses its own alarm manager.
+        To disarm the alarm but keep the profile, use `arm_profiles_disarm`.
+        When Protect uses an external alarm manager, use
+        `arm_profiles_external_delete` instead.
 
         Args:
             profile_id: The arm profile's ID, from the arm profile list.
@@ -304,8 +309,11 @@ class AsyncArmProfiles(AsyncResource, prefix="/arm-profiles", tags=["arm_profile
     async def edit(self, profile_id: str, changes: Annotated[ArmProfileUpdate, Json()]) -> ArmProfile:
         """Change some of an arm profile's settings, and keep the rest.
 
-        Only the settings given change. Only when Protect uses its own alarm
-        manager.
+        It changes what sets off the alarm and when. To arm or disarm it, use
+        `arm_profiles_arm` or `arm_profiles_disarm`. Only the settings given
+        change, but give a list such as `schedules` whole: Protect doesn't
+        document whether it keeps the items left out. When Protect uses an
+        external alarm manager, use `arm_profiles_external_edit` instead.
 
         Args:
             profile_id: The arm profile's ID, from the arm profile list.
@@ -315,9 +323,11 @@ class AsyncArmProfiles(AsyncResource, prefix="/arm-profiles", tags=["arm_profile
 
     @method.delete("/{profile_id}", tool_options=CHANGES)
     async def delete(self, profile_id: str) -> None:
-        """Delete an arm profile.
+        """Delete an arm profile of Protect's own alarm manager.
 
-        Only when Protect uses its own alarm manager.
+        To disarm the alarm but keep the profile, use `arm_profiles_disarm`.
+        When Protect uses an external alarm manager, use
+        `arm_profiles_external_delete` instead.
 
         Args:
             profile_id: The arm profile's ID, from the arm profile list.

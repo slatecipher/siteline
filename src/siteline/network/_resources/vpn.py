@@ -84,6 +84,10 @@ class VpnTunnels(Resource, prefix="/sites/{site_id}/vpn/site-to-site-tunnels", t
     ) -> Page[SiteToSiteVpnTunnelOverview]:
         """List the gateway's site-to-site VPN tunnels, a page at a time.
 
+        They connect this site's network to another's. Each has its name and
+        `type`, such as `IPSEC` or `WIREGUARD`, but not whether it's up. For the
+        VPNs that single devices connect to, use `vpn_servers_list`.
+
         Args:
             site_id: The site's ID: a UUID from `sites_list`, not `default`.
             offset: Items to skip: for the next page, this page's `offset` plus
@@ -169,6 +173,10 @@ class AsyncVpnTunnels(AsyncResource, prefix="/sites/{site_id}/vpn/site-to-site-t
         filter: Filter = None,  # noqa: A002
     ) -> Page[SiteToSiteVpnTunnelOverview]:
         """List the gateway's site-to-site VPN tunnels, a page at a time.
+
+        They connect this site's network to another's. Each has its name and
+        `type`, such as `IPSEC` or `WIREGUARD`, but not whether it's up. For the
+        VPNs that single devices connect to, use `vpn_servers_list`.
 
         Args:
             site_id: The site's ID: a UUID from `sites_list`, not `default`.

@@ -75,7 +75,7 @@
       "destructive": true,
       "idempotent": true
     },
-    "description": "Stop a PTZ camera's patrol, leaving it where it is.",
+    "description": "Stop a PTZ camera's patrol, leaving it where it is.\n\nIt may be left facing away from what it should watch: turn it with\n`cameras_ptz_go_to_preset`, or start a patrol again with\n`cameras_ptz_start_patrol`.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -1029,7 +1029,7 @@
       "destructive": true,
       "idempotent": true
     },
-    "description": "Change some of the sensor's settings, and keep the rest.\n\nOnly the settings given change. It returns the sensor as it is now.",
+    "description": "Change some of the sensor's settings, and keep the rest.\n\nThey decide what it measures, how sensitive it is and when it's active,\nso a change can stop it setting off alarms. Only the settings given\nchange, but give every field of a group such as `motion_settings`:\nProtect doesn't document whether it keeps those left out. See the\ncurrent ones with `sensors_get`. It returns the sensor as it is now.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -1590,7 +1590,7 @@
       "destructive": true,
       "idempotent": true
     },
-    "description": "Silence a siren that's sounding.",
+    "description": "Silence a siren that's sounding.\n\nIt stops only this siren. If a speaker is sounding the siren, use\n`speakers_stop_siren`. To disarm the alarm too, use\n`arm_profiles_disarm`.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -1671,7 +1671,7 @@
       "destructive": false,
       "idempotent": true
     },
-    "description": "Fetch one speaker.\n\nIt has its state, volume and microphone.",
+    "description": "Fetch one speaker.\n\nIt has its state, volume and microphone, and whether it's playing\nsomething now. Use it to check one whose ID you have; `speakers_list`\nreturns the same for every speaker.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -1857,7 +1857,7 @@
       "destructive": false,
       "idempotent": true
     },
-    "description": "Fetch one relay.\n\nIt has its state, LED, and its inputs and outputs.",
+    "description": "Fetch one relay.\n\nIt has its state, LED, and its inputs and outputs. Use it to see whether\nan output is on, before or after switching it with\n`relays_activate_output`. `relays_list` returns the same for every\nrelay.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -1882,7 +1882,7 @@
       "destructive": true,
       "idempotent": true
     },
-    "description": "Change some of the relay's settings, and keep the rest.\n\nOnly the settings given change. It returns the relay as it is now.",
+    "description": "Change a relay's name or status LED, and keep the rest.\n\nOnly the settings given change. It doesn't switch the relay's outputs:\nfor that, use `relays_activate_output`. It returns the relay as it is\nnow.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -2013,7 +2013,7 @@
       "destructive": false,
       "idempotent": true
     },
-    "description": "List every relay of the console's Protect.\n\nEach has its state, LED, and its inputs and outputs.",
+    "description": "List every relay of the console's Protect.\n\nA relay switches what's wired to its outputs, such as a gate or a garage\ndoor. Each has its state, LED, and its inputs and outputs. Use it to\nfind the relay and output to switch with `relays_activate_output`.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {},
@@ -2055,7 +2055,7 @@
       "destructive": true,
       "idempotent": true
     },
-    "description": "Change some of the alarm hub's settings, and keep the rest.\n\nOnly the settings given change. It returns the alarm hub as it is now.",
+    "description": "Rename an alarm hub.\n\nIts name is the only setting that can be changed here. It returns the\nalarm hub as it is now. To switch what's wired to it, such as a bell,\nuse `alarm_hubs_trigger_output`.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -2296,7 +2296,7 @@
       "destructive": true,
       "idempotent": true
     },
-    "description": "Change some of the bridge's settings, and keep the rest.\n\nOnly the settings given change. It returns the bridge as it is now.",
+    "description": "Rename a bridge.\n\nIts name is the only setting that can be changed here. It returns the\nbridge as it is now. To see the devices it connects, use `bridges_get`.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -2357,7 +2357,7 @@
       "destructive": false,
       "idempotent": true
     },
-    "description": "Fetch one link station.\n\nIt has its state, its Thread network and the devices on it.",
+    "description": "Fetch one link station, a gateway for wireless devices.\n\nIt has its state, its Thread network and the devices on it. Use it to\ncheck one whose ID you have; `link_stations_list` returns the same for\nevery one. An alarm hub isn't among them: use `alarm_hubs_get`.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -2584,7 +2584,7 @@
       "destructive": false,
       "idempotent": true
     },
-    "description": "Fetch one viewer.\n\nIt has its state and the live view it shows.",
+    "description": "Fetch one viewer, a device that shows a live view on a screen.\n\nIt has its state and the ID of the live view it shows: see its cameras\nwith `live_views_get`, or change it with `viewers_edit`. `viewers_list`\nreturns the same for every viewer.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -2707,7 +2707,7 @@
       "destructive": false,
       "idempotent": false
     },
-    "description": "Create a live view.",
+    "description": "Create a live view: a grid of cameras to watch together.\n\nPeople see it in Protect, or on a viewer, a device that shows a live\nview on a screen: choose which with `viewers_edit`. Each slot shows a\ncamera, or cycles through several. Protect requires an `id` and an\n`owner`, a user's ID, but doesn't document whether it keeps the `id`\ngiven: use the one returned. To change a live view, use\n`live_views_edit`. No tool deletes one.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -5129,7 +5129,7 @@
       "destructive": true,
       "idempotent": true
     },
-    "description": "Change some of an arm profile's settings, and keep the rest.\n\nOnly the settings given change. Only when Protect uses its own alarm\nmanager.",
+    "description": "Change some of an arm profile's settings, and keep the rest.\n\nIt changes what sets off the alarm and when. To arm or disarm it, use\n`arm_profiles_arm` or `arm_profiles_disarm`. Only the settings given\nchange, but give a list such as `schedules` whole: Protect doesn't\ndocument whether it keeps the items left out. When Protect uses an\nexternal alarm manager, use `arm_profiles_external_edit` instead.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -5251,7 +5251,7 @@
       "destructive": true,
       "idempotent": true
     },
-    "description": "Delete an arm profile.\n\nOnly when Protect uses its own alarm manager.",
+    "description": "Delete an arm profile of Protect's own alarm manager.\n\nTo disarm the alarm but keep the profile, use `arm_profiles_disarm`.\nWhen Protect uses an external alarm manager, use\n`arm_profiles_external_delete` instead.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -5377,7 +5377,7 @@
       "destructive": false,
       "idempotent": true
     },
-    "description": "List the asset files of a kind, such as a doorbell's animations.",
+    "description": "List the asset files of a kind, such as a doorbell's animations.\n\nThese are files uploaded for devices to use, not recordings or\nsnapshots. Each has its name, its original file name and its path, not\nits contents.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {

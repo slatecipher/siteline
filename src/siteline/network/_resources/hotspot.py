@@ -179,6 +179,11 @@ class Vouchers(Resource, prefix="/sites/{site_id}/hotspot/vouchers", tags=["hots
     ) -> VoucherCreationResult:
         """Create Hotspot vouchers, and return them with their codes.
 
+        A guest enters a voucher's code on the Hotspot portal to get online. All
+        those created share the same name and limits. Calling it again creates
+        more. To let in a guest who's already connected, without a code, use
+        `clients_authorize_guest`.
+
         Args:
             site_id: The site's ID: a UUID from `sites_list`, not `default`.
             name: A note on the vouchers, such as `Conference day 1`.
@@ -208,6 +213,10 @@ class Vouchers(Resource, prefix="/sites/{site_id}/hotspot/vouchers", tags=["hots
     @method.delete(tool_options=CHANGES)
     def delete_matching(self, site_id: UUID, filter: _RequiredFilter) -> VoucherDeletionResults:  # noqa: A002
         """Delete every voucher that matches a filter, such as the expired ones.
+
+        Their codes no longer work on the portal. Check what matches first, with
+        the same filter in `vouchers_list`. To delete one voucher, use
+        `vouchers_delete`.
 
         Args:
             site_id: The site's ID: a UUID from `sites_list`, not `default`.
@@ -412,6 +421,11 @@ class AsyncVouchers(AsyncResource, prefix="/sites/{site_id}/hotspot/vouchers", t
     ) -> VoucherCreationResult:
         """Create Hotspot vouchers, and return them with their codes.
 
+        A guest enters a voucher's code on the Hotspot portal to get online. All
+        those created share the same name and limits. Calling it again creates
+        more. To let in a guest who's already connected, without a code, use
+        `clients_authorize_guest`.
+
         Args:
             site_id: The site's ID: a UUID from `sites_list`, not `default`.
             name: A note on the vouchers, such as `Conference day 1`.
@@ -441,6 +455,10 @@ class AsyncVouchers(AsyncResource, prefix="/sites/{site_id}/hotspot/vouchers", t
     @method.delete(tool_options=CHANGES)
     async def delete_matching(self, site_id: UUID, filter: _RequiredFilter) -> VoucherDeletionResults:  # noqa: A002
         """Delete every voucher that matches a filter, such as the expired ones.
+
+        Their codes no longer work on the portal. Check what matches first, with
+        the same filter in `vouchers_list`. To delete one voucher, use
+        `vouchers_delete`.
 
         Args:
             site_id: The site's ID: a UUID from `sites_list`, not `default`.

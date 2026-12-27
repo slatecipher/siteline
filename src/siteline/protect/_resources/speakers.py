@@ -22,7 +22,9 @@ class Speakers(Resource, prefix="/speakers", tags=["speakers"]):
     def get(self, speaker_id: str) -> Speaker:
         """Fetch one speaker.
 
-        It has its state, volume and microphone.
+        It has its state, volume and microphone, and whether it's playing
+        something now. Use it to check one whose ID you have; `speakers_list`
+        returns the same for every speaker.
 
         Args:
             speaker_id: The speaker's ID, from the speaker list.
@@ -80,7 +82,9 @@ class AsyncSpeakers(AsyncResource, prefix="/speakers", tags=["speakers"]):
     async def get(self, speaker_id: str) -> Speaker:
         """Fetch one speaker.
 
-        It has its state, volume and microphone.
+        It has its state, volume and microphone, and whether it's playing
+        something now. Use it to check one whose ID you have; `speakers_list`
+        returns the same for every speaker.
 
         Args:
             speaker_id: The speaker's ID, from the speaker list.

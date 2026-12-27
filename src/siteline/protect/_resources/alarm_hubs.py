@@ -33,9 +33,11 @@ class AlarmHubs(Resource, prefix="/alarm-hubs", tags=["alarm_hubs"]):
 
     @method.patch("/{alarm_hub_id}", tool_options=CHANGES, dump_options=SEND_SET)
     def edit(self, alarm_hub_id: str, changes: Annotated[AlarmHubPatch, Json()]) -> LinkStation:
-        """Change some of the alarm hub's settings, and keep the rest.
+        """Rename an alarm hub.
 
-        Only the settings given change. It returns the alarm hub as it is now.
+        Its name is the only setting that can be changed here. It returns the
+        alarm hub as it is now. To switch what's wired to it, such as a bell,
+        use `alarm_hubs_trigger_output`.
 
         Args:
             alarm_hub_id: The alarm hub's ID, from the alarm hub list.
@@ -91,9 +93,11 @@ class AsyncAlarmHubs(AsyncResource, prefix="/alarm-hubs", tags=["alarm_hubs"]):
 
     @method.patch("/{alarm_hub_id}", tool_options=CHANGES, dump_options=SEND_SET)
     async def edit(self, alarm_hub_id: str, changes: Annotated[AlarmHubPatch, Json()]) -> LinkStation:
-        """Change some of the alarm hub's settings, and keep the rest.
+        """Rename an alarm hub.
 
-        Only the settings given change. It returns the alarm hub as it is now.
+        Its name is the only setting that can be changed here. It returns the
+        alarm hub as it is now. To switch what's wired to it, such as a bell,
+        use `alarm_hubs_trigger_output`.
 
         Args:
             alarm_hub_id: The alarm hub's ID, from the alarm hub list.
