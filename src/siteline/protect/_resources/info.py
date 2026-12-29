@@ -10,7 +10,7 @@ class Info(Resource, prefix="/meta/info", tags=["info"]):
 
     @method.get()
     def get(self) -> ApplicationInfo:
-        """Fetch the UniFi Protect application's version, such as `7.4.119`.
+        """Fetch the UniFi Protect application's version, such as `7.4.120`.
 
         The cheapest call there is: use it to check that the console answers
         and the API key works.
@@ -23,7 +23,7 @@ class AsyncInfo(AsyncResource, prefix="/meta/info", tags=["info"]):
 
     @method.get()
     async def get(self) -> ApplicationInfo:
-        """Fetch the UniFi Protect application's version, such as `7.4.119`.
+        """Fetch the UniFi Protect application's version, such as `7.4.120`.
 
         The cheapest call there is: use it to check that the console answers
         and the API key works.

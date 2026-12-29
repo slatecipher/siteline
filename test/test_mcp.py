@@ -186,10 +186,10 @@ async def test_a_tool_calls_the_console_and_hides_secrets(serve: Serve, sent: li
 
 @pytest.mark.anyio
 async def test_a_protect_tool_calls_protect(serve: Serve, sent: list[httpx2.Request]) -> None:
-    api = protect(serve({"applicationVersion": "7.4.119"}))
+    api = protect(serve({"applicationVersion": "7.4.120"}))
     async with Client(create_server(network=client(), protect=api)) as mcp:
         result = await mcp.call_tool("protect_info_get", {})
-    assert result.structured_content == {"application_version": "7.4.119"}
+    assert result.structured_content == {"application_version": "7.4.120"}
     assert sent[0].url.path == "/proxy/protect/integration/v1/meta/info"
 
 

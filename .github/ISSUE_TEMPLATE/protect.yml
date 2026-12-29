@@ -20,7 +20,7 @@ body:
     attributes:
       label: UniFi Protect version
       description: "`protect.info.get().application_version` prints it."
-      placeholder: 7.4.119
+      placeholder: 7.4.120
     validations:
       required: true
   - type: input

@@ -3,7 +3,7 @@
 siteline was modeled on three of UniFi's APIs:
 
 - **UniFi Network 11.1.65**'s Integration API, version 1, checked against a console. `siteline.NETWORK_VERSIONS` records it.
-- **UniFi Protect 7.4.119**'s Integration API, checked only against its spec's own examples: siteline hasn't run against a console with Protect devices. `siteline.NETWORK_VERSIONS` records it too.
+- **UniFi Protect 7.4.120**'s Integration API, checked only against its spec's own examples: siteline hasn't run against a console with Protect devices. `siteline.NETWORK_VERSIONS` records it too.
 - **UniFi Site Manager 1.0.0**, at `api.ui.com`, checked against an account.
 
 Ubiquiti publishes their specs at [developer.ui.com](https://developer.ui.com). siteline runs on Python 3.12 to 3.15.

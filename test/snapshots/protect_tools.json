@@ -9,7 +9,7 @@
       "destructive": false,
       "idempotent": true
     },
-    "description": "Fetch the UniFi Protect application's version, such as `7.4.119`.\n\nThe cheapest call there is: use it to check that the console answers\nand the API key works.",
+    "description": "Fetch the UniFi Protect application's version, such as `7.4.120`.\n\nThe cheapest call there is: use it to check that the console answers\nand the API key works.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {},

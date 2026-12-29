@@ -264,7 +264,7 @@ def test_the_check_says_what_went_wrong(connect: Callable[[], UniFiNetwork], pro
 
 
 def protect(status: int = 200) -> Callable[[], UniFiProtect]:
-    transport = httpx2.MockTransport(lambda request: httpx2.Response(status, json={"applicationVersion": "7.4.119"}))
+    transport = httpx2.MockTransport(lambda request: httpx2.Response(status, json={"applicationVersion": "7.4.120"}))
     return partial(UniFiProtect.local, "192.0.2.1", auth=ApiKey("k"), transport=transport)
 
 
@@ -280,7 +280,7 @@ def test_the_check_accepts_a_console_with_only_protect(
     network: Callable[[], UniFiNetwork], capsys: pytest.CaptureFixture[str]
 ) -> None:
     assert _check(network, protect()) is None
-    assert "Connected to UniFi Protect 7.4.119." in capsys.readouterr().out
+    assert "Connected to UniFi Protect 7.4.120." in capsys.readouterr().out
 
 
 def test_the_check_doesnt_try_protect_on_a_console_it_cant_reach() -> None:
