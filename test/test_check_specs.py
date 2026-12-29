@@ -40,6 +40,7 @@ def check(monkeypatch: pytest.MonkeyPatch) -> Check:
             "/api/services": services(network="1.0.0"),
             "/llms.txt": llms(network="1.0.0"),
             "/network/v1.0.0/openapi.json": httpx2.Response(200, content=BODY),
+            "/network/v1.1.0/openapi.json": httpx2.Response(200, content=BODY),
         } | (answers or {})
         site = httpx2.Client(transport=httpx2.MockTransport(lambda request: by_path[request.url.path]))
         monkeypatch.setattr(httpx2, "get", site.get)
@@ -62,9 +63,29 @@ def test_a_new_version_and_a_new_api_are_reported_once(check: Check) -> None:
     assert report.exit_code == 1
     assert report.findings == [
         f"**access 2.0.0** is out (an API we don't list): {SITE}/access/v2.0.0/openapi.json",
-        f"**network 1.1.0** is out (we have 1.0.0): {SITE}/network/v1.1.0/openapi.json",
+        f"**network 1.1.0** is out (we have 1.0.0): {SITE}/network/v1.1.0/openapi.json"
+        " - the same file as ours, so only the version changes.",
     ]
     assert "Updating a spec" in str(report)
+
+
+def test_a_new_version_whose_spec_changed(check: Check) -> None:
+    report = check({
+        "/api/services": services(network="1.1.0"),
+        "/network/v1.1.0/openapi.json": httpx2.Response(200, content=b"new"),
+    })  # fmt: skip
+    (finding,) = report.findings
+    assert finding.endswith(f" - its spec changed, and its SHA-256 is `{hashlib.sha256(b'new').hexdigest()}`.")
+
+
+def test_a_new_version_is_reported_when_its_spec_cannot_be_downloaded(check: Check) -> None:
+    report = check({
+        "/api/services": services(network="1.1.0"),
+        "/network/v1.1.0/openapi.json": httpx2.Response(500),
+    })  # fmt: skip
+    assert report.exit_code == 1
+    assert report.findings == [f"**network 1.1.0** is out (we have 1.0.0): {SITE}/network/v1.1.0/openapi.json"]
+    assert "Can't download" in str(report)
 
 
 @pytest.mark.parametrize(

@@ -7,6 +7,8 @@ SHA-256:
 - `developer.ui.com/api/services`: JSON, but undocumented.
 - `developer.ui.com/llms.txt`: documented, and cached for an hour.
 
+It downloads a new version's spec too, to say whether it's the same file.
+
 Run it with `make specs-check`. It prints a report in Markdown, which
 `.github/workflows/specs.yml` puts in an issue each week there's something to
 do. The exit code is 0 when the list is up to date, 1 when it isn't, and 2
@@ -57,6 +59,7 @@ def check(listed: dict[str, dict[str, str]]) -> Report:
     """Compare the listed specs with those Ubiquiti publishes now."""
     report = Report()
     ours = _versions("\n".join(spec["url"] for spec in listed.values()))
+    sha256s = {api: spec["sha256"] for spec in listed.values() for api in _versions(spec["url"])}
     published: dict[str, set[str]] = {}
     for url, read in ((f"{SITE}/api/services", _services), (f"{SITE}/llms.txt", _llms)):
         try:
@@ -73,25 +76,47 @@ def check(listed: dict[str, dict[str, str]]) -> Report:
     for api, versions in sorted(published.items()):
         for version in sorted(versions - {ours.get(api, "")}):
             had = f"we have {ours[api]}" if api in ours else "an API we don't list"
-            report.findings.append(f"**{api} {version}** is out ({had}): {SITE}/{api}/v{version}/openapi.json")
+            url = f"{SITE}/{api}/v{version}/openapi.json"
+            note = _difference(url, sha256s[api], report) if api in ours else ""
+            report.findings.append(f"**{api} {version}** is out ({had}): {url}{note}")
     for name, spec in listed.items():
         _compare(name, spec, report)
     return report
 
 
+def _difference(url: str, sha256: str, report: Report) -> str:
+    """Say whether a new version's spec is the file we have, by its SHA-256.
+
+    Ubiquiti publishes a spec with each release of an application, even one
+    that doesn't change its API.
+    """
+    try:
+        found = _sha256(url)
+    except httpx2.HTTPError as error:
+        report.problems.append(f"Can't download {url}: {type(error).__name__}: {error}")
+        return ""
+    if found == sha256:
+        return " - the same file as ours, so only the version changes."
+    return f" - its spec changed, and its SHA-256 is `{found}`."
+
+
 def _compare(name: str, spec: dict[str, str], report: Report) -> None:
     """Report a listed spec that's gone, or changed without a new version."""
     try:
-        response = httpx2.get(spec["url"], timeout=30, follow_redirects=True)
-        if response.status_code in (404, 410):
+        found = _sha256(spec["url"])
+    except httpx2.HTTPError as error:
+        if isinstance(error, httpx2.HTTPStatusError) and error.response.status_code in (404, 410):
             report.findings.append(f"**{name}** is gone, so a fresh checkout can't run the tests: {spec['url']}")
             return
-        found = hashlib.sha256(response.raise_for_status().content).hexdigest()
-    except httpx2.HTTPError as error:
         report.problems.append(f"Can't download {spec['url']}: {type(error).__name__}: {error}")
         return
     if found != spec["sha256"]:
         report.findings.append(f"**{name}** changed without a new version. Its SHA-256 is now `{found}`: {spec['url']}")
+
+
+def _sha256(url: str) -> str:
+    response = httpx2.get(url, timeout=30, follow_redirects=True)
+    return hashlib.sha256(response.raise_for_status().content).hexdigest()
 
 
 def _services(response: httpx2.Response) -> dict[str, str]:
