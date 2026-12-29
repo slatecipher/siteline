@@ -143,7 +143,7 @@ compute it.
 
 ## Versions
 
-- **`NETWORK_VERSIONS`** maps `network` to the UniFi Network release siteline was modeled on, `11.1.65`, and `protect` to the UniFi Protect release, `7.4.120`.
+- **`NETWORK_VERSIONS`** maps `network` and `protect` to the UniFi Network and UniFi Protect releases siteline was modeled on, which [Compatibility](compatibility.md) names.
 - **`__version__`** is siteline's own version, from its installed metadata.
 
 ## Saved consoles

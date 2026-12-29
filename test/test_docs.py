@@ -15,6 +15,7 @@ a new page reaches it.
 import contextlib
 import re
 import runpy
+import tomllib
 from collections.abc import Iterator
 from pathlib import Path
 from typing import Any, Literal, NoReturn
@@ -104,10 +105,15 @@ def test_the_sample_runs(sample: Path, monkeypatch: pytest.MonkeyPatch, tmp_path
 
 
 @pytest.mark.parametrize(("app", "name"), [("network", "UniFi Network"), ("protect", "UniFi Protect")])
-def test_the_docs_name_each_apps_version(app: Literal["network", "protect"], name: str) -> None:
-    version = siteline.NETWORK_VERSIONS[app]
-    for page in ("README.md", "docs/compatibility.md", "llms.txt"):
-        assert f"{name} {version}" in (ROOT / page).read_text(), page
+def test_compatibility_names_each_apps_version(app: Literal["network", "protect"], name: str) -> None:
+    assert f"**{name} {siteline.NETWORK_VERSIONS[app]}**" in (ROOT / "docs" / "compatibility.md").read_text()
+
+
+@pytest.mark.parametrize("app", ["network", "protect"])
+def test_network_versions_match_the_specs_urls(app: Literal["network", "protect"]) -> None:
+    # Protect's spec calls itself 0.0.0, so only its URL has the release.
+    specs = tomllib.loads((ROOT / "spec" / "specs.toml").read_text())
+    assert f"/{app}/v{siteline.NETWORK_VERSIONS[app]}/" in specs[f"{app}.json"]["url"]
 
 
 def _methods(resource: object, path: str) -> Iterator[str]:

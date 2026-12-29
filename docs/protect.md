@@ -1,6 +1,6 @@
 # UniFi Protect
 
-UniFi Protect runs on the same console as UniFi Network, and records its cameras and runs its doorbells, lights, sensors and alarms. `UniFiProtect` covers its Integration API, modeled on Protect 7.4.120.
+UniFi Protect runs on the same console as UniFi Network, and records its cameras and runs its doorbells, lights, sensors and alarms. `UniFiProtect` covers its Integration API. [Compatibility](compatibility.md) names the release it was modeled on.
 
 > [!NOTE]
 > siteline's Protect support is checked only against the spec's own examples, not a console with Protect devices. If a call fails on yours, [report it](https://github.com/slatecipher/siteline/issues/new?template=protect.yml).

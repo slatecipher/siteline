@@ -1,6 +1,6 @@
 # siteline
 
-> siteline is a third-party, typed Python client for UniFi's APIs, on Python 3.12+, built on ClientX, httpx2 and Pydantic v2. `UniFiNetwork` (sync) and `AsyncUniFiNetwork` (async) cover the UniFi Network application's Integration API, modeled on UniFi Network 11.1.65, by area, such as `api.devices` and `api.wifi`. `UniFiProtect` and `AsyncUniFiProtect` cover UniFi Protect's Integration API, modeled on UniFi Protect 7.4.120 and checked only against its spec. `UniFiSiteManager` reads UniFi Site Manager at `api.ui.com`. The same methods are AI tools, and `siteline mcp` serves them over MCP. siteline isn't made or endorsed by Ubiquiti.
+> siteline is a third-party, typed Python client for UniFi's APIs, on Python 3.12+, built on ClientX, httpx2 and Pydantic v2. `UniFiNetwork` (sync) and `AsyncUniFiNetwork` (async) cover the UniFi Network application's Integration API, by area, such as `api.devices` and `api.wifi`. `UniFiProtect` and `AsyncUniFiProtect` cover UniFi Protect's Integration API, checked only against its spec. `UniFiSiteManager` reads UniFi Site Manager at `api.ui.com`. The same methods are AI tools, and `siteline mcp` serves them over MCP. siteline isn't made or endorsed by Ubiquiti.
 
 Install siteline with `pip install siteline`, `pip install "siteline[mcp]"` for the MCP server, or `pip install "siteline[ws]"` for Protect's subscriptions. siteline depends on `httpx2`, which is a different package from `httpx`: import `httpx2`, not `httpx`.
 
@@ -24,7 +24,7 @@ Install siteline with `pip install siteline`, `pip install "siteline[mcp]"` for 
 14. Use `UniFiProtect` for UniFi Protect, with the same constructors and API key as `UniFiNetwork`, such as `UniFiProtect.from_config()`. IDs are strings, and lists return every item, with no pages. Change a device with `edit(id, changes)`, such as `protect.lights.edit(light_id, LightPatch(name="Porch"))`. Follow events with `protect.subscriptions.events()`, in a `with`, which needs the `ws` extra. Read a stream's URL with `.get_secret_value()`. Catch `clientx.StatusError` and pass it to `siteline.protect.protect_error()`. See [UniFi Protect](https://github.com/slatecipher/siteline/blob/mainline/docs/protect.md).
 15. In tests, pass `transport=httpx2.MockTransport(handler)`, and answer with the API's camelCase JSON. See [Testing](https://github.com/slatecipher/siteline/blob/mainline/docs/testing.md).
 
-siteline was modeled on UniFi Network 11.1.65 and UniFi Protect 7.4.120, which `siteline.NETWORK_VERSIONS` records, and UniFi Site Manager 1.0.0.
+`siteline.NETWORK_VERSIONS` records the UniFi Network and Protect releases siteline was modeled on. See [Compatibility](https://github.com/slatecipher/siteline/blob/mainline/docs/compatibility.md).
 
 A complete script:
 
@@ -560,7 +560,7 @@ Source: https://github.com/slatecipher/siteline/blob/mainline/docs/models.md
 
 # Models
 
-Requests and answers are Pydantic models, in `siteline.network.models`. They're generated from UniFi Network 11.1.65's spec, and named for reading, such as `AdoptedDeviceDetails` and `Page[ClientOverview]`.
+Requests and answers are Pydantic models, in `siteline.network.models`. They're generated from UniFi Network's spec, and named for reading, such as `AdoptedDeviceDetails` and `Page[ClientOverview]`.
 
 ## Reading a model
 
@@ -707,7 +707,7 @@ Source: https://github.com/slatecipher/siteline/blob/mainline/docs/protect.md
 
 # UniFi Protect
 
-UniFi Protect runs on the same console as UniFi Network, and records its cameras and runs its doorbells, lights, sensors and alarms. `UniFiProtect` covers its Integration API, modeled on Protect 7.4.120.
+UniFi Protect runs on the same console as UniFi Network, and records its cameras and runs its doorbells, lights, sensors and alarms. `UniFiProtect` covers its Integration API. [Compatibility](https://github.com/slatecipher/siteline/blob/mainline/docs/compatibility.md) names the release it was modeled on.
 
 > [!NOTE]
 > siteline's Protect support is checked only against the spec's own examples, not a console with Protect devices. If a call fails on yours, [report it](https://github.com/slatecipher/siteline/issues/new?template=protect.yml).
@@ -1672,7 +1672,7 @@ compute it.
 
 ## Versions
 
-- **`NETWORK_VERSIONS`** maps `network` to the UniFi Network release siteline was modeled on, `11.1.65`, and `protect` to the UniFi Protect release, `7.4.120`.
+- **`NETWORK_VERSIONS`** maps `network` and `protect` to the UniFi Network and UniFi Protect releases siteline was modeled on, which [Compatibility](https://github.com/slatecipher/siteline/blob/mainline/docs/compatibility.md) names.
 - **`__version__`** is siteline's own version, from its installed metadata.
 
 ## Saved consoles
