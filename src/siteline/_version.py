@@ -6,7 +6,7 @@ from typing import Final, Literal
 __version__ = version("siteline")
 
 NETWORK_VERSIONS: Final[Mapping[Literal["network", "protect"], str]] = MappingProxyType(
-    {"network": "11.1.65", "protect": "7.4.119"}
+    {"network": "11.1.65", "protect": "7.4.120"}
 )
 """The release of each console app siteline was modeled on.
 

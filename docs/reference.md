@@ -143,7 +143,7 @@ compute it.
 
 ## Versions
 
-- **`NETWORK_VERSIONS`** maps `network` to the UniFi Network release siteline was modeled on, `11.1.65`, and `protect` to the UniFi Protect release, `7.4.119`.
+- **`NETWORK_VERSIONS`** maps `network` to the UniFi Network release siteline was modeled on, `11.1.65`, and `protect` to the UniFi Protect release, `7.4.120`.
 - **`__version__`** is siteline's own version, from its installed metadata.
 
 ## Saved consoles
@@ -760,7 +760,7 @@ Each area of `UniFiProtect`, and its methods, with how each AI tool is marked, a
 
 | Method | What it does | AI tool |
 |---|---|---|
-| `protect.info.get()` | Fetch the UniFi Protect application's version, such as `7.4.119`. | read-only |
+| `protect.info.get()` | Fetch the UniFi Protect application's version, such as `7.4.120`. | read-only |
 
 ### `protect.nvr`
 

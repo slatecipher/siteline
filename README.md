@@ -196,7 +196,7 @@ The [guide](https://github.com/slatecipher/siteline/blob/mainline/docs/README.md
 
 ## Compatibility
 
-siteline was modeled on UniFi Network 11.1.65's Integration API, UniFi Protect 7.4.119's and UniFi Site Manager 1.0.0, on Python 3.12 and newer. Protect is checked only against its spec, not a console with Protect devices. `siteline.NETWORK_VERSIONS` records the Network and Protect releases. [Compatibility](https://github.com/slatecipher/siteline/blob/mainline/docs/compatibility.md) covers newer releases, and what siteline leaves out.
+siteline was modeled on UniFi Network 11.1.65's Integration API, UniFi Protect 7.4.120's and UniFi Site Manager 1.0.0, on Python 3.12 and newer. Protect is checked only against its spec, not a console with Protect devices. `siteline.NETWORK_VERSIONS` records the Network and Protect releases. [Compatibility](https://github.com/slatecipher/siteline/blob/mainline/docs/compatibility.md) covers newer releases, and what siteline leaves out.
 
 ## Project status
 
