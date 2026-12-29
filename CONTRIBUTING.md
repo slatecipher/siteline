@@ -57,7 +57,7 @@ A workflow runs `make specs-check` each Monday, and opens an issue labeled `new 
 2. Put that in `sha256` and run `make specs` again. It keeps the version it replaces, as `spec/network.previous.json`, so you can compare the two.
 3. Run `make models` and read the diff. Site Manager's models are written by hand.
 4. Run `make conformance`. Fix each difference it reports, or record it in `conformance.toml` with the reason.
-5. Update `NETWORK_VERSIONS` and the versions in the docs, which `test_docs.py` checks.
+5. Update `NETWORK_VERSIONS` and `docs/compatibility.md`, then run `make docs`. The tests fail while either differs from `spec/specs.toml`. No other page names the versions, and an example such as `7.4.120` can stay.
 
 ## Docstrings
 

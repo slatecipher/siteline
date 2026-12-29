@@ -1,6 +1,6 @@
 # Models
 
-Requests and answers are Pydantic models, in `siteline.network.models`. They're generated from UniFi Network 11.1.65's spec, and named for reading, such as `AdoptedDeviceDetails` and `Page[ClientOverview]`.
+Requests and answers are Pydantic models, in `siteline.network.models`. They're generated from UniFi Network's spec, and named for reading, such as `AdoptedDeviceDetails` and `Page[ClientOverview]`.
 
 ## Reading a model
 
